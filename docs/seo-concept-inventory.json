@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-27T13:41:46.792Z",
+  "generatedAt": "2027-01-02T11:34:09.497Z",
   "totals": {
-    "courses": 12,
-    "modules": 241,
-    "lessonsScanned": 241,
-    "conceptCategories": 13,
-    "uniqueConcepts": 72,
-    "totalConceptHubAndDetailUrls": 86
+    "courses": 14,
+    "modules": 285,
+    "lessonsScanned": 285,
+    "conceptCategories": 15,
+    "uniqueConcepts": 109,
+    "totalConceptHubAndDetailUrls": 125
   },
   "courses": [
     {
@@ -80,6 +80,18 @@
       "title": "Frontend Engineering Master Course",
       "moduleCount": 14,
       "lessonCount": 14
+    },
+    {
+      "id": "data-analytics",
+      "title": "Data Analytics & Business Intelligence",
+      "moduleCount": 28,
+      "lessonCount": 28
+    },
+    {
+      "id": "data-science",
+      "title": "Data Science & Statistical Computing",
+      "moduleCount": 16,
+      "lessonCount": 16
     }
   ],
   "conceptCategories": [
@@ -93,19 +105,19 @@
       "id": "os",
       "title": "Operating Systems Concepts",
       "companionCourse": "/learning/os",
-      "conceptCount": 5
+      "conceptCount": 8
     },
     {
       "id": "networks",
       "title": "Computer Networks Concepts",
       "companionCourse": "/learning/networks",
-      "conceptCount": 5
+      "conceptCount": 8
     },
     {
       "id": "cybersecurity",
       "title": "Cybersecurity Concepts",
       "companionCourse": "/learning/cybersecurity",
-      "conceptCount": 5
+      "conceptCount": 8
     },
     {
       "id": "ai",
@@ -117,48 +129,60 @@
       "id": "cloud",
       "title": "Cloud Computing Concepts",
       "companionCourse": "/learning/cloud",
-      "conceptCount": 5
+      "conceptCount": 8
     },
     {
       "id": "devops",
       "title": "DevOps & SRE Concepts",
-      "companionCourse": "/learning/devops/linux",
-      "conceptCount": 5
+      "companionCourse": "/learning/devops",
+      "conceptCount": 8
     },
     {
       "id": "system-design",
       "title": "System Design Concepts",
       "companionCourse": "/learning/system-design",
-      "conceptCount": 5
+      "conceptCount": 8
     },
     {
       "id": "frontend",
       "title": "Modern Web & Frontend Engineering",
-      "companionCourse": "/learning/frontend-engineering",
-      "conceptCount": 10
+      "companionCourse": "/courses/frontend-engineering",
+      "conceptCount": 13
     },
     {
       "id": "backend",
       "title": "Backend Engineering & APIs",
-      "companionCourse": "/learning/backend-engineering",
-      "conceptCount": 6
+      "companionCourse": "/courses/backend-engineering",
+      "conceptCount": 9
     },
     {
       "id": "data-engineering",
       "title": "Data Engineering & Pipelines",
-      "companionCourse": "/learning/data-engineering",
+      "companionCourse": "/courses/data-engineering",
       "conceptCount": 6
     },
     {
       "id": "machine-learning",
       "title": "Machine Learning & Modeling",
-      "companionCourse": "/learning/machine-learning",
-      "conceptCount": 5
+      "companionCourse": "/courses/machine-learning",
+      "conceptCount": 8
     },
     {
       "id": "blockchain",
       "title": "Blockchain & Web3 Engineering",
-      "companionCourse": "/learning/blockchain",
+      "companionCourse": "/courses/blockchain",
+      "conceptCount": 5
+    },
+    {
+      "id": "data-analytics",
+      "title": "Data Analytics & BI Concepts",
+      "companionCourse": "/learning/data-analytics",
+      "conceptCount": 5
+    },
+    {
+      "id": "data-science",
+      "title": "Data Science & Statistics Concepts",
+      "companionCourse": "/learning/data-science",
       "conceptCount": 5
     }
   ],

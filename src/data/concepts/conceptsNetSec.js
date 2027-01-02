@@ -1063,8 +1063,632 @@ controls:
     ],
     practiceAction: {
       label: "Practice Cloud & AppSec Interviews",
-      to: "/ai-interview",
+      to: "/ai-interview/cybersecurity",
       summary: "Practice comparing CSRF vs SSRF and defending cloud metadata endpoints live.",
+    },
+  },
+  {
+    slug: "http3-and-quic",
+    category: "networks",
+    subcategory: "Application & Transport",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "HTTP/3 & QUIC Explained: Multiplexing, 0-RTT & Head-of-Line Blocking",
+    metaTitle: "HTTP/3 & QUIC Protocol Explained | PrepSpaces",
+    description:
+      "Learn how HTTP/3 runs over QUIC (UDP) to eliminate TCP head-of-line blocking, integrate TLS 1.3 into a 1-RTT/0-RTT handshake, and migrate connections.",
+    directAnswer:
+      "HTTP/3 is the third major version of HTTP built on QUIC—an encrypted, multiplexed transport protocol over UDP (RFC 9000, RFC 9114). It eliminates transport-level head-of-line blocking between streams, merges transport and TLS 1.3 handshakes into 1-RTT (0-RTT resumed), and keeps connections alive across IP changes.",
+    sections: [
+      {
+        heading: "Why HTTP/2 Still Suffered Head-of-Line Blocking",
+        paragraphs: [
+          "HTTP/2 introduced binary framing and stream multiplexing over a single TCP connection. However, TCP delivers one strictly ordered byte stream: if a single packet carrying Stream A is lost, the kernel stalls delivery of Streams B and C until the retransmission arrives.",
+          "QUIC fixes this by implementing independent reliable streams directly over UDP. A dropped packet pauses only the specific stream whose frames were inside that packet; all other multiplexed streams keep progressing.",
+        ],
+      },
+      {
+        heading: "Integrated TLS 1.3 & Connection Migration",
+        paragraphs: [
+          "Classic HTTPS stacks a 1-RTT TCP handshake followed by a 1-RTT TLS 1.3 handshake (2 RTTs minimum). QUIC embeds TLS 1.3 inside the initial transport packets, cutting cold setup to 1-RTT and allowing 0-RTT resumption on repeat visits (with replay protection caveats for non-idempotent requests).",
+          "Instead of identifying connections strictly by the 4-tuple `(src IP, src port, dst IP, dst port)`, QUIC uses a Connection ID (CID). Moving a phone from Wi-Fi to 5G preserves the active download seamlessly.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "HTTP/1.1 vs HTTP/2 vs HTTP/3",
+      headers: ["Feature", "HTTP/1.1", "HTTP/2", "HTTP/3"],
+      rows: [
+        ["Transport", "TCP", "TCP", "QUIC over UDP"],
+        ["Multiplexing", "No (1 req/conn)", "Yes (single TCP stream)", "Yes (independent streams)"],
+        ["Transport HoL Blocking", "Yes", "Yes", "Eliminated"],
+        ["Cold HTTPS Handshake", "2–3 RTT", "2 RTT (TLS 1.3)", "1 RTT (0-RTT resumed)"],
+        ["Connection Migration", "No", "No", "Yes (Connection IDs)"],
+      ],
+    },
+    codeExample: {
+      title: "Verify HTTP/3 Support and Timing with curl",
+      language: "bash",
+      code: `# Request HTTP/3 (if supported by curl build) and inspect Alt-Svc advertisement
+curl -sI --http3-only https://cloudflare.com | head -n 10
+
+# Check Alt-Svc header advertised over HTTP/2 to discover HTTP/3 (h3=":443")
+curl -sI https://www.google.com | grep -i alt-svc`,
+      explanation:
+        "Browsers typically discover HTTP/3 via the `Alt-Svc: h3=\":443\"` response header from an initial HTTP/2 request, then race QUIC connections cleanly.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Assuming QUIC is unreliable because it runs on UDP.",
+        correction: "QUIC implements its own ACKs, sequence numbers, retransmission, flow control, and congestion control inside user space on top of UDP.",
+      },
+      {
+        mistake: "Allowing 0-RTT early data on non-idempotent POST payments.",
+        correction: "0-RTT data is replayable by an active attacker; restrict 0-RTT strictly to idempotent safe reads or add anti-replay tokens.",
+      },
+      {
+        mistake: "Forgetting UDP port 443 in firewalls.",
+        correction: "Enterprise firewalls that drop outbound UDP/443 force clients to fall back automatically to HTTP/2 over TCP/443.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "How does HTTP/3 eliminate head-of-line blocking?",
+        answer: "HTTP/3 maps each HTTP request/response to an independent QUIC stream over UDP. Packet loss triggers retransmission only for frames on the affected stream while unaffected streams deliver immediately.",
+      },
+      {
+        question: "Why didn't engineers just modify TCP instead of building QUIC on UDP?",
+        answer: "Middleboxes (NATs, firewalls, load balancers) ossified TCP headers over decades and drop unknown TCP extensions. UDP lets QUIC encrypt nearly all transport headers and deploy rapidly in user space.",
+      },
+      {
+        question: "How does QUIC handle switching from Wi-Fi to cellular?",
+        answer: "QUIC identifies sessions with a 64-bit+ Connection ID instead of source IP/port tuples, allowing the peer to validate the new path and resume without tearing down the session.",
+      },
+    ],
+    references: [
+      { title: "RFC 9000 — QUIC Transport Protocol", url: "https://www.rfc-editor.org/rfc/rfc9000" },
+      { title: "RFC 9114 — HTTP/3", url: "https://www.rfc-editor.org/rfc/rfc9114" },
+    ],
+    relatedConcepts: ["tcp-vs-udp", "http-vs-https-tls", "tcp-congestion-and-flow-control"],
+    relatedCourse: {
+      title: "Computer Networks & Internet",
+      route: "/learning/networks",
+      description: "Trace every hop from Ethernet and TCP/QUIC to DNS, HTTP/3, and TLS 1.3.",
+    },
+    relatedModules: [
+      { title: "Networks Module 11: Application Layer (HTTP/1.1–3)", route: "/learning/networks/application-layer" },
+      { title: "Networks Module 9: UDP & QUIC", route: "/learning/networks/udp" },
+    ],
+    relatedGuides: ["/guides/technical-interview-preparation-roadmap"],
+    practiceAction: {
+      label: "Practice Networks HTTP/3 Interview",
+      to: "/ai-interview/computer-networks",
+      summary: "Explain QUIC, head-of-line blocking, and TLS 1.3 handshakes with AI scoring.",
+    },
+  },
+  {
+    slug: "tcp-congestion-and-flow-control",
+    category: "networks",
+    subcategory: "Transport Layer",
+    difficulty: "Intermediate",
+    readTime: "9 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "TCP Flow Control vs Congestion Control (rwnd, cwnd, Slow Start & BBR)",
+    metaTitle: "TCP Flow vs Congestion Control | PrepSpaces",
+    description:
+      "Master TCP sliding window flow control (rwnd) and congestion control (cwnd, slow start, AIMD, fast recovery, CUBIC, BBR) with practical formulas.",
+    directAnswer:
+      "TCP flow control protects the receiver from buffer overflow using the advertised receive window (rwnd), whereas congestion control protects the intermediate network from collapse using a sender-side congestion window (cwnd). At any instant, in-flight unacknowledged data is capped at min(cwnd, rwnd).",
+    sections: [
+      {
+        heading: "Flow Control (Receiver Protection) vs Congestion Control (Network Protection)",
+        paragraphs: [
+          "Flow control is end-to-end: every ACK header advertises the receiver's remaining buffer space (`rwnd`). If the receiver app reads slowly, `rwnd` shrinks toward zero and pauses the sender (zero-window probing prevents deadlock).",
+          "Congestion control is sender-managed: the sender estimates network bottleneck capacity via `cwnd`. Classic loss-based algorithms (Reno, CUBIC) grow `cwnd` until loss signals congestion, whereas BBR models bottleneck bandwidth and minimum RTT explicitly.",
+        ],
+      },
+      {
+        heading: "Four Phases of Classic TCP Congestion Control",
+        paragraphs: [
+          "Slow Start grows `cwnd` exponentially (doubling each RTT) until reaching `ssthresh` or packet loss. Congestion Avoidance switches to linear AIMD growth (+1 MSS per RTT). On 3 duplicate ACKs, Fast Retransmit resends immediately without waiting for RTO timeout and Fast Recovery halves `cwnd` instead of resetting to 1 MSS.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "TCP Flow Control vs Congestion Control",
+      headers: ["Dimension", "Flow Control (rwnd)", "Congestion Control (cwnd)"],
+      rows: [
+        ["Protects", "Slow receiver buffer", "Shared network routers/links"],
+        ["Controlled By", "Receiver advertises in TCP header", "Sender computes internally"],
+        ["Trigger Signal", "Receiver socket buffer fill level", "Packet loss (dup ACKs/RTO) or RTT rise"],
+        ["Effective Cap", "min(cwnd, rwnd)", "min(cwnd, rwnd)"],
+      ],
+    },
+    codeExample: {
+      title: "Estimate Maximum TCP Throughput from Window & RTT",
+      language: "python",
+      code: `def max_throughput_mbps(window_bytes, rtt_ms):
+    bits_per_sec = (window_bytes * 8) / (rtt_ms / 1000.0)
+    return bits_per_sec / 1e6
+
+# Bandwidth-Delay Product (BDP) check: 64 KB classic window across 50 ms RTT
+print(f"64KB @ 50ms RTT:  {max_throughput_mbps(65536, 50):.2f} Mbps")
+# With TCP Window Scaling (1 MB effective window across 50 ms RTT)
+print(f"1MB  @ 50ms RTT:  {max_throughput_mbps(1024*1024, 50):.2f} Mbps")`,
+      explanation:
+        "Shows why high-latency links need TCP Window Scaling (RFC 7323): throughput is bounded by `Window / RTT` regardless of physical link speed.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Saying Slow Start increases cwnd slowly.",
+        correction: "Slow Start actually doubles cwnd every RTT (exponential growth); it is only 'slow' relative to sending at full line rate immediately.",
+      },
+      {
+        mistake: "Confusing rwnd with cwnd.",
+        correction: "rwnd comes from the receiver's OS socket buffer; cwnd is estimated by the sender for the network path.",
+      },
+      {
+        mistake: "Ignoring bufferbloat when analyzing latency spikes.",
+        correction: "Oversized router queues delay loss signals, inflating RTT massively before loss-based TCP slows down.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "How does TCP differentiate mild congestion from severe congestion?",
+        answer: "Three duplicate ACKs imply later packets are still arriving (mild congestion → Fast Recovery cuts cwnd roughly in half). A retransmission timeout (RTO) implies severe congestion (cwnd resets to 1 MSS and restarts Slow Start).",
+      },
+      {
+        question: "What is the Bandwidth-Delay Product (BDP)?",
+        answer: "BDP = Bandwidth × RTT represents the amount of data that must be in flight simultaneously to keep a network pipe completely full.",
+      },
+      {
+        question: "How does BBR differ from CUBIC?",
+        answer: "CUBIC reacts to packet loss and fills router buffers before backing off. BBR actively measures delivery rate and minimum RTT to pace packets near the optimal BDP point with lower queueing delay.",
+      },
+    ],
+    references: [
+      { title: "RFC 9293 — Transmission Control Protocol (TCP)", url: "https://www.rfc-editor.org/rfc/rfc9293" },
+      { title: "RFC 5681 — TCP Congestion Control", url: "https://www.rfc-editor.org/rfc/rfc5681" },
+    ],
+    relatedConcepts: ["tcp-vs-udp", "http3-and-quic", "osi-vs-tcp-ip-model"],
+    relatedCourse: {
+      title: "Computer Networks & Internet",
+      route: "/learning/networks",
+      description: "Master TCP congestion control, bufferbloat, routing, and packet diagnostics.",
+    },
+    relatedModules: [
+      { title: "Networks Module 8: TCP Reliability & Congestion Control", route: "/learning/networks/tcp" },
+      { title: "Networks Module 21: BGP, OSPF & Bufferbloat", route: "/learning/networks/advanced-routing" },
+    ],
+    relatedGuides: ["/guides/technical-interview-preparation-roadmap"],
+    practiceAction: {
+      label: "Practice TCP Congestion Interview",
+      to: "/ai-interview/computer-networks",
+      summary: "Explain rwnd vs cwnd, AIMD, fast retransmit, and BDP calculations.",
+    },
+  },
+  {
+    slug: "nat-arp-dhcp-icmp",
+    category: "networks",
+    subcategory: "Network & Link Layers",
+    difficulty: "Beginner",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "ARP, DHCP, NAT & ICMP Explained: How Local Networks Actually Work",
+    metaTitle: "ARP, DHCP, NAT & ICMP Explained | PrepSpaces",
+    description:
+      "Understand how a host joins a network and reaches the internet using DHCP (DORA), ARP MAC discovery, NAT/PAT translation, and ICMP diagnostics.",
+    directAnswer:
+      "When a device joins an Ethernet/Wi-Fi LAN, DHCP leases an IP address and gateway (DORA), ARP maps local IPv4 addresses to MAC addresses, NAT translates private RFC 1918 addresses to a public IP using port mappings, and ICMP carries error signals and diagnostics like ping and traceroute.",
+    sections: [
+      {
+        heading: "Bootstrapping Connectivity: DHCP → ARP → NAT",
+        paragraphs: [
+          "DHCP uses four UDP messages—Discover, Offer, Request, Acknowledge (DORA)—to assign an IP, subnet mask, default gateway, and DNS server automatically. Before sending the first packet to the gateway IP, the host broadcasts an ARP Request asking which MAC address owns that gateway IP, then caches the reply.",
+          "Because private IPv4 ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) are non-routable on the public internet, the home or cloud NAT gateway rewrites the source IP and ephemeral port on outbound packets and tracks the translation table to route replies back.",
+        ],
+      },
+      {
+        heading: "How ICMP Powers ping and traceroute",
+        paragraphs: [
+          "ICMP runs directly atop IP (no TCP/UDP ports). `ping` sends Echo Request and measures Echo Reply RTT and loss. `traceroute` sends probes with incrementing IP TTL (`1, 2, 3...`), collecting ICMP Time Exceeded messages from each intermediate router until the destination responds.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Core LAN & Routing Helper Protocols",
+      headers: ["Protocol", "Layer", "Primary Job", "Scope"],
+      rows: [
+        ["DHCP", "Application (UDP 67/68)", "Leases IP, mask, gateway, DNS", "Local broadcast/relay"],
+        ["ARP", "Link / Network glue", "Maps IPv4 → MAC address", "Same L2 subnet only"],
+        ["NAT / PAT", "Network + Transport", "Maps private IP:port ↔ public IP:port", "Router/VPC edge"],
+        ["ICMP", "Network", "Error reporting, ping, traceroute, PMTUD", "End-to-end / hops"],
+      ],
+    },
+    codeExample: {
+      title: "Inspect ARP, DHCP Lease & Route State on Linux",
+      language: "bash",
+      code: `# Inspect IP address, CIDR mask, and MAC
+ip addr show
+
+# Inspect ARP / neighbor cache (IP -> MAC mappings)
+ip neigh show
+
+# Inspect routing table (default gateway)
+ip route show
+
+# Trace hop-by-hop latency using TTL expiration
+traceroute -n 1.1.1.1`,
+      explanation:
+        "Use `ip addr`, `ip neigh`, `ip route`, and `traceroute` in sequence to isolate L2 vs L3 vs gateway reachability faults quickly.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Thinking ARP resolves MAC addresses across the internet.",
+        correction: "ARP is strictly confined to the local broadcast domain (L2 subnet); remote packets use the default gateway's MAC address as the next hop.",
+      },
+      {
+        mistake: "Confusing NAT with a security firewall.",
+        correction: "NAT happens to drop unsolicited inbound packets without a mapping, but true security requires explicit stateful firewall rules.",
+      },
+      {
+        mistake: "Blocking all ICMP packets blindly.",
+        correction: "Blocking ICMP Type 3 Code 4 breaks Path MTU Discovery (PMTUD), causing silent hangs on large TLS/TCP payloads.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "Walk through DHCP DORA.",
+        answer: "Discover (client broadcasts looking for a server), Offer (server proposes an IP lease), Request (client formally requests the offered IP), Acknowledge (server confirms lease duration, subnet mask, gateway, and DNS).",
+      },
+      {
+        question: "Why does a destination MAC change at every router hop while destination IP stays constant?",
+        answer: "IP headers route end-to-end across networks, while Ethernet L2 frames are stripped and rewritten at each router hop for the next physical link.",
+      },
+      {
+        question: "How does PAT (Port Address Translation) let 50 laptops share one public IP?",
+        answer: "The router maps each private `(src IP, src port)` pair to a unique `(public IP, translated port)` entry in its NAT state table.",
+      },
+    ],
+    references: [
+      { title: "RFC 2131 — Dynamic Host Configuration Protocol (DHCP)", url: "https://www.rfc-editor.org/rfc/rfc2131" },
+      { title: "RFC 826 — Address Resolution Protocol (ARP)", url: "https://www.rfc-editor.org/rfc/rfc826" },
+    ],
+    relatedConcepts: ["cidr-and-subnetting", "osi-vs-tcp-ip-model", "dns-resolution"],
+    relatedCourse: {
+      title: "Computer Networks & Internet",
+      route: "/learning/networks",
+      description: "Build fluency across subnetting, switching, routing, and packet troubleshooting.",
+    },
+    relatedModules: [
+      { title: "Networks Module 4: IPv4 Addressing & Subnetting", route: "/learning/networks/ipv4" },
+      { title: "Networks Module 17: Packet Analysis & Troubleshooting", route: "/learning/networks/packet-analysis" },
+    ],
+    relatedGuides: ["/guides/interview-questions-for-freshers"],
+    practiceAction: {
+      label: "Practice Core Networking Interview",
+      to: "/ai-interview/computer-networks",
+      summary: "Explain DHCP, ARP, NAT, and ICMP troubleshooting flows clearly.",
+    },
+  },
+  {
+    slug: "zero-trust-architecture",
+    category: "cybersecurity",
+    subcategory: "Defensive Architecture",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Zero Trust Architecture (NIST SP 800-207): Principles & Implementation",
+    metaTitle: "Zero Trust Architecture (NIST 800-207) | PrepSpaces",
+    description:
+      "Learn Zero Trust security principles under NIST SP 800-207: verify explicitly, least privilege, microsegmentation, mTLS, and Policy Engine design.",
+    directAnswer:
+      "Zero Trust is a security architecture model (formalized in NIST SP 800-207) that removes implicit trust based solely on network location—such as being inside a corporate LAN or VPN. Every request must be continuously authenticated, authorized per resource, encrypted in transit, and evaluated against identity and device posture.",
+    sections: [
+      {
+        heading: "Why Castle-and-Moat Security Fails Modern Systems",
+        paragraphs: [
+          "Legacy perimeter defenses assumed everything outside the firewall was hostile and everything inside was trustworthy. Remote work, SaaS, multi-cloud APIs, and lateral movement after a single phishing compromise invalidated that boundary.",
+          "Zero Trust places Policy Enforcement Points (PEPs) directly in front of applications and services, backed by a Policy Decision Point (Policy Engine + Administrator) that evaluates identity, MFA, device health, location, and least-privilege scopes on every call.",
+        ],
+      },
+      {
+        heading: "Core Building Blocks in Production",
+        paragraphs: [
+          "Strong implementations pair short-lived phishing-resistant credentials (OIDC + FIDO2/WebAuthn), workload identity (SPIFFE/SPIRE or cloud IAM roles), mutual TLS (mTLS) between microservices, microsegmentation (Kubernetes NetworkPolicies or security groups), and centralized audit telemetry into SIEM.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Perimeter Security vs Zero Trust",
+      headers: ["Aspect", "Castle-and-Moat (Legacy)", "Zero Trust (NIST SP 800-207)"],
+      rows: [
+        ["Trust Basis", "Network IP / VPN membership", "Explicit identity + device + context"],
+        ["Blast Radius", "Wide lateral movement inside LAN", "Microsegmented per service/resource"],
+        ["Service-to-Service", "Often plaintext inside VPC", "Encrypted mTLS + workload identity"],
+        ["Session Validity", "Long-lived static credentials", "Short-lived, continuously evaluated"],
+      ],
+    },
+    codeExample: {
+      title: "Kubernetes Zero Trust Default-Deny NetworkPolicy",
+      language: "yaml",
+      code: `apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: payments
+spec:
+  podSelector: {}   # Applies to every pod in namespace
+  policyTypes:
+    - Ingress
+    - Egress
+# Then add explicit allow-list policies only for required service-to-service paths.`,
+      explanation:
+        "A default-deny Kubernetes NetworkPolicy removes implicit pod-to-pod trust so compromised workloads cannot probe unrelated internal services.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Buying a VPN replacement and calling it complete Zero Trust.",
+        correction: "Zero Trust is an architectural strategy spanning identity, devices, workloads, networks, and continuous telemetry—not a single vendor box.",
+      },
+      {
+        mistake: "Keeping long-lived static API keys between microservices.",
+        correction: "Rotate automatically using short-lived OIDC/SPIFFE tokens or cloud IAM workload roles.",
+      },
+      {
+        mistake: "Ignoring egress controls.",
+        correction: "Restricting outbound traffic prevents compromised services from exfiltrating data or calling arbitrary external endpoints.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What are the three core pillars of Zero Trust?",
+        answer: "Verify every request explicitly, enforce least-privilege access (just-in-time / just-enough-access), and assume breach by microsegmenting, encrypting, and logging everything.",
+      },
+      {
+        question: "What are PEP and PDP in NIST SP 800-207?",
+        answer: "The Policy Enforcement Point (PEP) intercepts traffic and enables/monitors/terminates connections. The Policy Decision Point (PDP) decides whether to allow or deny each request based on enterprise policies.",
+      },
+      {
+        question: "How does mTLS support Zero Trust?",
+        answer: "Mutual TLS authenticates both client and server using cryptographic certificates, preventing spoofing and eavesdropping on internal east-west traffic.",
+      },
+    ],
+    references: [
+      { title: "NIST SP 800-207 — Zero Trust Architecture", url: "https://csrc.nist.gov/pubs/sp/800/207/final" },
+      { title: "CISA Zero Trust Maturity Model", url: "https://www.cisa.gov/zero-trust-maturity-model" },
+    ],
+    relatedConcepts: ["jwt-security-and-oauth2", "stride-threat-modeling", "iam-least-privilege"],
+    relatedCourse: {
+      title: "Cybersecurity Masterclass",
+      route: "/learning/cybersecurity",
+      description: "Master defensive architecture, IAM, Zero Trust, OWASP Top 10, and SIEM.",
+    },
+    relatedModules: [
+      { title: "Cybersecurity Module 10: Identity & Access Management", route: "/learning/cybersecurity/iam" },
+      { title: "Networks Module 22: Zero Trust & Security Architecture", route: "/learning/networks/security-architecture" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice Zero Trust Security Interview",
+      to: "/ai-interview/cybersecurity",
+      summary: "Explain NIST SP 800-207, mTLS, and microsegmentation trade-offs aloud.",
+    },
+  },
+  {
+    slug: "hashing-vs-encryption-pki",
+    category: "cybersecurity",
+    subcategory: "Cryptography & PKI",
+    difficulty: "Intermediate",
+    readTime: "9 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Hashing vs Encryption, Digital Signatures & PKI Explained",
+    metaTitle: "Hashing vs Encryption & PKI Guide | PrepSpaces",
+    description:
+      "Compare cryptographic hashing (SHA-256, Argon2id), symmetric/asymmetric encryption (AES-GCM, RSA/ECC), digital signatures, and X.509 PKI certificates.",
+    directAnswer:
+      "Hashing (SHA-256, Argon2id) is a one-way function for integrity and password storage. Encryption (AES-GCM symmetric, RSA/ECC asymmetric) is reversible with a key for confidentiality. Digital signatures combine hashing with a private key for authenticity and non-repudiation, anchored by X.509 PKI certificate chains.",
+    sections: [
+      {
+        heading: "Confidentiality, Integrity, and Authenticity Primitives",
+        paragraphs: [
+          "Security failures frequently stem from picking the wrong primitive—such as encrypting passwords with reversible AES or hashing passwords with fast SHA-256 without memory hardness or salt. Always pair each security goal with the right algorithm.",
+          "Symmetric ciphers like AES-256-GCM (authenticated encryption) are orders of magnitude faster than asymmetric algorithms like RSA or ECDSA. Real protocols like TLS 1.3 use asymmetric crypto strictly for handshake authentication and key exchange (ECDHE), then switch to AES-GCM or ChaCha20-Poly1305 for bulk data.",
+        ],
+      },
+      {
+        heading: "How PKI & Certificate Chains Establish Trust",
+        paragraphs: [
+          "An X.509 certificate binds a domain name and public key together, signed by a Certificate Authority (CA). Browsers ship with trusted root CA certificates and verify the signature chain from leaf → intermediate → root, checking expiration, hostname match (SAN), and revocation status.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Encoding vs Hashing vs Encryption vs Signing",
+      headers: ["Technique", "Reversible?", "Key Used?", "Primary Security Goal"],
+      rows: [
+        ["Encoding (Base64)", "Yes (anyone)", "None", "Transport formatting (NO security)"],
+        ["Hashing (SHA-256)", "No (one-way)", "None", "Integrity / content digest"],
+        ["Password KDF (Argon2id)", "No (slow/salted)", "Random salt", "Password storage defense"],
+        ["Symmetric (AES-256-GCM)", "Yes", "Shared secret", "Fast confidentiality + integrity"],
+        ["Asymmetric (RSA/ECC)", "Yes / Sign", "Public + Private", "Key exchange & digital signatures"],
+      ],
+    },
+    codeExample: {
+      title: "Authenticated Encryption (AES-256-GCM) vs SHA-256 Digest in Node.js",
+      language: "javascript",
+      code: `import crypto from "node:crypto";
+
+// 1. One-way SHA-256 digest (integrity — NOT for passwords!)
+const digest = crypto.createHash("sha256").update("release-v1.0.tar").digest("hex");
+
+// 2. Authenticated symmetric encryption (AES-256-GCM)
+const key = crypto.randomBytes(32);
+const iv = crypto.randomBytes(12); // Unique 96-bit nonce per message!
+const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+const ct = Buffer.concat([cipher.update("sensitive payload", "utf8"), cipher.final()]);
+const tag = cipher.getAuthTag();
+
+// Verify & decrypt
+const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv);
+decipher.setAuthTag(tag);
+const plain = Buffer.concat([decipher.update(ct), decipher.final()]).toString("utf8");
+console.log({ digestLen: digest.length, plain });`,
+      explanation:
+        "Uses AES-256-GCM with a fresh random 12-byte IV and authentication tag so any tampering fails decryption immediately.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Hashing passwords with raw SHA-256 or MD5.",
+        correction: "Fast hashes let GPUs guess billions of passwords per second. Use Argon2id, scrypt, or bcrypt with unique salts.",
+      },
+      {
+        mistake: "Reusing a nonce/IV with AES-GCM under the same key.",
+        correction: "IV reuse breaks GCM confidentiality and authenticity catastrophically; always generate a unique nonce per encryption.",
+      },
+      {
+        mistake: "Encrypting with a private key and calling it confidentiality.",
+        correction: "Anyone holding the public key can verify/read it; signing uses the private key, encrypting uses the recipient's public key.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "Why use hybrid encryption in TLS instead of RSA for all payload data?",
+        answer: "Asymmetric RSA/ECC operations are hundreds of times slower than AES-GCM/ChaCha20 and unsuitable for bulk streams. TLS uses asymmetric crypto only for authentication and ephemeral key exchange (ECDHE).",
+      },
+      {
+        question: "What does a digital signature prove?",
+        answer: "Integrity (the message wasn't altered), authenticity (signed by the holder of the private key), and non-repudiation (the signer cannot credibly deny signing it if the key stays secret).",
+      },
+      {
+        question: "Why is AES-GCM preferred over AES-ECB?",
+        answer: "ECB leaks identical plaintext block patterns and lacks integrity protection. GCM provides randomized encryption with an authentication tag (AEAD).",
+      },
+    ],
+    references: [
+      { title: "OWASP Password Storage Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" },
+      { title: "NIST FIPS 197 — Advanced Encryption Standard (AES)", url: "https://csrc.nist.gov/pubs/fips/197/final" },
+    ],
+    relatedConcepts: ["http-vs-https-tls", "jwt-security-and-oauth2", "zero-trust-architecture"],
+    relatedCourse: {
+      title: "Cybersecurity Masterclass",
+      route: "/learning/cybersecurity",
+      description: "Master cryptography, PKI, IAM, defensive web engineering, and incident response.",
+    },
+    relatedModules: [
+      { title: "Cybersecurity Module 11: Cryptography & PKI", route: "/learning/cybersecurity/cryptography" },
+      { title: "Networks Module 22: TLS 1.3 Certificate Lifecycle", route: "/learning/networks/security-architecture" },
+    ],
+    relatedGuides: ["/guides/interview-questions-for-freshers"],
+    practiceAction: {
+      label: "Practice Cryptography Interview",
+      to: "/ai-interview/cybersecurity",
+      summary: "Explain hashing, Argon2id, AES-GCM, RSA, and PKI certificate chains.",
+    },
+  },
+  {
+    slug: "firewall-vs-ids-vs-ips",
+    category: "cybersecurity",
+    subcategory: "Network Defense & SOC",
+    difficulty: "Beginner",
+    readTime: "7 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Firewall vs IDS vs IPS & SIEM/SOAR Explained",
+    metaTitle: "Firewall vs IDS vs IPS & SIEM Explained | PrepSpaces",
+    description:
+      "Compare network firewalls, WAFs, IDS (detection), IPS (inline prevention), SIEM log correlation, and SOAR automated defense workflows.",
+    directAnswer:
+      "A firewall filters traffic against explicit allow/deny rules. An IDS (Intrusion Detection System) passively inspects copies of traffic and raises alerts on suspicious patterns. An IPS (Intrusion Prevention System) sits inline to block malicious flows automatically. SIEM centralizes and correlates alerts, while SOAR automates response playbooks.",
+    sections: [
+      {
+        heading: "How Layered Network Defense Works Together",
+        paragraphs: [
+          "No single control stops every threat. Firewalls shrink the exposed attack surface at L3/L4 (IP/port) and L7 (WAF rules for HTTP/SQLi/XSS), while IDS/IPS engines like Suricata inspect packet payloads and protocol behavior against signatures and anomaly baselines.",
+          "Because alerts from firewalls, cloud IAM, EDR, and IPS overwhelm analysts individually, a SIEM aggregates and correlates events across the timeline. SOAR layers repeatable, human-approved automation—such as enriching IPs, opening tickets, or isolating a lab host.",
+        ],
+      },
+      {
+        heading: "IDS vs IPS Operational Trade-Offs",
+        paragraphs: [
+          "An out-of-band IDS (receiving mirrored SPAN/TAP traffic) adds zero latency and cannot break production traffic on false positives, but it cannot stop a packet in flight. An inline IPS blocks known exploits immediately, so tuning false positives and fail-open vs fail-closed design are critical.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Firewall vs IDS vs IPS vs SIEM vs SOAR",
+      headers: ["Control", "Placement", "Primary Action", "Key Trade-Off"],
+      rows: [
+        ["Firewall / WAF", "Inline", "Allow/drop by rules & L7 policy", "Misses allowed-port exploits alone"],
+        ["IDS", "Out-of-band (mirror)", "Detect & alert only", "Zero outage risk; cannot block inline"],
+        ["IPS", "Inline", "Detect & drop/reset actively", "False positives can block valid traffic"],
+        ["SIEM", "Central analytics", "Aggregate, correlate & hunt logs", "Storage cost & alert fatigue"],
+        ["SOAR", "Orchestration layer", "Automated response playbooks", "Requires clean, tuned alerts"],
+      ],
+    },
+    codeExample: {
+      title: "Sample Authorized Lab Suricata Alert Rule",
+      language: "text",
+      code: `# Alert on plain HTTP Basic Auth transmitted unencrypted inside an isolated lab
+alert http any any -> $HOME_NET any (msg:"Lab Cleartext HTTP Basic Auth"; \
+  flow:established,to_server; http.header; content:"Authorization|3a| Basic"; nocase; \
+  classtype:policy-violation; sid:1000042; rev:1;)`,
+      explanation:
+        "Illustrative defensive detection rule for an authorized lab: matches unencrypted HTTP Basic Auth headers so operators enforce TLS instead.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Assuming encrypted TLS payloads can be inspected without termination.",
+        correction: "Network IDS/IPS sees only SNI/metadata unless traffic is inspected at a terminating proxy/WAF or via host-based EDR/eBPF telemetry.",
+      },
+      {
+        mistake: "Deploying IPS in aggressive block mode before baselining alerts.",
+        correction: "Run in detection-only mode first to tune out false positives before enabling inline drops.",
+      },
+      {
+        mistake: "Sending every raw log blindly to SIEM with no detection engineering.",
+        correction: "Prioritize high-signal security telemetry and map rules to ATT&CK tactics to prevent analyst burnout.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What is the main difference between IDS and IPS?",
+        answer: "An IDS passively monitors mirrored traffic and alerts analysts without blocking packets. An IPS sits inline in the traffic path and actively drops or resets malicious flows.",
+      },
+      {
+        question: "Why does defense-in-depth pair firewalls with IDS/IPS and SIEM?",
+        answer: "Firewalls enforce coarse access rules, IDS/IPS inspect deeper protocol/signature behaviors, and SIEM correlates subtle multi-stage events across hosts, identity, and network logs.",
+      },
+      {
+        question: "What is the difference between signature-based and anomaly-based detection?",
+        answer: "Signature-based detection matches known exploit patterns with low false positives but misses novel attacks. Anomaly-based detection flags deviations from baselines, catching unknown threats at higher false-positive risk.",
+      },
+    ],
+    references: [
+      { title: "MITRE ATT&CK Enterprise Framework", url: "https://attack.mitre.org/" },
+      { title: "NIST Cybersecurity Framework (CSF) 2.0", url: "https://www.nist.gov/cyberframework" },
+    ],
+    relatedConcepts: ["zero-trust-architecture", "stride-threat-modeling", "nat-arp-dhcp-icmp"],
+    relatedCourse: {
+      title: "Cybersecurity Masterclass",
+      route: "/learning/cybersecurity",
+      description: "Learn defensive network security, SOC operations, SIEM, and incident response.",
+    },
+    relatedModules: [
+      { title: "Cybersecurity Module 19: SOC, SIEM & Detection", route: "/learning/cybersecurity/soc-siem" },
+      { title: "Networks Module 19: IDS, IPS & SOC Operations", route: "/learning/networks/ids-ips-soc" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice SOC & Network Defense Interview",
+      to: "/ai-interview/cybersecurity",
+      summary: "Walk through firewall, IDS/IPS, WAF, and SIEM incident workflows.",
     },
   },
 ];

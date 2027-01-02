@@ -21,6 +21,9 @@ import {
 } from "../Componets/ModuleNav";
 import { hasMockInterview } from "../utils/platformStats";
 import { buildInterviewUrl } from "../utils/interviewParams";
+import { COURSE_SEO_ENRICHMENT } from "../data/courseSeoEnrichment";
+import { BRAND_INFO } from "../data/seoContent";
+import { getRelatedGuidesForTopic } from "../utils/guideHelpers";
 
 const TRACK_OVERVIEW_DATA = {
   devops: {
@@ -139,6 +142,8 @@ const TRACK_OVERVIEW_DATA = {
 
 export default function TrackOverview({ trackId = "devops" }) {
   const track = TRACK_OVERVIEW_DATA[trackId] || TRACK_OVERVIEW_DATA.devops;
+  const enrichment = COURSE_SEO_ENRICHMENT[trackId] || null;
+  const relatedGuides = getRelatedGuidesForTopic(trackId).slice(0, 3);
   const firstModule = track.modules[0];
   const interviewAvailable = hasMockInterview(trackId);
 
@@ -175,7 +180,15 @@ export default function TrackOverview({ trackId = "devops" }) {
             {track.title}
           </h1>
 
-          <p className="text-base text-[#555555] leading-relaxed max-w-2xl">
+          <p className="text-[13px] text-[#6B6B6B]">
+            Last updated: {BRAND_INFO.lastUpdated} · {BRAND_INFO.reviewerAttribution}
+          </p>
+
+          <p className="text-base text-[#333333] leading-relaxed max-w-2xl">
+            {enrichment?.directDefinition || track.outcome}
+          </p>
+
+          <p className="text-[15px] text-[#555555] leading-relaxed max-w-2xl">
             {track.outcome}
           </p>
 
@@ -191,7 +204,15 @@ export default function TrackOverview({ trackId = "devops" }) {
               </Link>
             )}
 
-            {interviewAvailable && (
+            {enrichment?.interviewRoute ? (
+              <Link
+                to={enrichment.interviewRoute}
+                className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[#C2410C] hover:underline"
+              >
+                <span>{enrichment.interviewLabel}</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            ) : interviewAvailable ? (
               <Link
                 to={buildInterviewUrl({ target: "/interview", topic: trackId, role: trackId })}
                 className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[#C2410C] hover:underline"
@@ -199,9 +220,22 @@ export default function TrackOverview({ trackId = "devops" }) {
                 <span>Try a mock question</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
-            )}
+            ) : null}
           </div>
         </section>
+
+        {enrichment?.keyTakeaways?.length > 0 && (
+          <section aria-labelledby="takeaways-heading" className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-3">
+            <h2 id="takeaways-heading" className="text-xl font-extrabold text-[#111111]">
+              Key Takeaways
+            </h2>
+            <ul className="list-disc pl-5 space-y-2 text-[15px] text-[#444444] leading-relaxed">
+              {enrichment.keyTakeaways.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section aria-labelledby="syllabus-heading" className="space-y-4">
           <h2 id="syllabus-heading" className="text-2xl font-extrabold text-[#111111]">
@@ -234,6 +268,85 @@ export default function TrackOverview({ trackId = "devops" }) {
               </li>
             ))}
           </ol>
+        </section>
+
+        {enrichment?.comparisonTable && (
+          <section className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-4">
+            <h2 className="text-xl font-extrabold text-[#111111]">
+              {enrichment.comparisonTable.heading}
+            </h2>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-[14px]">
+                <thead>
+                  <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA]">
+                    {enrichment.comparisonTable.headers.map((h) => (
+                      <th key={h} scope="col" className="px-4 py-3 font-bold text-[#111111]">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E5E5E5]">
+                  {enrichment.comparisonTable.rows.map((row) => (
+                    <tr key={row[0]}>
+                      <th scope="row" className="px-4 py-3 font-semibold text-[#111111]">
+                        {row[0]}
+                      </th>
+                      {row.slice(1).map((cell, ci) => (
+                        <td key={ci} className="px-4 py-3 text-[#444444]">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {enrichment?.faqs?.length > 0 && (
+          <section className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-5">
+            <h2 className="text-xl font-extrabold text-[#111111]">
+              Frequently Asked Questions
+            </h2>
+            <div className="space-y-4">
+              {enrichment.faqs.map((faq) => (
+                <div key={faq.question} className="space-y-1.5 border-b border-[#F0F0F0] pb-4 last:border-b-0 last:pb-0">
+                  <h3 className="text-[16px] font-bold text-[#111111]">{faq.question}</h3>
+                  <p className="text-[15px] text-[#444444] leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-4">
+          <h2 className="text-xl font-extrabold text-[#111111]">
+            Authoritative References &amp; Related Prep
+          </h2>
+          {enrichment?.primaryReferences?.length > 0 && (
+            <ul className="list-disc pl-5 space-y-1.5 text-[14px] text-[#444444]">
+              {enrichment.primaryReferences.map((ref) => (
+                <li key={ref.url}>
+                  <a href={ref.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#111111] underline hover:text-[#C2410C]">
+                    {ref.title}
+                  </a>{" "}
+                  ({ref.publisher})
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="flex flex-wrap gap-3 pt-2 text-[14px]">
+            <Link to={`/concepts/${trackId === "operating-systems" ? "os" : trackId === "computer-networks" ? "networks" : trackId === "frontend-engineering" ? "frontend" : trackId === "backend-engineering" ? "backend" : trackId}`} className="font-semibold text-[#C2410C] hover:underline">
+              Browse Concept Guides →
+            </Link>
+            {relatedGuides.map((g) => (
+              <Link key={g.route} to={g.route} className="font-semibold text-[#111111] hover:underline">
+                {g.title} →
+              </Link>
+            ))}
+          </div>
         </section>
       </main>
 

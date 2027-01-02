@@ -100,7 +100,7 @@ export const CONCEPT_CATEGORIES = [
       "Learn DevOps & SRE concepts: containers vs VMs, Kubernetes probes & pods, Blue-Green vs Canary rollouts, Terraform locking, and error budgets.",
     overview:
       "Connect kernel namespaces and container orchestration cleanly with declarative IaC state safety, progressive delivery, and error-budget engineering.",
-    companionCourse: { title: "DevOps & SRE Track (12 Modules)", route: "/learning/devops/linux" },
+    companionCourse: { title: "DevOps & SRE Track (12 Modules)", route: "/learning/devops" },
   },
   {
     id: "system-design",

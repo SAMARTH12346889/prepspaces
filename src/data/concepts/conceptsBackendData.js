@@ -1093,6 +1093,311 @@ FROM {{ ref('stg_lesson_completions') }}
       { title: "Data Engineering Module 12: Workflow Orchestration with Airflow", route: "/learning/data-engineering/airflow-orchestration" },
       { title: "Data Engineering Module 13: Analytics Engineering & dbt", route: "/learning/data-engineering/analytics-engineering-dbt" },
     ],
-    practiceAction: { label: "Practice Airflow & dbt Interview", to: "/ai-interview" },
+    practiceAction: { label: "Practice Airflow & dbt Interview", to: "/ai-interview/data-engineering" },
+  },
+  {
+    slug: "database-isolation-levels",
+    category: "backend",
+    subcategory: "Databases & Concurrency",
+    difficulty: "Intermediate",
+    readTime: "9 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "SQL Database Isolation Levels & MVCC Explained (Dirty, Fuzzy & Phantom Reads)",
+    metaTitle: "SQL Isolation Levels & MVCC Explained | PrepSpaces",
+    description:
+      "Master ANSI SQL isolation levels—Read Uncommitted, Read Committed, Repeatable Read, Serializable—plus MVCC snapshots, write skew, and locking fixes.",
+    directAnswer:
+      "Database isolation levels control how concurrent transactions see each other's uncommitted or committed changes, trading correctness against throughput. The four ANSI SQL levels are Read Uncommitted, Read Committed (PostgreSQL default), Repeatable Read (MySQL InnoDB default), and Serializable.",
+    sections: [
+      {
+        heading: "Three Classic Read Anomalies (Plus Write Skew)",
+        paragraphs: [
+          "A dirty read observes another transaction's uncommitted change that may later roll back. A non-repeatable (fuzzy) read gets two different values when re-reading the same row. A phantom read sees new rows appear in a repeated range query.",
+          "Under Snapshot Isolation (MVCC), readers never block writers because each query reads a consistent version snapshot. However, two concurrent transactions can read overlapping snapshots and commit disjoint writes that violate a business invariant (write skew—e.g., both on-call doctors going off shift at once). Only Serializable (SSI or locking) catches write skew automatically.",
+        ],
+      },
+      {
+        heading: "PostgreSQL vs MySQL InnoDB Defaults",
+        paragraphs: [
+          "PostgreSQL defaults to Read Committed and implements Repeatable Read with Snapshot Isolation (preventing phantoms too!). MySQL InnoDB defaults to Repeatable Read using MVCC + next-key gap locks.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "ANSI SQL Isolation Levels vs Prevented Anomalies",
+      headers: ["Level", "Dirty Read", "Non-Repeatable Read", "Phantom Read", "Write Skew"],
+      rows: [
+        ["Read Uncommitted", "Possible", "Possible", "Possible", "Possible"],
+        ["Read Committed", "Prevented", "Possible", "Possible", "Possible"],
+        ["Repeatable Read", "Prevented", "Prevented", "ANSI: Possible (PG: Prevented)", "Possible"],
+        ["Serializable", "Prevented", "Prevented", "Prevented", "Prevented"],
+      ],
+    },
+    codeExample: {
+      title: "Explicit Atomic Balance Update & SELECT FOR UPDATE (PostgreSQL)",
+      language: "sql",
+      code: `BEGIN;
+-- Pessimistic row lock prevents lost updates across concurrent withdrawals
+SELECT balance
+FROM accounts
+WHERE id = 101
+FOR UPDATE;
+
+UPDATE accounts
+SET balance = balance - 500
+WHERE id = 101 AND balance >= 500;
+COMMIT;`,
+      explanation:
+        "Row-level `FOR UPDATE` locking serializes competing updates on the same account without forcing the entire database to run at `SERIALIZABLE`.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Checking balance in app code under Read Committed and then issuing UPDATE.",
+        correction: "Classic race condition (lost update / double spend); enforce atomic conditional UPDATE (`WHERE balance >= amount`) or `SELECT ... FOR UPDATE`.",
+      },
+      {
+        mistake: "Assuming MVCC Snapshot Isolation equals Serializable.",
+        correction: "Snapshot Isolation permits write skew; use `SERIALIZABLE` (with retry loop on `40001` errors) or explicit locking.",
+      },
+      {
+        mistake: "Setting `SERIALIZABLE` without retrying serialization failures.",
+        correction: "Serializable engines abort conflicting transactions with SQLSTATE `40001`; application code must retry them safely.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "How does MVCC prevent readers from blocking writers?",
+        answer: "MVCC stores multiple timestamped/tx-id row versions. Writers append a new version instead of overwriting in place, while readers query the snapshot committed before their transaction/statement began.",
+      },
+      {
+        question: "Give a real example of write skew.",
+        answer: "Invariant: at least one doctor must remain on call. Alice and Bob both read count=2 inside concurrent snapshots, then each marks themselves off call and commits—leaving 0 doctors on call.",
+      },
+      {
+        question: "How do you prevent double-booking a seat safely?",
+        answer: "Add a UNIQUE constraint on `(show_id, seat_no)` inside the database (or lock the seat row with `SELECT ... FOR UPDATE`), treating the DB constraint as the final source of truth.",
+      },
+    ],
+    references: [
+      { title: "PostgreSQL Documentation — Transaction Isolation", url: "https://www.postgresql.org/docs/current/transaction-iso.html" },
+      { title: "MySQL InnoDB Transaction Isolation Levels", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html" },
+    ],
+    relatedConcepts: ["database-indexing-acid", "orm-and-n-plus-one-queries", "database-sharding-and-replication"],
+    relatedCourse: {
+      title: "Backend Engineering Master Course",
+      route: "/courses/backend-engineering",
+      description: "Design reliable SQL schemas, ACID transactions, locks, and high-throughput APIs.",
+    },
+    relatedModules: [
+      { title: "Backend Module 4: Database Persistence & SQL", route: "/learning/backend-engineering/database-persistence" },
+      { title: "Backend Module 6: Validation & Reliability", route: "/learning/backend-engineering/validation-reliability" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice Backend SQL Interview",
+      to: "/ai-interview/backend-developer",
+      summary: "Explain MVCC, isolation anomalies, write skew, and locking strategies.",
+    },
+  },
+  {
+    slug: "orm-and-n-plus-one-queries",
+    category: "backend",
+    subcategory: "Persistence & Performance",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "ORM & the N+1 Query Problem: Detection, Joins, Batching & Connection Pools",
+    metaTitle: "N+1 Query Problem & ORM Optimization | PrepSpaces",
+    description:
+      "Diagnose and fix ORM N+1 query explosions using eager JOIN FETCH, IN batching, DataLoader patterns, query logging, and HikariCP/PgBouncer pooling.",
+    directAnswer:
+      "The N+1 query problem happens when an application fetches N parent records in 1 query and then executes N separate lazy queries to load each child relation—turning 1 database round-trip into N+1. Fix it with SQL joins (eager loading), batched `IN (...)` queries, or DataLoader grouping.",
+    sections: [
+      {
+        heading: "Why N+1 Queries Destroy API Latency",
+        paragraphs: [
+          "With a local dev database (0.2 ms RTT), 101 sequential queries finish in ~20 ms and look fine. In production (2 ms RTT across subnets or managed DB pools), 101 round-trips add >200 ms of pure network wait per request and hog connection pool slots under concurrency.",
+        ],
+      },
+      {
+        heading: "Fixing N+1 Across SQL, JPA & GraphQL",
+        paragraphs: [
+          "For single-valued relations (`ManyToOne`), use `LEFT JOIN FETCH` or SQL `JOIN`. For multiple collections, prefer batched `WHERE parent_id IN (...)` queries (`@BatchSize` / `selectinload`) to avoid giant Cartesian product duplication across rows. In GraphQL resolvers, batch keys per request tick using DataLoader.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "N+1 Fix Strategies Compared",
+      headers: ["Technique", "DB Round-Trips", "Risk / Trade-Off", "Best Fit"],
+      rows: [
+        ["Lazy Loading (N+1)", "1 + N", "Severe latency & pool exhaustion", "Never for lists"],
+        ["JOIN FETCH / Eager Join", "1", "Row multiplication on multi-collections", "Single relation + bounded lists"],
+        ["Batched `IN (...)` Query", "2 (constant)", "Two round-trips, zero Cartesian bloat", "One-to-many collections & pagination"],
+        ["DataLoader Batching", "1 per depth level", "Requires per-request cache scoping", "GraphQL field resolvers"],
+      ],
+    },
+    codeExample: {
+      title: "Replacing N+1 with a Batched SQL Query",
+      language: "sql",
+      code: `-- BAD (N+1): 1 query for orders + 1 query per order inside a loop
+SELECT id, customer_id FROM orders ORDER BY created_at DESC LIMIT 50;
+-- Repeated 50 times: SELECT * FROM order_items WHERE order_id = ?;
+
+-- GOOD (2 queries total): fetch parent IDs, then batch child rows once
+SELECT * FROM order_items WHERE order_id IN (101, 102, 103 /* ... up to 50 IDs */);`,
+      explanation:
+        "Collapsing 50 per-row lookups into one indexed `IN` query keeps round-trips constant (`2` queries) even as page size grows.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Putting `FetchType.EAGER` blindly on every entity relationship.",
+        correction: "Causes massive unintended joins on unrelated endpoints; keep associations `LAZY` by default and fetch explicitly per query.",
+      },
+      {
+        mistake: "Combining `JOIN FETCH` on a collection with SQL `LIMIT/OFFSET` pagination.",
+        correction: "ORMs often load the entire table into app memory to paginate correctly; paginate parent IDs first, then fetch children by ID.",
+      },
+      {
+        mistake: "Sizing connection pools to hundreds of connections per container.",
+        correction: "Oversized pools cause DB context-switching thrash; use small per-pod pools plus PgBouncer when scaling out horizontally.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "How do you detect N+1 queries automatically in CI/testing?",
+        answer: "Enable SQL query logging/count assertions in integration tests (e.g., assert an endpoint fetching 20 items executes <= 3 SQL queries) and inspect OpenTelemetry spans locally.",
+      },
+      {
+        question: "Why does `JOIN` on two `OneToMany` collections hurt performance?",
+        answer: "It creates a Cartesian product (`A × B` duplicated rows per parent), inflating network payload and ORM hydration memory.",
+      },
+      {
+        question: "What problem does a connection pool like HikariCP or PgBouncer solve?",
+        answer: "Opening TCP + TLS + auth database connections is expensive; pools reuse warm connections and cap concurrent DB backends to protect CPU and memory.",
+      },
+    ],
+    references: [
+      { title: "Hibernate ORM Performance & Fetching Guide", url: "https://docs.jboss.org/hibernate/orm/6.6/userguide/html_single/Hibernate_User_Guide.html#fetching" },
+      { title: "PostgreSQL EXPLAIN Documentation", url: "https://www.postgresql.org/docs/current/sql-explain.html" },
+    ],
+    relatedConcepts: ["database-indexing-acid", "database-isolation-levels", "graphql-vs-rest-vs-grpc"],
+    relatedCourse: {
+      title: "Backend Engineering Master Course",
+      route: "/courses/backend-engineering",
+      description: "Master Spring Boot, JPA/SQL performance, connection pools, and caching.",
+    },
+    relatedModules: [
+      { title: "Backend Module 3: Spring Boot & Data Access", route: "/learning/backend-engineering/spring-boot" },
+      { title: "Backend Module 4: Database Persistence", route: "/learning/backend-engineering/database-persistence" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice ORM & Backend Perf Interview",
+      to: "/ai-interview/backend-developer",
+      summary: "Walk through N+1 detection, batching, pagination, and connection pooling.",
+    },
+  },
+  {
+    slug: "graphql-vs-rest-vs-grpc",
+    category: "backend",
+    subcategory: "API Architecture",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "REST vs GraphQL vs gRPC: When to Use Each API Style",
+    metaTitle: "REST vs GraphQL vs gRPC Compared | PrepSpaces",
+    description:
+      "Compare REST, GraphQL, and gRPC API architectures across transport, payload format, HTTP caching, streaming, typing, browser support, and trade-offs.",
+    directAnswer:
+      "REST maps resources to HTTP URLs and methods with simple CDN caching—ideal for public web APIs. GraphQL lets clients query exact nested fields through one endpoint—ideal for diverse mobile/web UIs. gRPC uses HTTP/2 and binary Protocol Buffers—ideal for low-latency internal microservices and streaming.",
+    sections: [
+      {
+        heading: "Key Architectural Trade-Offs",
+        paragraphs: [
+          "Public APIs favor REST because standard HTTP status codes, `ETag`/`Cache-Control`, OpenAPI specs, and universal `curl`/browser ergonomics work out of the box. When frontend clients suffer over-fetching (huge unused JSON blobs) or under-fetching (5 chained REST calls), GraphQL reduces round-trips at the cost of query-depth protection and trickier HTTP caching.",
+          "Inside backend clusters, gRPC shines with strict `.proto` contracts, compact binary serialization, code generation across languages, and native bidirectional streaming over HTTP/2.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "REST vs GraphQL vs gRPC",
+      headers: ["Dimension", "REST", "GraphQL", "gRPC"],
+      rows: [
+        ["Protocol", "HTTP/1.1–3", "Usually HTTP POST", "HTTP/2"],
+        ["Payload", "JSON (text)", "JSON (client-shaped)", "Protobuf (binary)"],
+        ["HTTP / CDN Caching", "Native & easy", "Hard (needs persisted queries)", "Custom / minimal"],
+        ["Streaming", "SSE / WebSockets", "Subscriptions", "Native bi-directional"],
+        ["Best Fit", "Public APIs & CRUD", "Complex multi-client UIs", "Internal microservices"],
+      ],
+    },
+    codeExample: {
+      title: "Strongly Typed gRPC Service Contract (proto3)",
+      language: "protobuf",
+      code: `syntax = "proto3";
+package orders.v1;
+
+service OrderService {
+  rpc GetOrder (GetOrderRequest) returns (OrderResponse);
+  rpc StreamOrderEvents (GetOrderRequest) returns (stream OrderEvent);
+}
+
+message GetOrderRequest { string order_id = 1; }
+message OrderResponse { string order_id = 1; int64 total_cents = 2; string status = 3; }
+message OrderEvent { string event_type = 1; int64 timestamp_ms = 2; }`,
+      explanation:
+        "A single `.proto` contract generates strongly typed clients and servers in Go, Java, Python, Rust, and TypeScript while keeping wire payloads compact.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Exposing GraphQL without query depth/complexity limits.",
+        correction: "Deeply nested cyclic queries can DoS databases effortlessly; enforce max depth, cost limits, and persisted queries.",
+      },
+      {
+        mistake: "Using gRPC directly from browsers without a proxy.",
+        correction: "Browsers don't expose raw HTTP/2 trailers; use gRPC-Web with Envoy or expose REST/JSON at the edge gateway.",
+      },
+      {
+        mistake: "Rewriting a simple CRUD API to GraphQL or gRPC for hype.",
+        correction: "Pick the simplest protocol that fits your latency, client shape, caching, and team tooling needs.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "Why is HTTP caching harder with GraphQL than REST?",
+        answer: "GraphQL typically sends queries inside `POST` bodies to a single `/graphql` URL, bypassing standard URL-keyed HTTP/CDN caches unless you use persisted GET queries or client/normalized caches.",
+      },
+      {
+        question: "What makes Protobuf faster than JSON?",
+        answer: "Binary encoding uses compact field tags instead of repeated string keys, requires less CPU to parse/serialize, and enforces schema validation without runtime reflection.",
+      },
+      {
+        question: "How does GraphQL solve over-fetching and under-fetching?",
+        answer: "Clients specify the exact nested fields they need in one query document, returning neither extraneous columns nor requiring waterfall requests.",
+      },
+    ],
+    references: [
+      { title: "RFC 9110 — HTTP Semantics", url: "https://www.rfc-editor.org/rfc/rfc9110" },
+      { title: "GraphQL Specification", url: "https://spec.graphql.org/" },
+      { title: "gRPC Official Documentation", url: "https://grpc.io/docs/what-is-grpc/introduction/" },
+    ],
+    relatedConcepts: ["rest-api-design", "orm-and-n-plus-one-queries", "load-balancing-and-api-gateway"],
+    relatedCourse: {
+      title: "Backend Engineering Master Course",
+      route: "/courses/backend-engineering",
+      description: "Design clean HTTP, REST, GraphQL, gRPC, and real-time backend APIs.",
+    },
+    relatedModules: [
+      { title: "Backend Module 2: HTTP & API Design", route: "/learning/backend-engineering/http-api-design" },
+      { title: "System Design Module 2: Networking & Protocols", route: "/learning/system-design/networking" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice API Architecture Interview",
+      to: "/ai-interview/backend/rest-api",
+      summary: "Compare REST, GraphQL, gRPC, caching, and versioning aloud.",
+    },
   },
 ];

@@ -1458,7 +1458,7 @@ export const routeMeta = {
   },
   "/learning/os/architecture": {
     title: "Computer Architecture for OS Engineers | PrepSpaces",
-    description: "Master CPU execution, registers, privilege rings, interrupts, MMU page translation, TLBs, DMA, and system boot stages.",
+    description: "Master CPU execution, registers, privilege rings, interrupts, MMU page translation, TLBs, DMA, and system boot stages with practical labs.",
     canonical: `${BASE_URL}/learning/os/architecture`,
   },
   "/learning/os/systems-programming": {
@@ -1693,7 +1693,7 @@ export const routeMeta = {
   },
   "/learning/networks/security-architecture": {
     title: "Module 23: Modern Network Security Architecture | PrepSpaces",
-    description: "Master Zero Trust (NIST SP 800-207), microsegmentation, secure DNS (DoH/DoT/DNSSEC), and TLS 1.3 certificate lifecycle.",
+    description: "Master Zero Trust (NIST SP 800-207), microsegmentation, secure DNS (DoH, DoT, DNSSEC), mutual TLS, and the TLS 1.3 certificate lifecycle.",
     canonical: `${BASE_URL}/learning/networks/security-architecture`,
   },
   "/learning/networks/final-capstone": {
@@ -1717,9 +1717,9 @@ export const routeMeta = {
     canonical: `${BASE_URL}/learning/cloud`,
   },
   "/learn/devops": {
-    title: "Linux Administration & System Internals | PrepSpaces",
-    description: "Master Linux shell scripting, file permissions, processes, systemd services, memory management, and network troubleshooting.",
-    canonical: `${BASE_URL}/learning/devops/linux`,
+    title: "DevOps & SRE Track (12 Modules) | PrepSpaces",
+    description: "Learn DevOps & SRE across 12 free modules: Linux internals, Git, Docker, Kubernetes, Terraform IaC, CI/CD, blue/green rollouts, and SLOs.",
+    canonical: `${BASE_URL}/learning/devops`,
   },
   "/learning/system-design": {
     title: "System Design Masterclass & Interviews | PrepSpaces",
@@ -1738,7 +1738,7 @@ export const routeMeta = {
   },
   "/learning/system-design/networking": {
     title: "Networking, APIs & Communication Protocols | PrepSpaces",
-    description: "Deep dive into REST, gRPC, WebSockets, HTTP/2, HTTP/3, and TCP/UDP communication patterns in modern architectures.",
+    description: "Compare REST, gRPC, WebSockets, HTTP/2, HTTP/3, and TCP/UDP transport patterns, latency trade-offs, and API design in distributed systems.",
     canonical: `${BASE_URL}/learning/system-design/networking`,
   },
   "/learning/system-design/architecture": {
@@ -1748,17 +1748,17 @@ export const routeMeta = {
   },
   "/learning/system-design/databases": {
     title: "Relational Databases, NoSQL & Indexing | PrepSpaces",
-    description: "Master B-Trees, LSM-Trees, SQL indexing, NoSQL document/key-value stores, and database query optimization.",
+    description: "Master B-Trees, LSM-Trees, SQL composite indexing, NoSQL document and key-value engines, storage trade-offs, and query optimization.",
     canonical: `${BASE_URL}/learning/system-design/databases`,
   },
   "/learning/system-design/caching": {
     title: "Distributed Caching, Redis & CDN Strategies | PrepSpaces",
-    description: "Master cache-aside, write-through, write-behind, LRU/LFU eviction, and distributed caching invalidation strategies.",
+    description: "Master cache-aside, write-through, write-behind, LRU/LFU eviction, cache stampede protection, and distributed invalidation strategies.",
     canonical: `${BASE_URL}/learning/system-design/caching`,
   },
   "/learning/system-design/replication": {
     title: "Database Replication, Partitioning & Sharding | PrepSpaces",
-    description: "Master horizontal sharding, consistent hashing, single-leader vs multi-leader replication, and failover topologies.",
+    description: "Master horizontal sharding, consistent hashing rings, single-leader vs multi-leader replication, quorum reads, and failover topologies.",
     canonical: `${BASE_URL}/learning/system-design/replication`,
   },
   "/learning/system-design/storage": {
@@ -1768,7 +1768,7 @@ export const routeMeta = {
   },
   "/learning/system-design/distributed-systems": {
     title: "Distributed Clocks, CAP & Partitions | PrepSpaces",
-    description: "Understand physical vs logical clocks (Lamport, Vector), network latency, timeouts, and CAP theorem nuances.",
+    description: "Understand physical vs logical clocks (Lamport, Vector), partial failures, retries, CAP and PACELC theorems, and consistency models.",
     canonical: `${BASE_URL}/learning/system-design/distributed-systems`,
   },
   "/learning/system-design/consistency": {
@@ -1788,12 +1788,12 @@ export const routeMeta = {
   },
   "/learning/system-design/transactions": {
     title: "Distributed Transactions: 2PC & Sagas | PrepSpaces",
-    description: "Learn how to manage transactions across distributed microservices using Two-Phase Commit (2PC) and Saga patterns.",
+    description: "Manage distributed transactions across microservices with Two-Phase Commit (2PC), orchestration vs choreography Sagas, and outbox patterns.",
     canonical: `${BASE_URL}/learning/system-design/transactions`,
   },
   "/learning/system-design/traffic": {
     title: "Load Balancing, Rate Limits & Backpressure | PrepSpaces",
-    description: "Master L4/L7 load balancing algorithms, Token Bucket, Leaky Bucket rate limiting, circuit breakers, and backpressure.",
+    description: "Master L4/L7 load balancing algorithms, Token and Leaky Bucket rate limiters, circuit breakers, exponential backoff, and backpressure.",
     canonical: `${BASE_URL}/learning/system-design/traffic`,
   },
   "/learning/system-design/scalability": {
@@ -1803,22 +1803,22 @@ export const routeMeta = {
   },
   "/learning/system-design/multi-region": {
     title: "Multi-Region Deployments & Disaster Recovery | PrepSpaces",
-    description: "Design active-passive and active-active multi-region architectures, calculating RTO (Recovery Time Objective) and RPO.",
+    description: "Design active-passive and active-active multi-region failover architectures, DNS routing policies, and concrete RTO and RPO targets.",
     canonical: `${BASE_URL}/learning/system-design/multi-region`,
   },
   "/learning/system-design/reliability": {
     title: "Reliability Engineering & Observability | PrepSpaces",
-    description: "Master metrics, distributed tracing, structured logging, SLA/SLO/SLI calculation, and high-availability design.",
+    description: "Master metrics, distributed tracing, structured logging, SLI/SLO/SLA math, error budgets, and high-availability architecture design.",
     canonical: `${BASE_URL}/learning/system-design/reliability`,
   },
   "/learning/system-design/security": {
     title: "System Design Security & Multi-Tenancy | PrepSpaces",
-    description: "Architect zero-trust networks, OAuth2/OIDC token verification, RBAC/ABAC authorization, and data isolation at scale.",
+    description: "Architect Zero Trust services with OAuth 2.0/OIDC verification, RBAC/ABAC authorization, secrets management, and multi-tenant isolation.",
     canonical: `${BASE_URL}/learning/system-design/security`,
   },
   "/learning/system-design/realtime": {
     title: "Real-Time WebSockets & Presence | PrepSpaces",
-    description: "Design live presence platforms, collaborative editing architectures, and scalable WebSocket connection managers.",
+    description: "Design live presence systems, collaborative editors (CRDTs/OT), SSE, and horizontally scaled WebSocket gateways with connection routing.",
     canonical: `${BASE_URL}/learning/system-design/realtime`,
   },
   "/learning/system-design/search": {
@@ -1838,7 +1838,7 @@ export const routeMeta = {
   },
   "/learning/system-design/advanced-case-studies": {
     title: "Case Studies: Uber, Netflix & Stripe | PrepSpaces",
-    description: "High-scale engineering deep dives: Ride-hailing dispatch, global video streaming CDN, and financial payment platforms.",
+    description: "High-scale system design case studies: Uber ride-hailing dispatch, Netflix global video CDN streaming, and idempotent Stripe payment flows.",
     canonical: `${BASE_URL}/learning/system-design/advanced-case-studies`,
   },
   "/learning/system-design/capstone": {
@@ -1853,22 +1853,22 @@ export const routeMeta = {
   },
   "/learning/cloud/networking": {
     title: "Cloud Networking: VPCs, Subnets & Gateways | PrepSpaces",
-    description: "Design enterprise VPC topologies, CIDR blocks, transit gateways, NAT gateways, and secure cloud perimeter networking.",
+    description: "Design enterprise cloud VPC topologies, CIDR subnetting, route tables, transit gateways, NAT gateways, and private perimeter networking.",
     canonical: `${BASE_URL}/learning/cloud/networking`,
   },
   "/learning/cloud/compute": {
     title: "Cloud Compute: Virtual Machines to Serverless | PrepSpaces",
-    description: "Compare EC2 instances, spot instances, autoscaling groups, containers (ECS), and serverless execution models.",
+    description: "Compare cloud VMs (EC2), spot instances, autoscaling groups, containers (ECS/Fargate), and serverless functions across cost and cold starts.",
     canonical: `${BASE_URL}/learning/cloud/compute`,
   },
   "/learning/cloud/storage": {
     title: "Cloud Storage: Object, Block & File Systems | PrepSpaces",
-    description: "Deep dive into AWS S3, EBS, EFS, storage lifecycle policies, encryption at rest, and cloud data tiering.",
+    description: "Compare cloud object (S3), block (EBS), and file (EFS) storage, durability tiers, lifecycle policies, encryption at rest, and IOPS limits.",
     canonical: `${BASE_URL}/learning/cloud/storage`,
   },
   "/learning/cloud/databases": {
     title: "Managed Cloud Databases: RDS, DynamoDB & Aurora | PrepSpaces",
-    description: "Architect managed cloud database clusters with read replicas, multi-AZ failover, and global distributed tables.",
+    description: "Architect managed cloud databases with read replicas, multi-AZ synchronous failover, automated backups, and globally distributed tables.",
     canonical: `${BASE_URL}/learning/cloud/databases`,
   },
   "/learning/cloud/architecture": {
@@ -1883,17 +1883,17 @@ export const routeMeta = {
   },
   "/learning/cloud/azure": {
     title: "Microsoft Azure Architecture & Enterprise Cloud | PrepSpaces",
-    description: "Master Azure Resource Manager (ARM), Azure AD (Entra ID), Virtual Networks, and Azure enterprise landing zones.",
+    description: "Master Azure Resource Manager (ARM), Microsoft Entra ID, Virtual Networks, RBAC policies, and enterprise Azure landing zone architecture.",
     canonical: `${BASE_URL}/learning/cloud/azure`,
   },
   "/learning/cloud/gcp": {
     title: "Google Cloud Platform (GCP) Architecture | PrepSpaces",
-    description: "Understand Google Cloud VPCs, BigQuery architecture, Google Kubernetes Engine (GKE), and global network backbone.",
+    description: "Learn Google Cloud global VPCs, BigQuery serverless analytics, Google Kubernetes Engine (GKE), Cloud IAM, and global load balancing.",
     canonical: `${BASE_URL}/learning/cloud/gcp`,
   },
   "/learning/cloud/multicloud": {
     title: "Multi-Cloud Strategy & Hybrid Architectures | PrepSpaces",
-    description: "Design portable, vendor-neutral architectures across AWS, Azure, and Google Cloud with unified governance.",
+    description: "Design portable hybrid and multi-cloud architectures across AWS, Azure, and GCP with unified IAM governance, networking, and observability.",
     canonical: `${BASE_URL}/learning/cloud/multicloud`,
   },
   "/learning/cloud/security": {
@@ -1903,17 +1903,17 @@ export const routeMeta = {
   },
   "/learning/cloud/economics": {
     title: "Cloud Economics & FinOps Cost Optimization | PrepSpaces",
-    description: "Master FinOps lifecycle, reserved instances, savings plans, rightsizing workloads, and multi-tenant cost allocation.",
+    description: "Master cloud FinOps: Reserved Instances, Savings Plans, spot workloads, rightsizing, tagging strategies, and multi-tenant cost allocation.",
     canonical: `${BASE_URL}/learning/cloud/economics`,
   },
   "/learning/cloud/advanced": {
     title: "Advanced Cloud Systems & Edge Computing | PrepSpaces",
-    description: "Explore edge computing runtimes, Cloudflare Workers, AWS Lambda@Edge, and geo-distributed compute topologies.",
+    description: "Explore edge computing runtimes including Cloudflare Workers, AWS Lambda@Edge, Anycast routing, KV caches, and geo-distributed state.",
     canonical: `${BASE_URL}/learning/cloud/advanced`,
   },
   "/learning/devops": {
     title: "DevOps & SRE Track (12 Modules) | PrepSpaces",
-    description: "Master Linux administration, Git workflows, Docker, Kubernetes, Terraform, CI/CD, and SRE reliability practices across 12 free modules.",
+    description: "Learn DevOps & SRE across 12 free modules: Linux internals, Git, Docker, Kubernetes, Terraform IaC, CI/CD, blue/green rollouts, and SLOs.",
     canonical: `${BASE_URL}/learning/devops`,
   },
   "/learning/devops/linux": {
@@ -1923,57 +1923,57 @@ export const routeMeta = {
   },
   "/learning/devops/git": {
     title: "Git Internals & Branching Workflows | PrepSpaces",
-    description: "Deep dive into Git plumbing commands, DAG commits, trunk-based development, rebasing, and merge strategies.",
+    description: "Master Git internals, DAG commit objects, plumbing commands, merge vs rebase, reset vs revert, and trunk-based engineering workflows.",
     canonical: `${BASE_URL}/learning/devops/git`,
   },
   "/learning/devops/docker": {
     title: "Docker & Containerization Mastery | PrepSpaces",
-    description: "Build production Dockerfiles, multi-stage builds, container isolation, Linux namespaces/cgroups, and image security.",
+    description: "Build lean multi-stage Docker images, understand Linux namespaces and cgroups v2 isolation, layer caching, and container security basics.",
     canonical: `${BASE_URL}/learning/devops/docker`,
   },
   "/learning/devops/k8s": {
     title: "Kubernetes Architecture & Cluster Orchestration | PrepSpaces",
-    description: "Master Pods, Deployments, StatefulSets, Services, Ingress, Helm charts, and Kubernetes control plane internals.",
+    description: "Master Kubernetes architecture, control plane components, Pods, Deployments, StatefulSets, Services, Ingress controllers, and Helm charts.",
     canonical: `${BASE_URL}/learning/devops/k8s`,
   },
   "/learning/devops/iac": {
     title: "Infrastructure as Code with Terraform | PrepSpaces",
-    description: "Master Terraform HCL, state management, module reusability, remote backends, and GitOps infrastructure provisioning.",
+    description: "Master Terraform HCL, remote state locking, reusable modules, drift detection, plan/apply workflows, and declarative GitOps provisioning.",
     canonical: `${BASE_URL}/learning/devops/iac`,
   },
   "/learning/devops/cicd": {
     title: "CI/CD Pipelines & Continuous Delivery | PrepSpaces",
-    description: "Build robust GitHub Actions and GitLab CI pipelines with automated linting, test suites, and zero-downtime releases.",
+    description: "Build reliable GitHub Actions and GitLab CI/CD pipelines with automated linting, testing, artifact signing, and zero-downtime releases.",
     canonical: `${BASE_URL}/learning/devops/cicd`,
   },
   "/learning/devops/deployment": {
     title: "Deployment Strategies: Blue/Green & Canary | PrepSpaces",
-    description: "Implement zero-downtime deployment strategies, canary releases, blue/green switching, and automated health checks.",
+    description: "Implement zero-downtime releases comparing rolling, blue-green, and canary deployments, readiness probes, and automated rollback triggers.",
     canonical: `${BASE_URL}/learning/devops/deployment`,
   },
   "/learning/devops/sre": {
     title: "SRE: SLIs, SLOs & Error Budgets | PrepSpaces",
-    description: "Implement Google SRE practices, define Service Level Objectives (SLOs), calculate error budgets, and incident command.",
+    description: "Apply Google SRE practices: define meaningful SLIs and SLOs, calculate burn rates and error budgets, and run blameless incident response.",
     canonical: `${BASE_URL}/learning/devops/sre`,
   },
   "/learning/devops/reliability": {
     title: "Production Resilience & Chaos Engineering | PrepSpaces",
-    description: "Design fault-tolerant systems using chaos engineering principles, graceful degradation, and post-mortem analysis.",
+    description: "Engineer resilient production systems with chaos testing, graceful degradation, load shedding, redundancy, and blameless postmortems.",
     canonical: `${BASE_URL}/learning/devops/reliability`,
   },
   "/learning/devops/devsecops": {
     title: "DevSecOps & Software Supply Chain Security | PrepSpaces",
-    description: "Secure software supply chains with container vulnerability scanning (Trivy), SAST/DAST, and secret detection.",
+    description: "Secure CI/CD software supply chains using SBOMs, Trivy container scanning, SAST/DAST gates, secret detection, and signed image provenance.",
     canonical: `${BASE_URL}/learning/devops/devsecops`,
   },
   "/learning/devops/platform": {
     title: "Platform Engineering & Internal Portals | PrepSpaces",
-    description: "Build developer platforms, self-service infrastructure blueprints, and paved-road developer experiences.",
+    description: "Design internal developer platforms (IDPs), self-service golden paths, reusable templates, Backstage catalogs, and platform SLO metrics.",
     canonical: `${BASE_URL}/learning/devops/platform`,
   },
   "/learning/devops/capstone": {
     title: "DevOps & SRE Production Capstone Project | PrepSpaces",
-    description: "Deploy an end-to-end cloud-native microservices cluster with complete CI/CD, Terraform IaC, and monitoring stack.",
+    description: "Build a complete DevOps capstone: provision Kubernetes with Terraform IaC, automate CI/CD delivery, and instrument Prometheus and Grafana.",
     canonical: `${BASE_URL}/learning/devops/capstone`,
   },
   "/learning/cybersecurity": {
@@ -1993,7 +1993,7 @@ export const routeMeta = {
   },
   "/learning/cybersecurity/systems": {
     title: "Operating System Internals & Systems Hardening | PrepSpaces",
-    description: "Kernel privilege rings, system calls, memory safety, ASLR, DEP, process isolation, and Linux/Windows host hardening.",
+    description: "Understand kernel privilege rings, syscalls, memory safety bugs, ASLR, DEP/NX, process sandboxing, and Linux/Windows host hardening.",
     canonical: `${BASE_URL}/learning/cybersecurity/systems`,
   },
   "/learning/cybersecurity/threat-modeling": {
@@ -2003,17 +2003,17 @@ export const routeMeta = {
   },
   "/learning/cybersecurity/methodology": {
     title: "Ethical Hacking Scoping & Methodology | PrepSpaces",
-    description: "PTES, NIST SP 800-115, OSSTMM standards, legal authorizations, scopes of work, and professional rules of engagement.",
+    description: "Learn authorized security assessment frameworks—PTES, NIST SP 800-115, and OSSTMM—plus scoping, written authorization, and lab ethics.",
     canonical: `${BASE_URL}/learning/cybersecurity/methodology`,
   },
   "/learning/cybersecurity/osint": {
     title: "OSINT & Passive Reconnaissance | PrepSpaces",
-    description: "Recon-ng, Shodan, certificate transparency logs, DNS enumeration, WHOIS, and threat intelligence gathering techniques.",
+    description: "Practice authorized passive reconnaissance using DNS records, certificate transparency logs, WHOIS, Shodan, and open-source intelligence.",
     canonical: `${BASE_URL}/learning/cybersecurity/osint`,
   },
   "/learning/cybersecurity/recon": {
     title: "Active Recon, Nmap & Enumeration | PrepSpaces",
-    description: "Nmap scanning techniques, service enumeration, banner grabbing, NSE scripts, and network perimeter mapping.",
+    description: "Master authorized network discovery in isolated labs using Nmap host scanning, service enumeration, banner analysis, and NSE scripts.",
     canonical: `${BASE_URL}/learning/cybersecurity/recon`,
   },
   "/learning/cybersecurity/vulnerability-assessment": {
@@ -2033,7 +2033,7 @@ export const routeMeta = {
   },
   "/learning/cybersecurity/iam": {
     title: "Identity, Authentication & Access Control (IAM) | PrepSpaces",
-    description: "OAuth 2.0, OpenID Connect, SAML 2.0, Multi-Factor Authentication (MFA), RBAC, ABAC, and privilege management.",
+    description: "Secure identity systems with OAuth 2.0, OpenID Connect (OIDC), SAML 2.0, MFA/WebAuthn, least-privilege RBAC/ABAC, and session lifecycle.",
     canonical: `${BASE_URL}/learning/cybersecurity/iam`,
   },
   "/learning/cybersecurity/cryptography": {
@@ -2043,17 +2043,17 @@ export const routeMeta = {
   },
   "/learning/cybersecurity/web-security": {
     title: "Web App & Browser Security (CSP, CORS) | PrepSpaces",
-    description: "HTTP security headers, CSP, CORS, SameSite cookies, session tokens, DOM security models, and client-side defense.",
+    description: "Harden web applications using CSP, HSTS, CORS policies, SameSite HttpOnly cookies, secure session tokens, and DOM sanitization defenses.",
     canonical: `${BASE_URL}/learning/cybersecurity/web-security`,
   },
   "/learning/cybersecurity/owasp-top-10": {
     title: "OWASP Top 10 & Injection Defenses | PrepSpaces",
-    description: "SQL injection, command injection, XSS, SSRF, IDOR, input validation, and parameterized query defenses.",
+    description: "Prevent OWASP Top 10 web risks: SQL and command injection, XSS, CSRF, SSRF, and broken access control using parameterized defenses.",
     canonical: `${BASE_URL}/learning/cybersecurity/owasp-top-10`,
   },
   "/learning/cybersecurity/auth-api-security": {
     title: "API Security: BOLA, JWT & OWASP API | PrepSpaces",
-    description: "BOLA, BFLA, JWT vulnerabilities, mass assignment, rate limiting, and API security best practices (OWASP API Top 10).",
+    description: "Mitigate OWASP API Security Top 10 risks including BOLA, BFLA, JWT misconfigurations, mass assignment, and abuse-resistant rate limits.",
     canonical: `${BASE_URL}/learning/cybersecurity/auth-api-security`,
   },
   "/learning/cybersecurity/secure-code-review": {
@@ -2098,7 +2098,7 @@ export const routeMeta = {
   },
   "/learning/cybersecurity/final-capstone": {
     title: "Final Capstone — Security Assessment & Defense | PrepSpaces",
-    description: "End-to-end cybersecurity project: Assess, Document, Secure, Retest, and Defend an enterprise lab environment.",
+    description: "Complete a defensive cybersecurity capstone in an authorized lab: assess risks, remediate findings, retest controls, and document impact.",
     canonical: `${BASE_URL}/learning/cybersecurity/final-capstone`,
   },
   "/learn/cybersecurity": {

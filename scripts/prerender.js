@@ -12,6 +12,7 @@ import {
   BRAND_INFO,
   getGuideBySlug,
 } from "../src/data/seoContent.js";
+import { COURSE_SEO_ENRICHMENT } from "../src/data/courseSeoEnrichment.js";
 import * as conceptsModule from "../src/data/conceptsIndex.js";
 import {
   OG_IMAGE_URL,
@@ -613,21 +614,74 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
     </div>`;
   } else if (route === "/learning/devops") {
     const devopsTrack = (manifest.tracks || []).find((t) => t.id === "devops");
+    const devopsSeo = COURSE_SEO_ENRICHMENT.devops;
+    const devopsGuides = getRelatedGuidesForTopic("devops").slice(0, 4);
     const modItems = (devopsTrack?.modules || [])
       .map(
-        (m, idx) => `<li style="margin-bottom: 0.5rem;"><a href="/learning/devops/${escapeHtml(m.slug || m.id)}" style="color: #111111; font-weight: 600;">${String(idx + 1).padStart(2, "0")}. ${escapeHtml(m.title || m.id)}</a></li>`
+        (m, idx) =>
+          `<li style="margin-bottom: 0.65rem;"><a href="${escapeHtml(m.path)}" style="color: #111111; font-weight: 600;">${String(idx + 1).padStart(2, "0")}. ${escapeHtml(m.title)}</a> — ${escapeHtml(m.description)}</li>`
       )
+      .join("\n");
+    const takeawaysHtml = devopsSeo.keyTakeaways.map((k) => `<li>${escapeHtml(k)}</li>`).join("");
+    const compTableHtml = devopsSeo.comparisonTable
+      ? `<section style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 1.75rem; margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 0.75rem;">${escapeHtml(devopsSeo.comparisonTable.heading)}</h2>
+          <div style="overflow-x: auto;" tabindex="0"><table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+            <thead><tr>${devopsSeo.comparisonTable.headers.map((h) => `<th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #E5E5E5; background: #F4F4F5; text-align: left;">${escapeHtml(h)}</th>`).join("")}</tr></thead>
+            <tbody>${devopsSeo.comparisonTable.rows.map((row) => `<tr><th scope="row" style="padding: 0.65rem; border-bottom: 1px solid #E5E5E5; text-align: left;">${escapeHtml(row[0])}</th>${row.slice(1).map((c) => `<td style="padding: 0.65rem; border-bottom: 1px solid #E5E5E5; color: #555555;">${escapeHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table></div>
+        </section>`
+      : "";
+    const faqHtml = devopsSeo.faqs
+      .map((f) => `<div style="margin-bottom: 1rem;"><h3 style="font-size: 1.05rem; font-weight: 700; color: #111111; margin: 0 0 0.35rem;">${escapeHtml(f.question)}</h3><p style="font-size: 0.95rem; line-height: 1.6; color: #555555; margin: 0;">${escapeHtml(f.answer)}</p></div>`)
+      .join("");
+    const refsHtml = devopsSeo.primaryReferences
+      .map((r) => `<li><a href="${escapeHtml(r.url)}" rel="noopener noreferrer" style="color: #111111; font-weight: 600;">${escapeHtml(r.title)}</a> (${escapeHtml(r.publisher)})</li>`)
+      .join("");
+    const guidesHtml = devopsGuides
+      .map((g) => `<li><a href="${escapeHtml(g.route)}" style="color: #111111; font-weight: 600;">${escapeHtml(g.title)}</a></li>`)
       .join("");
     semanticContent = `<div id="root">
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem; color: #111111; background-color: #FAFAFA;">
         ${breadcrumbHtml}
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #111111; margin-bottom: 0.75rem;">DevOps &amp; SRE</h1>
-        <p style="font-size: 1rem; color: #555555; margin-bottom: 1.5rem;">${escDesc}</p>
-        <p style="margin-bottom: 1.5rem;"><a href="/learning/devops/linux" style="display: inline-flex; padding: 0.65rem 1.2rem; border-radius: 0.75rem; background: #111111; color: #ffffff; font-weight: 700; text-decoration: none;">Start Module 1 &rarr;</a></p>
-        <article style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 1.75rem;">
-          <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem;">Modules (${devopsTrack?.modules?.length || 12})</h2>
-          <ol style="line-height: 1.8; color: #555555; padding-left: 1.25rem;">${modItems}</ol>
-        </article>
+        <header style="margin-bottom: 2rem;">
+          <span style="display: inline-block; padding: 0.35rem 0.85rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #c2410c; background-color: #F4F4F5; border: 1px solid #E5E5E5; border-radius: 9999px; margin-bottom: 1rem;">DevOps &amp; SRE Track &bull; Course Hub (${devopsTrack?.modules?.length || 12} Modules)</span>
+          <h1 style="font-size: 2.25rem; font-weight: 800; color: #111111; margin-bottom: 0.5rem;">DevOps &amp; SRE Track (${devopsTrack?.modules?.length || 12} Modules)</h1>
+          <p style="font-size: 0.82rem; color: #6B6B6B; margin-bottom: 0.85rem;">Last updated: ${escapeHtml(BRAND_INFO.lastUpdated)} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
+          <p style="font-size: 1.05rem; line-height: 1.65; color: #333333; max-width: 56rem; margin-bottom: 0.75rem;">${escapeHtml(devopsSeo.directDefinition)}</p>
+          <p style="font-size: 0.98rem; line-height: 1.6; color: #555555; max-width: 56rem; margin-bottom: 1.25rem;">${escDesc}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+            <a href="/learning/devops/linux" style="display: inline-flex; padding: 0.7rem 1.35rem; border-radius: 0.75rem; background: #111111; color: #ffffff; font-weight: 700; text-decoration: none;">Start Module 1 &rarr;</a>
+            <a href="${escapeHtml(devopsSeo.interviewRoute)}" style="display: inline-flex; padding: 0.7rem 1.35rem; border-radius: 0.75rem; background: white; border: 1px solid #E5E5E5; color: #111111; font-weight: 700; text-decoration: none;">${escapeHtml(devopsSeo.interviewLabel)}</a>
+          </div>
+        </header>
+        <main>
+          <section style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 1.75rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 0.65rem;">Key Takeaways</h2>
+            <ul style="line-height: 1.75; color: #444444; padding-left: 1.35rem; margin: 0;">${takeawaysHtml}</ul>
+          </section>
+          <article style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 1.75rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 0.75rem;">DevOps &amp; SRE Syllabus (${devopsTrack?.modules?.length || 12} Modules)</h2>
+            <ol style="line-height: 1.8; color: #555555; padding-left: 1.35rem; margin: 0;">${modItems}</ol>
+          </article>
+          ${compTableHtml}
+          <section style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 1.75rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 0.85rem;">Frequently Asked Questions</h2>
+            ${faqHtml}
+          </section>
+          <section style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 1.75rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 0.65rem;">Authoritative Primary References</h2>
+            <ul style="line-height: 1.75; color: #444444; padding-left: 1.35rem; margin: 0 0 1rem;">${refsHtml}</ul>
+            <h2 style="font-size: 1.15rem; font-weight: 700; margin: 0 0 0.5rem;">Related Prep Guides</h2>
+            <ul style="line-height: 1.75; color: #444444; padding-left: 1.35rem; margin: 0;">${guidesHtml}</ul>
+          </section>
+          <nav aria-label="Related DevOps resources" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="/concepts/devops" style="padding: 0.75rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: #111111; background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; text-decoration: none;">DevOps &amp; SRE Concepts</a>
+            <a href="${escapeHtml(devopsSeo.interviewRoute)}" style="padding: 0.75rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: white; background: #111111; border-radius: 0.75rem; text-decoration: none;">${escapeHtml(devopsSeo.interviewLabel)}</a>
+            <a href="/learning" style="padding: 0.75rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: #555555; background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; text-decoration: none;">All ${manifest.counts.trackCount} Courses</a>
+            <a href="/guides" style="padding: 0.75rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: #555555; background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; text-decoration: none;">Interview Guides</a>
+          </nav>
+        </main>
       </div>
     </div>`;
   } else if (route === "/concepts") {
@@ -701,6 +755,12 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
     const codeHtml = matchedConcept.codeExample
       ? `<section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.2rem; font-weight: 700;">${escapeHtml(matchedConcept.codeExample.title)}</h2><pre style="background: #111111; color: #FAFAFA; padding: 1rem; border-radius: 0.75rem; overflow-x: auto;"><code>${escapeHtml(matchedConcept.codeExample.code)}</code></pre><p style="font-size: 0.92rem; color: #555555;">${escapeHtml(matchedConcept.codeExample.explanation)}</p></section>`
       : "";
+    const conceptTableHtml = matchedConcept.comparisonTable?.headers?.length
+      ? `<section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.2rem; font-weight: 700;">${escapeHtml(matchedConcept.comparisonTable.heading)}</h2><div style="overflow-x: auto;" tabindex="0"><table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;"><thead><tr>${matchedConcept.comparisonTable.headers.map((h) => `<th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #E5E5E5; background: #F4F4F5; text-align: left;">${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${(matchedConcept.comparisonTable.rows || []).map((row) => `<tr><th scope="row" style="padding: 0.65rem; border-bottom: 1px solid #E5E5E5; text-align: left;">${escapeHtml(row[0])}</th>${row.slice(1).map((cell) => `<td style="padding: 0.65rem; border-bottom: 1px solid #E5E5E5; color: #555555;">${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`
+      : "";
+    const conceptRefsHtml = matchedConcept.references?.length
+      ? `<section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.2rem; font-weight: 700;">Authoritative Primary References</h2><ul style="line-height: 1.7; color: #555555; padding-left: 1.25rem;">${matchedConcept.references.map((r) => `<li><a href="${escapeHtml(r.url)}" rel="noopener noreferrer" style="color: #111111; font-weight: 600;">${escapeHtml(r.title)}</a></li>`).join("")}</ul></section>`
+      : "";
     const mistakesHtml = matchedConcept.commonMistakes
       .map((m) => `<li><strong>Mistake:</strong> ${escapeHtml(m.mistake)} <strong>Fix:</strong> ${escapeHtml(m.correction)}</li>`)
       .join("");
@@ -724,9 +784,11 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           <p style="font-size: 1rem; color: #555555; margin-bottom: 1rem;">${escapeHtml(matchedConcept.directAnswer)}</p>
           <p style="margin-bottom: 1.25rem;"><a href="${escapeHtml(matchedConcept.practiceAction.to)}" style="display: inline-flex; padding: 0.65rem 1.2rem; border-radius: 0.75rem; background: #111111; color: #ffffff; font-weight: 700; text-decoration: none;">Start Practice &rarr;</a></p>
           ${sectionsHtml}
+          ${conceptTableHtml}
           ${codeHtml}
           <section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.25rem; font-weight: 700;">Common Mistakes</h2><ul style="line-height: 1.7; color: #555555; padding-left: 1.25rem;">${mistakesHtml}</ul></section>
           <section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.25rem; font-weight: 700;">Interview Questions</h2>${qaHtml}</section>
+          ${conceptRefsHtml}
           <section><h2 style="font-size: 1.2rem; font-weight: 700;">Connected Course, Modules, Guides &amp; Concepts</h2>
             <p><a href="${matchedConcept.relatedCourse.route}" style="color: #111111; font-weight: 700;">Course: ${escapeHtml(matchedConcept.relatedCourse.title)}</a> | <a href="${matchedConcept.practiceAction.to}" style="color: #111111; font-weight: 700;">${escapeHtml(matchedConcept.practiceAction.label)}</a></p>
             <ul>${relatedModulesHtml}</ul>
@@ -800,6 +862,40 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
     const conceptCatObj = conceptCatId ? getConceptCategory(conceptCatId) : null;
     const isInterviewSupported = AI_INTERVIEW_COURSE_LINKS.some((c) => c.id === trackId);
     const interviewTopic = isInterviewSupported ? trackId : "system-design";
+    const enrichment = COURSE_SEO_ENRICHMENT[trackId] || null;
+    const interviewHref = enrichment?.interviewRoute || `/ai-interview/${interviewTopic}`;
+    const interviewLabel = enrichment?.interviewLabel || `${trackTitle} AI Mock Interview`;
+    const relatedGuidesList = getRelatedGuidesForTopic(trackId).slice(0, 3);
+    const hubTakeawaysHtml =
+      isTrackHub && enrichment?.keyTakeaways?.length
+        ? `<section style="margin-bottom: 1.5rem; padding: 1.25rem; background: #FAFAFA; border: 1px solid #E5E5E5; border-radius: 0.75rem;">
+            <h2 style="font-size: 1.2rem; font-weight: 800; color: #111111; margin: 0 0 0.6rem;">Key Takeaways</h2>
+            <ul style="line-height: 1.7; color: #444444; padding-left: 1.35rem; margin: 0;">${enrichment.keyTakeaways.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}</ul>
+          </section>`
+        : "";
+    const hubFaqHtml =
+      isTrackHub && enrichment?.faqs?.length
+        ? `<section style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #E5E5E5;">
+            <h2 style="font-size: 1.25rem; font-weight: 800; color: #111111; margin: 0 0 0.85rem;">Frequently Asked Questions</h2>
+            ${enrichment.faqs.map((f) => `<div style="margin-bottom: 0.9rem;"><h3 style="font-size: 1rem; font-weight: 700; color: #111111; margin: 0 0 0.25rem;">${escapeHtml(f.question)}</h3><p style="font-size: 0.95rem; line-height: 1.6; color: #555555; margin: 0;">${escapeHtml(f.answer)}</p></div>`).join("")}
+          </section>`
+        : "";
+    const primaryRefsHtml = enrichment?.primaryReferences?.length
+      ? `<section style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #E5E5E5;">
+          <h2 style="font-size: 1.15rem; font-weight: 800; color: #111111; margin: 0 0 0.6rem;">Authoritative Primary References</h2>
+          <ul style="line-height: 1.75; color: #444444; padding-left: 1.35rem; margin: 0;">
+            ${enrichment.primaryReferences.map((r) => `<li><a href="${escapeHtml(r.url)}" rel="noopener noreferrer" style="color: #111111; font-weight: 600;">${escapeHtml(r.title)}</a> (${escapeHtml(r.publisher)})</li>`).join("")}
+          </ul>
+        </section>`
+      : "";
+    const relatedGuidesHtml = relatedGuidesList.length
+      ? `<section style="margin-top: 1.25rem;">
+          <h2 style="font-size: 1.1rem; font-weight: 700; color: #111111; margin: 0 0 0.45rem;">Recommended Interview Prep Guides</h2>
+          <ul style="line-height: 1.7; color: #444444; padding-left: 1.35rem; margin: 0;">
+            ${relatedGuidesList.map((g) => `<li><a href="${escapeHtml(g.route)}" style="color: #111111; font-weight: 600;">${escapeHtml(g.title)}</a></li>`).join("")}
+          </ul>
+        </section>`
+      : "";
 
     const moduleDirectoryHtml =
       isTrackHub && track?.modules?.length
@@ -827,10 +923,12 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
         ${breadcrumbHtml}
         <header style="margin-bottom: 2rem;">
           <span style="display: inline-block; padding: 0.35rem 0.85rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #c2410c; background-color: #F4F4F5; border: 1px solid #E5E5E5; border-radius: 9999px; margin-bottom: 1rem;">${escapeHtml(trackTitle)} &bull; ${isTrackHub ? `Course Hub (${track?.moduleCount || ""} Modules)` : "Lesson &amp; Lab"}</span>
-          <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.25; margin-bottom: 0.85rem; color: #111111;">${escapeHtml(cleanTitle)}</h1>
-          <p style="font-size: 1.08rem; line-height: 1.6; color: #555555; max-width: 56rem; margin-bottom: 1rem;">${escDesc}</p>
+          <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.25; margin-bottom: 0.55rem; color: #111111;">${escapeHtml(cleanTitle)}</h1>
+          <p style="font-size: 0.82rem; color: #6B6B6B; margin: 0 0 0.75rem;">Last updated: ${escapeHtml(BRAND_INFO.lastUpdated)} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
+          ${isTrackHub && enrichment?.directDefinition ? `<p style="font-size: 1.05rem; line-height: 1.65; color: #333333; max-width: 56rem; margin-bottom: 0.75rem;">${escapeHtml(enrichment.directDefinition)}</p>` : ""}
+          <p style="font-size: 1.02rem; line-height: 1.6; color: #555555; max-width: 56rem; margin-bottom: 1rem;">${escDesc}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 0.5rem;">
-            <a href="/interview?topic=${encodeURIComponent(interviewTopic)}" style="display: inline-flex; align-items: center; padding: 0.7rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: white; background-color: #111111; border-radius: 0.75rem; text-decoration: none;">Start Mock Interview &rarr;</a>
+            <a href="${escapeHtml(interviewHref)}" style="display: inline-flex; align-items: center; padding: 0.7rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: white; background-color: #111111; border-radius: 0.75rem; text-decoration: none;">${escapeHtml(interviewLabel)} &rarr;</a>
             <a href="${escapeHtml(isTrackHub ? "/learning" : trackRoute)}" style="display: inline-flex; align-items: center; padding: 0.7rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: #111111; background-color: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; text-decoration: none;">${isTrackHub ? "Browse courses" : `Browse ${escapeHtml(trackTitle)}`}</a>
           </div>
           <p style="font-size: 0.8rem; color: #555555; margin: 0;">Open lesson &bull; Voice or text Question 1 preview without login</p>
@@ -838,8 +936,12 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
 
         <main>
           <article style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+            ${hubTakeawaysHtml}
             ${moduleDirectoryHtml}
             ${lessonBodyHtml}
+            ${hubFaqHtml}
+            ${primaryRefsHtml}
+            ${relatedGuidesHtml}
             <div style="background-color: #111111; color: #ffffff; border-radius: 0.75rem; padding: 1.25rem; margin-top: 2rem;">
               <h2 style="font-size: 1.1rem; font-weight: 800; color: #ffffff; margin: 0 0 0.4rem;">Take a mock interview on this module</h2>
               <p style="font-size: 0.875rem; color: #d6d3d1; margin: 0 0 0.85rem;">Apply what you studied aloud or by text — try Question 1 before signing in.</p>
@@ -849,6 +951,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
 
           <nav aria-label="Related course and concept navigation" style="display: flex; gap: 1rem; flex-wrap: wrap;">
             <a href="${escapeHtml(trackRoute)}" style="display: inline-flex; align-items: center; padding: 0.75rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: white; background-color: #111111; border-radius: 0.75rem; text-decoration: none;">${escapeHtml(trackTitle)}</a>
+            <a href="${escapeHtml(interviewHref)}" style="display: inline-flex; align-items: center; padding: 0.75rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: #111111; background-color: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; text-decoration: none;">${escapeHtml(interviewLabel)}</a>
             ${conceptCatObj ? `<a href="${escapeHtml(conceptCatObj.route)}" style="display: inline-flex; align-items: center; padding: 0.75rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: #111111; background-color: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; text-decoration: none;">${escapeHtml(conceptCatObj.title)}</a>` : ""}
             <a href="/learning" style="display: inline-flex; align-items: center; padding: 0.75rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: #555555; background-color: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; text-decoration: none;">All ${manifest.counts.trackCount} Courses</a>
             <a href="/guides" style="display: inline-flex; align-items: center; padding: 0.75rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: #555555; background-color: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; text-decoration: none;">Interview Guides</a>
@@ -894,13 +997,52 @@ fs.writeFileSync(path.resolve(distDir, "llms.txt"), llmsTxt, "utf8");
 fs.writeFileSync(path.resolve(distDir, "llms-full.txt"), llmsFullTxt, "utf8");
 console.log("Generated canonical llms.txt and llms-full.txt in dist/.");
 
-const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${manifest.sitemapEntries
-  .map(
-    (u) =>
-      `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
-  )
-  .join("\n")}\n</urlset>\n`;
+const trackHubSet = new Set((manifest.tracks || []).map((t) => t.route));
+const splitGroups = {
+  "sitemap-courses.xml": manifest.sitemapEntries.filter(
+    (u) => u.path === "/" || u.path === "/learning" || u.path === "/about" || u.path === "/privacy-policy" || u.path === "/terms-of-service" || trackHubSet.has(u.path)
+  ),
+  "sitemap-modules.xml": manifest.sitemapEntries.filter(
+    (u) => !trackHubSet.has(u.path) && (u.path.startsWith("/learning/") || u.path.startsWith("/courses/"))
+  ),
+  "sitemap-concepts.xml": manifest.sitemapEntries.filter(
+    (u) => u.path === "/concepts" || u.path.startsWith("/concepts/")
+  ),
+  "sitemap-interviews.xml": manifest.sitemapEntries.filter(
+    (u) => u.path === "/ai-interview" || u.path === "/interviews" || u.path.startsWith("/ai-interview/")
+  ),
+  "sitemap-guides.xml": manifest.sitemapEntries.filter(
+    (u) => u.path === "/guides" || u.path.startsWith("/guides/")
+  ),
+};
 
-fs.writeFileSync(path.resolve(distDir, "sitemap.xml"), sitemapXml, "utf8");
-console.log(`Generated canonical sitemap.xml (${manifest.sitemapEntries.length} indexable URLs) in dist/ only.`);
+// Verify zero missing or duplicated URLs across split sitemaps
+const assignedCount = Object.values(splitGroups).reduce((acc, arr) => acc + arr.length, 0);
+if (assignedCount !== manifest.sitemapEntries.length) {
+  console.warn(`Warning: split sitemap count (${assignedCount}) != total (${manifest.sitemapEntries.length})`);
+}
+
+for (const [filename, entries] of Object.entries(splitGroups)) {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries
+    .map(
+      (u) =>
+        `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+    )
+    .join("\n")}\n</urlset>\n`;
+  fs.writeFileSync(path.resolve(distDir, filename), xml, "utf8");
+}
+
+const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.entries(splitGroups)
+  .map(([filename, entries]) => {
+    const latest = entries.reduce((max, u) => (u.lastmod > max ? u.lastmod : max), "2026-11-30");
+    return `  <sitemap>\n    <loc>${BASE_URL}/${filename}</loc>\n    <lastmod>${latest}</lastmod>\n  </sitemap>`;
+  })
+  .join("\n")}\n</sitemapindex>\n`;
+
+fs.writeFileSync(path.resolve(distDir, "sitemap.xml"), sitemapIndexXml, "utf8");
+console.log(
+  `Generated sitemap.xml index + 5 split sitemaps (${Object.entries(splitGroups)
+    .map(([k, v]) => `${k}:${v.length}`)
+    .join(", ")}) totaling ${assignedCount} URLs.`
+);
 console.log(`Successfully prerendered ${generatedCount} static pages with unique metadata and real semantic HTML into dist/.`);

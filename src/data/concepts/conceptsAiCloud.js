@@ -1025,8 +1025,299 @@ Multi-Region Active| Sub-second (~0)  | Seconds (~0)     | Highest (2x) | High (
     ],
     practiceAction: {
       label: "Practice Multi-Region Architecture Interview",
-      to: "/interview",
+      to: "/ai-interview/cloud",
       summary: "Practice designing active-active vs warm-standby failover cleanly in PrepSpaces AI Interviews.",
+    },
+  },
+  {
+    slug: "iaas-paas-saas",
+    category: "cloud",
+    subcategory: "Cloud Fundamentals",
+    difficulty: "Beginner",
+    readTime: "7 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "IaaS vs PaaS vs SaaS & the Shared Responsibility Model",
+    metaTitle: "IaaS vs PaaS vs SaaS Explained | PrepSpaces",
+    description:
+      "Compare IaaS, PaaS, and SaaS cloud service models, public vs private vs hybrid cloud, and what you vs your provider secure under Shared Responsibility.",
+    directAnswer:
+      "IaaS provides virtualized servers, disks, and networks where you manage the OS and app (e.g., EC2). PaaS manages the OS and runtime so you deploy code or containers (e.g., App Service, Cloud Run). SaaS delivers a finished managed app (e.g., Google Workspace). Under Shared Responsibility, providers secure the cloud; customers secure what they put in it.",
+    sections: [
+      {
+        heading: "Control vs Operational Overhead",
+        paragraphs: [
+          "Moving up the stack from On-Premises → IaaS → Containers/PaaS → Serverless → SaaS trades low-level control (custom kernel modules, hypervisor tuning) for speed, automatic patching, and lower ops staffing.",
+          "Deployment models—Public, Private, and Hybrid cloud—determine where that infrastructure runs physically and who shares the underlying multi-tenant hardware.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Cloud Service Models: Who Manages What?",
+      headers: ["Layer", "On-Prem", "IaaS", "PaaS", "SaaS"],
+      rows: [
+        ["Data & IAM Policies", "You", "You", "You", "You (shared)"],
+        ["Application Code", "You", "You", "You", "Provider"],
+        ["OS Patching & Runtime", "You", "You", "Provider", "Provider"],
+        ["Virtualization & Hardware", "You", "Provider", "Provider", "Provider"],
+        ["Examples", "Own racks", "EC2, GCE, Azure VM", "Cloud Run, App Service", "Gmail, Slack, Salesforce"],
+      ],
+    },
+    codeExample: {
+      title: "Quick Decision Heuristic (Pseudo-Config)",
+      language: "text",
+      code: `Need full kernel/OS control or legacy binary?  -> IaaS (EC2 / GCE / VM)
+Deploying stateless web API or container?       -> PaaS / Serverless (Cloud Run, ECS, Workers)
+Standard commodity business tool (email, CRM)?  -> SaaS (buy, don't build)`,
+      explanation:
+        "Match operational ownership to differentiating business value: avoid paying engineers to patch OS kernels when a managed PaaS meets latency and compliance needs.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Assuming moving to SaaS or PaaS eliminates customer security responsibility.",
+        correction: "You remain responsible for IAM least privilege, MFA, data classification, misconfigurations, and public bucket permissions in every model.",
+      },
+      {
+        mistake: "Running commodity databases manually on bare IaaS VMs without an ops team.",
+        correction: "Managed databases (RDS/Cloud SQL) automate backups, patching, and multi-AZ failover cleanly.",
+      },
+      {
+        mistake: "Conflating Public vs Private deployment models with IaaS/PaaS/SaaS service models.",
+        correction: "Deployment models describe ownership/location; service models describe abstraction layers.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What does 'security OF the cloud vs security IN the cloud' mean?",
+        answer: "The provider secures physical datacenters, hardware, virtualization, and core networking ('of'). The customer secures identities, data encryption, firewall rules, app code, and guest OS patching where applicable ('in').",
+      },
+      {
+        question: "Why do regulated enterprises pick hybrid cloud?",
+        answer: "They keep strict data-residency or legacy mainframe workloads on-premises while bursting elastic web, analytics, or AI workloads into public cloud regions.",
+      },
+      {
+        question: "What is the main downside of PaaS/SaaS?",
+        answer: "Less low-level runtime flexibility and higher potential vendor lock-in compared to portable containers or self-managed IaaS.",
+      },
+    ],
+    references: [
+      { title: "NIST SP 800-145 — Definition of Cloud Computing", url: "https://csrc.nist.gov/pubs/sp/800/145/final" },
+      { title: "AWS Shared Responsibility Model", url: "https://aws.amazon.com/compliance/shared-responsibility-model/" },
+    ],
+    relatedConcepts: ["vpc-networking", "iam-least-privilege", "serverless-cold-starts"],
+    relatedCourse: {
+      title: "Cloud Computing & Systems",
+      route: "/learning/cloud",
+      description: "Design VPCs, compute, storage, IAM, multi-cloud, and FinOps architectures.",
+    },
+    relatedModules: [
+      { title: "Cloud Module 2: Compute & Execution Models", route: "/learning/cloud/compute" },
+      { title: "Cloud Module 10: Cloud Security & IAM", route: "/learning/cloud/security" },
+    ],
+    relatedGuides: ["/guides/interview-questions-for-freshers"],
+    practiceAction: {
+      label: "Practice Cloud Fundamentals Interview",
+      to: "/ai-interview/cloud",
+      summary: "Explain IaaS/PaaS/SaaS trade-offs and Shared Responsibility clearly.",
+    },
+  },
+  {
+    slug: "cdn-and-edge-computing",
+    category: "cloud",
+    subcategory: "Edge & Networking",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "CDN & Edge Computing Explained: PoPs, Cache-Control, Anycast & Workers",
+    metaTitle: "CDN & Edge Computing Explained | PrepSpaces",
+    description:
+      "Learn how CDNs and edge runtimes accelerate global traffic using Anycast routing, Points of Presence (PoPs), Cache-Control headers, origin shielding, and workers.",
+    directAnswer:
+      "A CDN (Content Delivery Network) caches static and cacheable dynamic responses at geographically distributed edge Points of Presence (PoPs) close to users, cutting latency and origin load. Edge computing extends those PoPs to run lightweight code (routing, auth, A/B tests, SSR) directly near the caller.",
+    sections: [
+      {
+        heading: "How Cache-Control, Anycast & Origin Shielding Work",
+        paragraphs: [
+          "Anycast BGP routes a user's request to the topologically nearest edge PoP. If the asset is cached (cache HIT), the PoP replies immediately without touching the origin region. On a cache MISS, origin shielding collapses requests from dozens of regional PoPs through a single mid-tier shield cache to protect the origin database from thundering herds.",
+          "Correct HTTP caching headers decide what is safe to store: hashed static JS/CSS bundles use `public, max-age=31536000, immutable`, while personalized authenticated API responses use `private, no-store`.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Origin-Only vs CDN vs Edge Compute",
+      headers: ["Architecture", "User RTT", "Origin Load", "Best For"],
+      rows: [
+        ["Single Origin Region", "High globally", "100%", "Internal admin tools, regional DB writes"],
+        ["Origin + CDN", "Low for cache hits", "Low (offloaded)", "Images, JS/CSS, video, public HTML"],
+        ["CDN + Edge Compute", "Lowest (logic at PoP)", "Minimal", "Redirects, auth checks, geo routing, KV reads"],
+      ],
+    },
+    codeExample: {
+      title: "Production HTTP Cache-Control Headers",
+      language: "http",
+      code: `# Immutable content-hashed Vite/Webpack bundle (cache 1 year)
+Cache-Control: public, max-age=31536000, immutable
+
+# Public HTML page (always revalidate freshness)
+Cache-Control: public, max-age=0, must-revalidate
+
+# User-specific authenticated API response (NEVER cache at shared CDN)
+Cache-Control: private, no-store`,
+      explanation:
+        "Clear separation between immutable hashed assets, revalidated HTML, and `private, no-store` API data maximizes hit rate without risking cross-user cache leaks.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Caching authenticated or personalized HTML publicly at the CDN.",
+        correction: "Risks leaking one user's private session data to another (web cache deception/poisoning); mark personalized routes `private, no-store`.",
+      },
+      {
+        mistake: "Using long `max-age` on unhashed filenames like `app.js` or `index.html`.",
+        correction: "Users stay stuck on broken stale code after deploy; hash asset filenames or use `max-age=0, must-revalidate`.",
+      },
+      {
+        mistake: "Putting heavy DB-join endpoints on edge workers far from the primary DB.",
+        correction: "Five serial cross-ocean DB queries negate edge latency gains; co-locate chatty DB reads near the database.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What is cache stampede / origin shielding?",
+        answer: "When a popular key expires across many PoPs simultaneously, thousands of misses hit the origin at once. Origin shielding funnels misses through one tier and coalesces duplicate requests.",
+      },
+      {
+        question: "How does `stale-while-revalidate` improve perceived performance?",
+        answer: "The CDN serves the slightly expired copy instantaneously while refreshing it asynchronously in the background for subsequent visitors.",
+      },
+      {
+        question: "Why do edge workers use V8 isolates instead of full Docker containers?",
+        answer: "V8 isolates boot in single-digit milliseconds with tiny memory footprints per tenant, eliminating container cold-start latency.",
+      },
+    ],
+    references: [
+      { title: "RFC 9111 — HTTP Caching", url: "https://www.rfc-editor.org/rfc/rfc9111" },
+      { title: "Cloudflare Developers — How Cache Works", url: "https://developers.cloudflare.com/cache/" },
+    ],
+    relatedConcepts: ["serverless-cold-starts", "core-web-vitals", "load-balancing-and-api-gateway"],
+    relatedCourse: {
+      title: "Cloud Computing & Systems",
+      route: "/learning/cloud",
+      description: "Master edge computing, Cloudflare Workers, VPCs, storage, and global delivery.",
+    },
+    relatedModules: [
+      { title: "Cloud Module 12: Edge Computing & Advanced Systems", route: "/learning/cloud/advanced" },
+      { title: "Cloud Module 1: Cloud Networking & VPCs", route: "/learning/cloud/networking" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice CDN & Edge Interview",
+      to: "/ai-interview/cloud",
+      summary: "Explain Anycast, Cache-Control, origin shielding, and edge workers.",
+    },
+  },
+  {
+    slug: "cloud-autoscaling-and-elasticity",
+    category: "cloud",
+    subcategory: "Compute & Reliability",
+    difficulty: "Intermediate",
+    readTime: "7 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Cloud Autoscaling & Elasticity: Horizontal Scaling, Warm-Up & FinOps",
+    metaTitle: "Cloud Autoscaling & Elasticity Guide | PrepSpaces",
+    description:
+      "Learn cloud elasticity vs scalability, target-tracking autoscaling, cooldowns, predictive scaling, Kubernetes HPA, and avoiding billing runaway.",
+    directAnswer:
+      "Scalability is a system's ability to handle growing load over time; elasticity is the ability to add *and remove* cloud capacity automatically to match real-time demand. Horizontal autoscaling tunes instance/pod counts using target-tracking metrics (CPU, request count, queue depth) paired with cooldown windows.",
+    sections: [
+      {
+        heading: "Choosing the Right Scaling Signal",
+        paragraphs: [
+          "CPU percentage works well for compute-bound APIs, but queue-based workers should scale on **queue depth / oldest message age** rather than CPU (an idle worker waiting on slow external APIs looks low-CPU yet falls behind). Always set minimum and maximum bounds so a retry storm cannot multiply cloud bills indefinitely.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Autoscaling Policy Types",
+      headers: ["Policy", "Trigger", "Best Fit"],
+      rows: [
+        ["Target Tracking", "Keep metric near target (e.g., 60% CPU)", "Default for steady web traffic"],
+        ["Step Scaling", "Tiered adjustments per alarm breach", "Bursty nonlinear spikes"],
+        ["Scheduled / Predictive", "Known daily/seasonal patterns", "Slow-boot workloads (avoid cold lag)"],
+      ],
+    },
+    codeExample: {
+      title: "Kubernetes HorizontalPodAutoscaler (HPA) Spec",
+      language: "yaml",
+      code: `apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+  minReplicas: 2
+  maxReplicas: 12
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 65`,
+      explanation:
+        "Maintains at least 2 replicas for availability, scales up smoothly above 65% CPU, and caps at 12 replicas for database and cost protection.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Scaling out stateless web pods infinitely without checking database connection limits.",
+        correction: "100 new pods opening 20 DB connections each will crush Postgres; cap `maxReplicas` and use connection pooling.",
+      },
+      {
+        mistake: "Setting aggressive scale-in with zero cooldown (flapping/thrashing).",
+        correction: "Add stabilization windows so pods don't oscillate up and down every minute.",
+      },
+      {
+        mistake: "Relying on reactive scaling for sudden 10x flash-sale traffic.",
+        correction: "VM/container image pulls take minutes; pre-warm capacity with scheduled or predictive scaling.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What is the difference between scalability and elasticity?",
+        answer: "Scalability handles increasing demand reliably (upward). Elasticity dynamically matches demand automatically in both directions—provisioning during peaks and releasing idle capacity during troughs to control cost.",
+      },
+      {
+        question: "What metric should autoscale background worker queues?",
+        answer: "Scale on queue backlog depth or age of the oldest message divided by target processing time—not raw CPU.",
+      },
+      {
+        question: "Why should stateless services run with `minReplicas >= 2`?",
+        answer: "A single replica cannot survive host crashes, node draining, or AZ outages without downtime.",
+      },
+    ],
+    references: [
+      { title: "AWS EC2 Auto Scaling User Guide", url: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html" },
+      { title: "Kubernetes Horizontal Pod Autoscaling", url: "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/" },
+    ],
+    relatedConcepts: ["iaas-paas-saas", "serverless-cold-starts", "kubernetes-pod-lifecycle"],
+    relatedCourse: {
+      title: "Cloud Computing & Systems",
+      route: "/learning/cloud",
+      description: "Architect elastic compute, autoscaling, multi-AZ HA, and FinOps controls.",
+    },
+    relatedModules: [
+      { title: "Cloud Module 2: Compute & Autoscaling", route: "/learning/cloud/compute" },
+      { title: "Cloud Module 11: Cloud Economics & FinOps", route: "/learning/cloud/economics" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice Cloud Scaling Interview",
+      to: "/ai-interview/cloud",
+      summary: "Explain elasticity, HPA signals, cooldowns, and FinOps guardrails.",
     },
   },
 ];

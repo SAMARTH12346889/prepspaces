@@ -972,6 +972,302 @@ onCLS(sendMetric);`,
       { title: "Frontend Module 13: Performance, Security & Technical SEO", route: "/learning/frontend-engineering/frontend-performance-security-seo" },
       { title: "Frontend Module 14: Production Engineering & Capstone", route: "/learning/frontend-engineering/frontend-production-capstone" },
     ],
-    practiceAction: { label: "Practice Web Performance Interview", to: "/ai-interview" },
+    practiceAction: { label: "Practice Web Performance Interview", to: "/ai-interview/frontend/react" },
+  },
+  {
+    slug: "debouncing-vs-throttling",
+    category: "frontend",
+    subcategory: "JavaScript & Performance",
+    difficulty: "Beginner",
+    readTime: "7 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Debouncing vs Throttling in JavaScript (Code Examples & Use Cases)",
+    metaTitle: "Debouncing vs Throttling in JS | PrepSpaces",
+    description:
+      "Learn debouncing vs throttling in JavaScript with clean implementations, leading/trailing edges, React search autocomplete examples, and INP benefits.",
+    directAnswer:
+      "Debouncing delays execution until events stop firing for a quiet window—ideal for search autocomplete and resize saves. Throttling caps execution to at most once per fixed interval while events keep firing—ideal for scroll tracking, drag handlers, and rapid button guards.",
+    sections: [
+      {
+        heading: "How the Timing Differs",
+        paragraphs: [
+          "Suppose a user types `prepspaces` (10 keystrokes in 900 ms). A 300 ms debounce cancels and resets the timer on every keystroke, firing **once** 300 ms after the final `s`. A 300 ms throttle fires at steady 300 ms intervals while typing continues (roughly 3–4 times).",
+          "Both reduce main-thread work, layout thrashing, and unnecessary API requests—directly protecting Interaction to Next Paint (INP) on mobile devices.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Debounce vs Throttle",
+      headers: ["Dimension", "Debounce", "Throttle"],
+      rows: [
+        ["Execution Trigger", "After silence of `wait` ms", "At most once every `wait` ms"],
+        ["Continuous 2s Stream (200ms)", "1 call at the end", "~10 evenly spaced calls"],
+        ["Best UI Use Cases", "Search input, autosave, window resize", "Scroll progress, mousemove, infinite scroll"],
+      ],
+    },
+    codeExample: {
+      title: "Clean Debounce & Throttle Implementations (JavaScript)",
+      language: "javascript",
+      code: `export function debounce(fn, wait = 250) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), wait);
+  };
+}
+
+export function throttle(fn, interval = 250) {
+  let lastRun = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - lastRun >= interval) {
+      lastRun = now;
+      fn.apply(this, args);
+    }
+  };
+}`,
+      explanation:
+        "Both preserve `this` context and arguments via closures. In React, clean up pending timers inside `useEffect` and cancel stale `fetch` calls with `AbortController`.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Recreating `debounce(...)` directly inside a React render body.",
+        correction: "Wrap in `useMemo`/`useCallback` (or debounce a `useEffect` timer) so the timer reference persists across re-renders.",
+      },
+      {
+        mistake: "Using debounce alone without `AbortController` on search APIs.",
+        correction: "A slower earlier request can resolve after a newer request and display stale search results (race condition).",
+      },
+      {
+        mistake: "Using JS throttle for visual scroll animations instead of `requestAnimationFrame` / CSS.",
+        correction: "Align visual DOM updates to display refresh frames with `rAF` or CSS scroll-driven animations for smooth 60–120 fps.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What happens if a user keeps typing forever into a debounced input?",
+        answer: "Without a `maxWait` cap, a trailing-only debounce never fires until the user pauses. Libraries add `maxWait` to guarantee periodic updates.",
+      },
+      {
+        question: "Which technique fits infinite scrolling better?",
+        answer: "Prefer `IntersectionObserver` first; if using scroll events, throttle them so viewport checks run at a bounded cadence.",
+      },
+      {
+        question: "How do closures make debounce and throttle work?",
+        answer: "The returned wrapper function closes over `timer` or `lastRun` in lexical scope, retaining state across repeated event callbacks without globals.",
+      },
+    ],
+    references: [
+      { title: "MDN Web Docs — setTimeout & Closures", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures" },
+      { title: "web.dev — Optimize Interaction to Next Paint (INP)", url: "https://web.dev/articles/optimize-inp" },
+    ],
+    relatedConcepts: ["javascript-closures", "core-web-vitals", "event-bubbling-and-capturing"],
+    relatedCourse: {
+      title: "Frontend Engineering Master Course",
+      route: "/courses/frontend-engineering",
+      description: "Master JavaScript internals, async browser APIs, React, and Web Vitals.",
+    },
+    relatedModules: [
+      { title: "Frontend Module 5: Modern JavaScript Internals", route: "/learning/frontend-engineering/modern-javascript" },
+      { title: "Frontend Module 6: Browser APIs & Async JS", route: "/learning/frontend-engineering/browser-apis-async" },
+    ],
+    relatedGuides: ["/guides/interview-questions-for-freshers"],
+    practiceAction: {
+      label: "Practice JS & Frontend Interview",
+      to: "/ai-interview/frontend/react",
+      summary: "Code and explain debounce, throttle, closures, and AbortController aloud.",
+    },
+  },
+  {
+    slug: "event-bubbling-and-capturing",
+    category: "frontend",
+    subcategory: "DOM & Events",
+    difficulty: "Beginner",
+    readTime: "7 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "DOM Event Bubbling, Capturing & Delegation Explained",
+    metaTitle: "Event Bubbling, Capturing & Delegation | PrepSpaces",
+    description:
+      "Master JavaScript DOM event propagation: capturing phase, target phase, bubbling phase, event delegation, target vs currentTarget, and stopPropagation.",
+    directAnswer:
+      "Every DOM event travels in three phases: Capturing (from `window` down to the target), Target (at the element itself), and Bubbling (back up from the target to `window`). Event delegation attaches one listener to a common parent using bubbling to handle many dynamic child elements efficiently.",
+    sections: [
+      {
+        heading: "event.target vs event.currentTarget",
+        paragraphs: [
+          "`event.target` is the deepest element that actually triggered the event (e.g., an icon inside a button). `event.currentTarget` is the element to which the current listener is attached. In delegated handlers, use `event.target.closest('button[data-id]')` to match clicks cleanly even on nested children.",
+        ],
+      },
+      {
+        heading: "stopPropagation() vs preventDefault()",
+        paragraphs: [
+          "`event.preventDefault()` cancels the browser's built-in default action (like form submission or following an `<a>` link) while still letting the event bubble. `event.stopPropagation()` halts further travel up or down the DOM tree—use it sparingly so analytics, modal dismiss handlers, or accessibility shortcuts aren't silently broken.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Event Propagation Phases & Controls",
+      headers: ["Concept", "Direction / Effect", "Common Use"],
+      rows: [
+        ["Capturing Phase", "window → parent → target (`{ capture: true }`)", "Global interception before child runs"],
+        ["Bubbling Phase", "target → parent → window (default)", "Event delegation on lists/tables"],
+        ["preventDefault()", "Cancels default browser behavior", "SPA form submit / link handling"],
+        ["stopPropagation()", "Stops further DOM traversal", "Isolated nested menu clicks"],
+      ],
+    },
+    codeExample: {
+      title: "Event Delegation Pattern on a Dynamic List",
+      language: "javascript",
+      code: `const list = document.querySelector("#todo-list");
+
+// One listener handles 1,000 items—even items added later
+list.addEventListener("click", (event) => {
+  const deleteBtn = event.target.closest("button[data-delete-id]");
+  if (!deleteBtn || !list.contains(deleteBtn)) return;
+
+  const id = deleteBtn.dataset.deleteId;
+  console.log("Delete item:", id);
+});`,
+      explanation:
+        "Using `closest()` ensures clicks on an `<svg>` or `<span>` inside the button still resolve accurately to the delegated button.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Checking `event.target.tagName === 'BUTTON'` when the button wraps an icon.",
+        correction: "Use `event.target.closest('button')` so nested spans/icons match properly.",
+      },
+      {
+        mistake: "Assuming all events bubble (e.g., `focus` and `blur`).",
+        correction: "`focus` and `blur` do not bubble—use `focusin` and `focusout` when delegating.",
+      },
+      {
+        mistake: "Confusing `preventDefault()` with `stopPropagation()`.",
+        correction: "One cancels browser default action; the other stops event travel through ancestor/descendant listeners.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "Why does event delegation save memory?",
+        answer: "Instead of attaching N separate listener closures to N rows/buttons (and re-attaching on every dynamic insert), one parent listener handles all descendants via bubbling.",
+      },
+      {
+        question: "In what order do capturing and bubbling listeners fire?",
+        answer: "Capturing listeners run first top-down (`window` → target), then target listeners, then bubbling listeners bottom-up (target → `window`).",
+      },
+      {
+        question: "How does React handle events differently from raw DOM?",
+        answer: "React attaches delegated listeners at the root container rather than every DOM node and wraps native events in cross-browser SyntheticEvents.",
+      },
+    ],
+    references: [
+      { title: "MDN Web Docs — Event Bubbling & Capturing", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling" },
+      { title: "W3C UI Events Specification", url: "https://www.w3.org/TR/uievents/" },
+    ],
+    relatedConcepts: ["debouncing-vs-throttling", "react-reconciliation-hooks", "critical-rendering-path"],
+    relatedCourse: {
+      title: "Frontend Engineering Master Course",
+      route: "/courses/frontend-engineering",
+      description: "Master DOM mechanics, browser APIs, accessibility, and React event architecture.",
+    },
+    relatedModules: [
+      { title: "Frontend Module 6: Browser APIs & Events", route: "/learning/frontend-engineering/browser-apis-async" },
+      { title: "Frontend Module 8: React Fundamentals", route: "/learning/frontend-engineering/react-fundamentals" },
+    ],
+    relatedGuides: ["/guides/interview-questions-for-freshers"],
+    practiceAction: {
+      label: "Practice DOM & JS Events Interview",
+      to: "/ai-interview/frontend/react",
+      summary: "Explain bubbling, capturing, delegation, and React SyntheticEvents.",
+    },
+  },
+  {
+    slug: "browser-storage-and-cookies",
+    category: "frontend",
+    subcategory: "Browser APIs & Security",
+    difficulty: "Beginner",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "localStorage vs sessionStorage vs Cookies vs IndexedDB Explained",
+    metaTitle: "localStorage vs Cookies vs IndexedDB | PrepSpaces",
+    description:
+      "Compare browser storage options—Cookies, localStorage, sessionStorage, and IndexedDB—across size limits, expiration, HTTP headers, XSS, and CSRF safety.",
+    directAnswer:
+      "Cookies (~4 KB) travel automatically with HTTP requests and support `HttpOnly`/`Secure`/`SameSite` flags—making them ideal for session tokens. `localStorage` (~5 MB) persists UI preferences synchronously per origin. `sessionStorage` (~5 MB) clears when the tab closes. `IndexedDB` stores large structured offline datasets asynchronously.",
+    sections: [
+      {
+        heading: "Security Boundary: XSS vs CSRF",
+        paragraphs: [
+          "Any JavaScript executing on your origin (including an injected XSS payload or compromised npm script) can read `localStorage` and `sessionStorage`. Therefore, avoid storing long-lived bearer/refresh tokens there. `HttpOnly; Secure; SameSite=Lax` cookies block JavaScript reads while requiring CSRF defenses (SameSite + origin checks or CSRF tokens) on state-changing requests.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Browser Storage Mechanisms Compared",
+      headers: ["Storage", "Capacity", "Sent with HTTP?", "Lifetime", "JS Accessible?"],
+      rows: [
+        ["Cookies", "~4 KB each", "Yes (matching domain/path)", "Session or Expires/Max-Age", "Blocked if `HttpOnly`"],
+        ["localStorage", "~5–10 MB", "No", "Until cleared", "Yes (XSS risk)"],
+        ["sessionStorage", "~5–10 MB", "No", "Current browser tab only", "Yes (XSS risk)"],
+        ["IndexedDB", "Hundreds of MB+", "No", "Persistent (evictable)", "Yes (async API)"],
+      ],
+    },
+    codeExample: {
+      title: "Recommended Secure Session Cookie Header (HTTP Response)",
+      language: "http",
+      code: `Set-Cookie: sid=<opaque-random-token>; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800`,
+      explanation:
+        "`HttpOnly` shields the cookie from `document.cookie` XSS theft, `Secure` restricts it to HTTPS, and `SameSite=Lax` mitigates most cross-site POST CSRF attacks.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Storing passwords or sensitive PII inside `localStorage`.",
+        correction: "Origin-scoped JS storage is readable by any XSS vector and stays unencrypted in local browser profiles.",
+      },
+      {
+        mistake: "Storing huge JSON blobs in `localStorage` on every render.",
+        correction: "`localStorage` is synchronous and blocks the main thread; move large structured caches to IndexedDB.",
+      },
+      {
+        mistake: "Expecting `sessionStorage` to share data across browser tabs.",
+        correction: "Each tab gets an isolated `sessionStorage` store; use `localStorage` (with `storage` event) or `BroadcastChannel` for cross-tab sync.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "Where should you store authentication tokens in a web app?",
+        answer: "Prefer opaque server-side sessions or short-lived tokens inside `HttpOnly; Secure; SameSite=Lax` cookies so XSS cannot silently exfiltrate them via `localStorage`.",
+      },
+      {
+        question: "Why is `localStorage` bad for performance at large scale?",
+        answer: "Its API is strictly synchronous and blocks the main UI thread during serialization and disk I/O.",
+      },
+      {
+        question: "How does `SameSite=Lax` differ from `SameSite=Strict`?",
+        answer: "`Strict` withholds cookies on all cross-site navigations (even clicking a link from email). `Lax` sends cookies on top-level safe GET navigations while blocking cross-site POST/fetch CSRF.",
+      },
+    ],
+    references: [
+      { title: "MDN Web Docs — Client-Side Storage", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Client-side_storage" },
+      { title: "MDN Web Docs — Using HTTP Cookies", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" },
+    ],
+    relatedConcepts: ["xss-cross-site-scripting", "csrf-and-ssrf", "jwt-security-and-oauth2"],
+    relatedCourse: {
+      title: "Frontend Engineering Master Course",
+      route: "/courses/frontend-engineering",
+      description: "Build secure, fast browser apps using cookies, Web APIs, and modern frameworks.",
+    },
+    relatedModules: [
+      { title: "Frontend Module 6: Browser APIs & Storage", route: "/learning/frontend-engineering/browser-apis-async" },
+      { title: "Frontend Module 13: Performance, Security & SEO", route: "/learning/frontend-engineering/frontend-performance-security-seo" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice Web Security & Storage Interview",
+      to: "/ai-interview/frontend/html-css",
+      summary: "Compare cookies, localStorage, sessionStorage, IndexedDB, XSS, and CSRF.",
+    },
   },
 ];

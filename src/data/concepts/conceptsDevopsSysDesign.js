@@ -1054,8 +1054,635 @@ class ConsistentHashRing:
     ],
     practiceAction: {
       label: "Practice Consensus & Raft Interviews",
-      to: "/interview",
+      to: "/ai-interview/system-design",
       summary: "Select System Design -> Consensus on PrepSpaces to explain Raft election & safety aloud.",
+    },
+  },
+  {
+    slug: "database-sharding-and-replication",
+    category: "system-design",
+    subcategory: "Data Scalability",
+    difficulty: "Intermediate",
+    readTime: "9 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Database Sharding vs Replication: Topologies, Keys & Hotspots",
+    metaTitle: "Database Sharding vs Replication | PrepSpaces",
+    description:
+      "Compare database replication (read scaling, HA) vs sharding (write scaling), leader-follower lags, shard key selection, hot keys, and cross-shard queries.",
+    directAnswer:
+      "Replication copies the same data across multiple nodes to boost read throughput and fault tolerance. Sharding (horizontal partitioning) splits distinct subsets of rows across separate nodes to scale write throughput and storage beyond a single machine.",
+    sections: [
+      {
+        heading: "When to Replicate vs When to Shard",
+        paragraphs: [
+          "Always optimize indexing, connection pooling, caching, and vertical scaling before sharding. Adding read replicas with leader-follower replication scales read-heavy workloads cleanly without complicating query logic—just route stale-tolerant reads to replicas and read-your-writes traffic to the leader.",
+          "Shard only when write IOPS, working-set RAM, or disk storage exceeds what one primary node can hold. Choose a high-cardinality shard key (e.g., `tenant_id` or `user_id`) aligned with your dominant query filter to avoid scatter-gather joins.",
+        ],
+      },
+      {
+        heading: "Handling Replication Lag & Hot Shards",
+        paragraphs: [
+          "Asynchronous replication risks stale reads and lost committed writes on abrupt leader crash; synchronous replication guarantees durability at higher write latency. Hot shards (e.g., celebrity accounts or timestamp monotonic keys) require salted keys, consistent hashing with virtual nodes, or dedicated caching.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Replication vs Sharding",
+      headers: ["Dimension", "Replication", "Sharding"],
+      rows: [
+        ["Data per Node", "Full copy of dataset", "Disjoint subset of rows"],
+        ["Scales Best", "Reads & high availability", "Writes & total storage"],
+        ["Cross-Node Joins", "Single-node query works", "Expensive scatter-gather"],
+        ["Complexity", "Moderate (lag & failover)", "High (resharding, 2PC, hot keys)"],
+      ],
+    },
+    codeExample: {
+      title: "Modulo vs Consistent Shard Routing Caution",
+      language: "javascript",
+      code: `import crypto from "node:crypto";
+
+// Simple hash-based shard router (works when shard count is fixed;
+// use consistent hashing rings when adding/removing shards frequently!)
+export function pickShard(shardKey, numShards) {
+  const hash = crypto.createHash("sha256").update(String(shardKey)).digest();
+  return hash.readUInt32BE(0) % numShards;
+}
+
+console.log("user_42 -> shard", pickShard("user_42", 8));
+console.log("user_99 -> shard", pickShard("user_99", 8));`,
+      explanation:
+        "Hashing spreads sequential IDs uniformly across shards, avoiding the hot-last-shard problem of naive range partitioning on timestamps.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Sharding on a monotonically increasing timestamp.",
+        correction: "All fresh writes hammer the newest shard; hash or composite-shard instead for write distribution.",
+      },
+      {
+        mistake: "Sharding prematurely before profiling queries and read replicas.",
+        correction: "Sharding breaks simple foreign keys, global unique constraints, and ACID joins; exhaust indexes, pooling, caching, and replicas first.",
+      },
+      {
+        mistake: "Ignoring read-after-write lag on asynchronous replicas.",
+        correction: "Pin the user briefly to the primary (or pass commit LSN/watermark) right after they submit a mutation.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "How do you prevent cross-shard transactions in a multi-tenant SaaS app?",
+        answer: "Co-locate all tables for a tenant under `tenant_id` as the shard key so normal transactions stay entirely inside one shard.",
+      },
+      {
+        question: "How does quorum math (R + W > N) ensure consistency?",
+        answer: "If N replicas exist, writing to W nodes and reading from R nodes such that R + W > N guarantees at least one overlapping node holds the latest write version.",
+      },
+      {
+        question: "What causes a hot shard and how do you fix it?",
+        answer: "Skewed access patterns (e.g., viral accounts or sequential keys). Mitigate via key salting/splitting, dedicated caching for hot reads, or adaptive range splitting.",
+      },
+    ],
+    references: [
+      { title: "AWS Builders' Library — Timeouts, Retries & Partitioning", url: "https://aws.amazon.com/builders-library/" },
+      { title: "PostgreSQL High Availability & Replication Docs", url: "https://www.postgresql.org/docs/current/high-availability.html" },
+    ],
+    relatedConcepts: ["consistent-hashing", "cap-theorem", "database-indexing-acid"],
+    relatedCourse: {
+      title: "System Design Masterclass",
+      route: "/learning/system-design",
+      description: "Master replication, sharding, caching, consensus, and high-scale case studies.",
+    },
+    relatedModules: [
+      { title: "System Design Module 6: Replication & Sharding", route: "/learning/system-design/replication" },
+      { title: "System Design Module 10: Consistency & Quorums", route: "/learning/system-design/consistency" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice Sharding & Replication Interview",
+      to: "/ai-interview/system-design",
+      summary: "Walk through shard key trade-offs, hot keys, and replication lag aloud.",
+    },
+  },
+  {
+    slug: "saga-pattern-distributed-transactions",
+    category: "system-design",
+    subcategory: "Distributed Transactions",
+    difficulty: "Advanced",
+    readTime: "9 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Distributed Transactions & Saga Pattern: 2PC vs Choreography vs Orchestration",
+    metaTitle: "Saga Pattern & Distributed Transactions | PrepSpaces",
+    description:
+      "Compare Two-Phase Commit (2PC) vs Saga patterns (choreography & orchestration), compensating transactions, transactional outbox, and idempotency.",
+    directAnswer:
+      "A Saga breaks a distributed transaction across multiple microservices into a sequence of local ACID transactions. If a later step fails, the Saga runs compensating transactions to undo prior steps semantically—avoiding the blocking cross-service locks of Two-Phase Commit (2PC).",
+    sections: [
+      {
+        heading: "Choreography vs Orchestration Sagas",
+        paragraphs: [
+          "In Choreography, services publish domain events (`OrderCreated`, `PaymentFailed`) and downstream services subscribe and react autonomously—decoupled and great for simple 2–3 step flows, but hard to trace as steps multiply.",
+          "In Orchestration, a durable state machine (e.g., Temporal or a dedicated workflow service) commands each step explicitly and triggers compensations on timeout/failure. It centralizes visibility and handles complex branching cleanly.",
+        ],
+      },
+      {
+        heading: "Transactional Outbox & Idempotency",
+        paragraphs: [
+          "Never write to a database and publish a Kafka event in two separate unprotected calls (dual-write bug). Use the Transactional Outbox pattern: store the domain change and an outbox event row inside the same local DB transaction, then relay reliably with a worker/CDC. Make every step and compensation idempotent because at-least-once delivery guarantees duplicates.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "2PC vs Choreography Saga vs Orchestration Saga",
+      headers: ["Pattern", "Consistency", "Blocking Locks?", "Best Fit"],
+      rows: [
+        ["Two-Phase Commit (2PC)", "Strong atomic", "Yes (coordinator SPOF)", "Same-region DB shards / XA"],
+        ["Saga (Choreography)", "Eventual", "No", "Simple 2–3 service workflows"],
+        ["Saga (Orchestration)", "Eventual", "No", "Complex multi-step business flows"],
+      ],
+    },
+    codeExample: {
+      title: "Idempotent Orchestration Step Skeleton",
+      language: "javascript",
+      code: `async function runOrderSaga(orderId, steps) {
+  const completed = [];
+  try {
+    for (const step of steps) {
+      await step.execute(orderId); // Must accept idempotency key (orderId + step.name)
+      completed.push(step);
+    }
+    return { status: "COMPLETED" };
+  } catch (err) {
+    // Run compensations in reverse order for already-completed local steps
+    for (const step of completed.reverse()) {
+      await step.compensate(orderId);
+    }
+    return { status: "COMPENSATED", reason: err.message };
+  }
+}`,
+      explanation:
+        "Illustrates reverse-order compensation when a later local transaction fails; in production, persist saga state durably so crashes resume cleanly.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Expecting automatic rollback isolation (the 'I' in ACID) in Sagas.",
+        correction: "Other users can see intermediate committed states (e.g., pending order); use semantic locking (`PENDING` status) or reservation counters.",
+      },
+      {
+        mistake: "Forgetting the dual-write problem between DB and message broker.",
+        correction: "Commit state + event row together in a local outbox table and relay asynchronously.",
+      },
+      {
+        mistake: "Writing non-idempotent compensating actions.",
+        correction: "Refund or release-inventory compensations can be retried; guard them with unique operation keys.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "Why is Two-Phase Commit avoided across internet microservices?",
+        answer: "2PC holds locks across participant databases during network round-trips and blocks indefinitely if the coordinator crashes after the prepare phase, reducing availability sharply.",
+      },
+      {
+        question: "What if a compensating transaction itself fails?",
+        answer: "Retry with exponential backoff into a dead-letter queue for reconciliation/manual intervention; compensations must be idempotent and alert SREs on repeated failure.",
+      },
+      {
+        question: "How does the Outbox pattern prevent lost events?",
+        answer: "The service writes business data and an outbox event record in one local ACID transaction. A separate relay/CDC process reads uncommitted-yet-unsent rows and publishes them at-least-once to the broker.",
+      },
+    ],
+    references: [
+      { title: "AWS Prescriptive Guidance — Saga Orchestration Pattern", url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html" },
+      { title: "Google SRE — Addressing Cascading Failures", url: "https://sre.google/sre-book/addressing-cascading-failures/" },
+    ],
+    relatedConcepts: ["cap-theorem", "database-sharding-and-replication", "api-rate-limiting-resilience"],
+    relatedCourse: {
+      title: "System Design Masterclass",
+      route: "/learning/system-design",
+      description: "Master distributed transactions, messaging, resilience, and fault-tolerant workflows.",
+    },
+    relatedModules: [
+      { title: "System Design Module 12: Distributed Transactions & Sagas", route: "/learning/system-design/transactions" },
+      { title: "System Design Module 11: Messaging & Event Systems", route: "/learning/system-design/messaging" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice Distributed Transactions Interview",
+      to: "/ai-interview/system-design",
+      summary: "Compare 2PC, Sagas, Outbox, and idempotency keys under failure modes.",
+    },
+  },
+  {
+    slug: "load-balancing-and-api-gateway",
+    category: "system-design",
+    subcategory: "Traffic & Edge",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Load Balancing, Reverse Proxies & API Gateways Explained",
+    metaTitle: "Load Balancer vs Reverse Proxy vs Gateway | PrepSpaces",
+    description:
+      "Compare L4 vs L7 load balancers, reverse proxies, and API gateways—routing algorithms, TLS termination, health checks, rate limiting, and auth offload.",
+    directAnswer:
+      "A reverse proxy sits in front of servers to handle TLS termination, caching, and compression. A load balancer distributes incoming traffic across multiple healthy backends at Layer 4 (TCP/UDP) or Layer 7 (HTTP). An API gateway adds API-specific governance: auth verification, rate limiting, request transformation, and versioning.",
+    sections: [
+      {
+        heading: "Layer 4 vs Layer 7 Load Balancing",
+        paragraphs: [
+          "L4 load balancers inspect only IP and TCP/UDP port headers, forwarding packets at ultra-high throughput and low latency without decrypting TLS or buffering HTTP bodies.",
+          "L7 load balancers terminate TLS and parse HTTP paths, headers, cookies, and gRPC metadata—enabling content-based routing (`/api/orders` → Orders cluster), canary traffic splits, and WebSocket-aware routing.",
+        ],
+      },
+      {
+        heading: "Common Load Balancing Algorithms",
+        paragraphs: [
+          "Round Robin rotates equally (good for homogeneous stateless servers); Weighted Round Robin accounts for differing CPU capacities; Least Connections sends requests to whichever backend has fewest active sockets (ideal for variable-latency requests); Consistent Hashing keeps cache affinity by user or key.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Reverse Proxy vs Load Balancer vs API Gateway",
+      headers: ["Component", "Main Focus", "Layer", "Typical Examples"],
+      rows: [
+        ["Reverse Proxy", "Edge mediation, TLS, caching, hiding origins", "L7", "Nginx, Envoy, Caddy"],
+        ["Load Balancer", "Distribute traffic & health-check backends", "L4 or L7", "AWS NLB/ALB, HAProxy"],
+        ["API Gateway", "Auth, rate limits, quotas, routing, versioning", "L7", "Kong, Envoy Gateway, AWS API GW"],
+      ],
+    },
+    codeExample: {
+      title: "Weighted Least-Connections Selection Logic",
+      language: "javascript",
+      code: `export function pickBackend(backends) {
+  const healthy = backends.filter((b) => b.healthy);
+  if (healthy.length === 0) throw new Error("No healthy backends available");
+  return healthy.reduce((best, cur) =>
+    cur.activeConnections / cur.weight < best.activeConnections / best.weight ? cur : best
+  );
+}
+
+const pool = [
+  { id: "web-1", healthy: true, weight: 2, activeConnections: 10 },
+  { id: "web-2", healthy: true, weight: 1, activeConnections: 4 },
+];
+console.log("Selected:", pickBackend(pool).id); // web-2 (ratio 4.0 < 5.0)`,
+      explanation:
+        "Normalizing active connections by server weight prevents smaller instances from saturating while routing cleanly around unhealthy nodes.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Using sticky sessions for state that belongs in Redis or a DB.",
+        correction: "Sticky sessions skew load during rolling deploys and break failover; keep web tiers stateless where possible.",
+      },
+      {
+        mistake: "Checking only `/` TCP port open instead of real readiness.",
+        correction: "Expose shallow `/live` and dependency-aware `/ready` health checks so draining or broken pods leave rotation fast.",
+      },
+      {
+        mistake: "Stuffing business logic into the API Gateway.",
+        correction: "Keep gateways focused on cross-cutting edge concerns (auth, throttling, routing); business rules belong inside domain services.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "When would you pick an L4 load balancer over an L7 one?",
+        answer: "Pick L4 for ultra-low-latency non-HTTP TCP/UDP protocols, massive packet-per-second throughput, or pass-through TLS where the backend terminates certificates.",
+      },
+      {
+        question: "How do load balancers avoid being a single point of failure?",
+        answer: "Deploy redundant active-active nodes across availability zones fronted by Anycast/BGP (ECMP) or DNS health-checked failover with virtual IPs (keepalived/VRRP).",
+      },
+      {
+        question: "What is connection draining during deployments?",
+        answer: "Stop sending new requests to a terminating instance while allowing in-flight requests a grace period to complete cleanly before shutdown.",
+      },
+    ],
+    references: [
+      { title: "Envoy Proxy Architecture Overview", url: "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/arch_overview" },
+      { title: "Google Cloud Load Balancing Concepts", url: "https://cloud.google.com/load-balancing/docs/load-balancing-overview" },
+    ],
+    relatedConcepts: ["rate-limiting-algorithms", "consistent-hashing", "blue-green-vs-canary-deployment"],
+    relatedCourse: {
+      title: "System Design Masterclass",
+      route: "/learning/system-design",
+      description: "Design scalable edge tiers, rate limiters, load balancers, and resilient APIs.",
+    },
+    relatedModules: [
+      { title: "System Design Module 13: Traffic Management & Load Balancing", route: "/learning/system-design/traffic" },
+      { title: "System Design Module 3: Architecture Patterns", route: "/learning/system-design/architecture" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice Edge & Load Balancing Interview",
+      to: "/ai-interview/system-design",
+      summary: "Compare L4 vs L7, API gateways, and health checks under traffic spikes.",
+    },
+  },
+  {
+    slug: "git-merge-vs-rebase-reset-revert",
+    category: "devops",
+    subcategory: "Git & Workflows",
+    difficulty: "Beginner",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Git Merge vs Rebase & Reset vs Revert Explained (Safe DAG Rules)",
+    metaTitle: "Git Merge vs Rebase & Reset vs Revert | PrepSpaces",
+    description:
+      "Understand Git DAG internals, when to use merge vs rebase, and how reset (--soft/--mixed/--hard) differs from revert for safe shared-branch history.",
+    directAnswer:
+      "git merge integrates branches by creating a merge commit that preserves exact parallel history. git rebase replays local commits onto a new base for a linear log, rewriting commit hashes. To undo work, git revert safely creates a new inverse commit on shared branches, whereas git reset moves HEAD backward and should be reserved for local unpushed commits.",
+    sections: [
+      {
+        heading: "Merge vs Rebase on the Commit DAG",
+        paragraphs: [
+          "Every Git commit is an immutable snapshot linked to parent commit SHA(s). `git merge` keeps original commit hashes intact and adds a two-parent merge commit—auditable and safe on shared branches. `git rebase` creates brand-new commit objects with new parent SHAs, giving a clean linear history on private feature branches before opening a PR.",
+        ],
+      },
+      {
+        heading: "Reset Modes vs Revert",
+        paragraphs: [
+          "`git revert <sha>` never rewrites history; it appends a compensating commit, making it safe for `main`. `git reset` moves the current branch pointer: `--soft` keeps changes staged, `--mixed` (default) unstages them to the working tree, and `--hard` discards both staged and tracked working-tree edits.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Git Integration & Undo Commands Compared",
+      headers: ["Command", "Rewrites History?", "Safe on Shared `main`?", "Effect"],
+      rows: [
+        ["git merge", "No", "Yes", "Joins branch with merge commit"],
+        ["git rebase", "Yes (new SHAs)", "No (local only)", "Replays commits linearly on new base"],
+        ["git revert", "No", "Yes", "Adds new commit undoing target commit"],
+        ["git reset --hard", "Yes (moves HEAD)", "No", "Discards commits + working tree edits"],
+      ],
+    },
+    codeExample: {
+      title: "Safe Git Workflows for Rebasing & Undoing",
+      language: "bash",
+      code: `# Keep your unpublished feature branch updated on top of main
+git fetch origin
+git rebase origin/main
+# If already pushed to your own feature branch ONLY, prefer --force-with-lease:
+git push --force-with-lease
+
+# Undo a bad commit already merged to main (safe, auditable):
+git revert <bad-commit-sha>
+
+# Recover a commit lost by reset using reflog:
+git reflog`,
+      explanation:
+        "`--force-with-lease` fails safely if a teammate pushed new commits since your last fetch, preventing accidental overwrites.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Rebasing or `git push --force` on a shared branch like `main`.",
+        correction: "Rewriting published SHAs breaks every collaborator's branch; use `git revert` on shared branches.",
+      },
+      {
+        mistake: "Assuming `git reset --hard` destroys commits permanently right away.",
+        correction: "Committed objects stay reachable via `git reflog` until garbage collection runs (~30–90 days default).",
+      },
+      {
+        mistake: "Ignoring `git rebase --abort` when conflicts get tangled.",
+        correction: "You can cleanly cancel an in-progress rebase at any moment without losing your original branch state.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "Why is `git push --force-with-lease` safer than `--force`?",
+        answer: "`--force-with-lease` checks that the remote branch still points to the exact commit your local repo last saw; if someone else pushed in the meantime, it refuses to overwrite their work.",
+      },
+      {
+        question: "What are the three scopes affected by `git reset`?",
+        answer: "HEAD (branch pointer), the Index/staging area, and the Working Directory. `--soft` updates HEAD only; `--mixed` updates HEAD + Index; `--hard` updates all three.",
+      },
+      {
+        question: "When would you choose merge over rebase?",
+        answer: "Use merge when preserving exact feature grouping and historical timestamps matters (especially on shared or release branches).",
+      },
+    ],
+    references: [
+      { title: "Git Reference Manual — rebase, merge, reset, revert", url: "https://git-scm.com/docs" },
+      { title: "Pro Git Book — Branching & Rebasing", url: "https://git-scm.com/book/en/v2" },
+    ],
+    relatedConcepts: ["gitops-and-cicd-pipelines", "blue-green-vs-canary-deployment"],
+    relatedCourse: {
+      title: "DevOps & SRE Track",
+      route: "/learning/devops",
+      description: "Master Linux, Git internals, Docker, Kubernetes, Terraform, CI/CD, and SRE.",
+    },
+    relatedModules: [
+      { title: "DevOps Module 2: Git Internals & Branching Workflows", route: "/learning/devops/git" },
+      { title: "DevOps Module 6: CI/CD & GitOps", route: "/learning/devops/cicd" },
+    ],
+    relatedGuides: ["/guides/interview-questions-for-freshers"],
+    practiceAction: {
+      label: "Practice Git & DevOps Interview",
+      to: "/ai-interview/devops",
+      summary: "Explain DAG commits, merge vs rebase, and safe production rollbacks.",
+    },
+  },
+  {
+    slug: "gitops-and-cicd-pipelines",
+    category: "devops",
+    subcategory: "Delivery & Automation",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "CI/CD Pipelines & GitOps Explained: Declarative Reconciliation & Rollbacks",
+    metaTitle: "CI/CD & GitOps Pipelines Explained | PrepSpaces",
+    description:
+      "Learn how CI/CD automates build, test, security scan, and artifact promotion, and how GitOps (Argo CD / Flux) reconciles live clusters from Git.",
+    directAnswer:
+      "CI (Continuous Integration) automatically builds, tests, and scans every commit. CD (Continuous Delivery/Deployment) promotes verified immutable artifacts to staging and production. GitOps extends CD by storing desired infrastructure and app state declaratively in Git so an in-cluster controller continuously reconciles live drift.",
+    sections: [
+      {
+        heading: "Push-Based CI/CD vs Pull-Based GitOps",
+        paragraphs: [
+          "Traditional push-based CD hands cluster admin credentials to the CI runner (GitHub Actions / GitLab CI) so it runs `kubectl apply` or `terraform apply` directly. If someone edits production manually, the cluster drifts silently until the next deploy.",
+          "Pull-based GitOps (Argo CD, Flux) keeps credentials inside the cluster. An agent watches a declarative Git repository, detects drift immediately, syncs the live state back to match Git, and turns rollbacks into a single `git revert`.",
+        ],
+      },
+      {
+        heading: "Build Once, Promote Many",
+        paragraphs: [
+          "Never rebuild container images per environment. Compile once in CI, run unit/integration/SAST/Trivy scans, generate an SBOM and sign the digest (Cosign/Sigstore), then promote the exact immutable image digest from staging to production by changing only environment config.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Push-Based CD vs Pull-Based GitOps",
+      headers: ["Aspect", "Push CD (CI Applies)", "Pull GitOps (Agent Reconciles)"],
+      rows: [
+        ["Credentials", "Stored in external CI runner", "Scoped inside target cluster"],
+        ["Drift Detection", "Only on next pipeline run", "Continuous reconciliation loop"],
+        ["Audit Trail", "CI logs + scripts", "Immutable Git commit history"],
+        ["Rollback", "Re-run older pipeline job", "`git revert` manifest commit"],
+      ],
+    },
+    codeExample: {
+      title: "Minimal CI Quality Gate (GitHub Actions)",
+      language: "yaml",
+      code: `name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build`,
+      explanation:
+        "Fast, deterministic CI gates catch lint, test, and build regressions before any artifact is promoted to staging or GitOps manifests.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Deploying mutable `:latest` image tags in production.",
+        correction: "Pin immutable SHA256 image digests so rollbacks and audits reference the exact verified binary.",
+      },
+      {
+        mistake: "Committing plaintext secrets into GitOps repos.",
+        correction: "Store encrypted secrets (SOPS/SealedSecrets) or sync dynamically via External Secrets Operator from a vault.",
+      },
+      {
+        mistake: "Rebuilding separate Docker images for staging vs production.",
+        correction: "Build once and inject environment-specific config at runtime.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What are the four OpenGitOps principles?",
+        answer: "System state is Declarative, Versioned and Immutable (in Git), Pulled automatically by software agents, and Continuously Reconciled against actual state.",
+      },
+      {
+        question: "What is the difference between Continuous Delivery and Continuous Deployment?",
+        answer: "Continuous Delivery keeps every passing build ready to deploy with a manual approval gate to production. Continuous Deployment automatically releases passing builds without human intervention.",
+      },
+      {
+        question: "How do you prevent secret leaks in CI/CD pipelines?",
+        answer: "Use short-lived OIDC federation instead of static cloud keys, run secret scanners pre-commit/in-CI, mask logs, and scope permissions to least privilege.",
+      },
+    ],
+    references: [
+      { title: "OpenGitOps Principles (CNCF)", url: "https://opengitops.dev/" },
+      { title: "Kubernetes Documentation — Deployments", url: "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" },
+    ],
+    relatedConcepts: ["git-merge-vs-rebase-reset-revert", "kubernetes-pod-lifecycle", "terraform-state-locking"],
+    relatedCourse: {
+      title: "DevOps & SRE Track",
+      route: "/learning/devops",
+      description: "Build automated CI/CD, GitOps, IaC, and safe progressive delivery pipelines.",
+    },
+    relatedModules: [
+      { title: "DevOps Module 6: CI/CD Pipelines & GitOps", route: "/learning/devops/cicd" },
+      { title: "DevOps Module 10: DevSecOps & Supply Chain Security", route: "/learning/devops/devsecops" },
+    ],
+    relatedGuides: ["/guides/technical-interview-preparation-roadmap"],
+    practiceAction: {
+      label: "Practice CI/CD & GitOps Interview",
+      to: "/ai-interview/devops",
+      summary: "Explain immutable promotion, drift reconciliation, and supply-chain security.",
+    },
+  },
+  {
+    slug: "observability-logs-metrics-traces",
+    category: "devops",
+    subcategory: "SRE & Observability",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Observability: Logs, Metrics & Traces (Prometheus, Grafana & OpenTelemetry)",
+    metaTitle: "Logs, Metrics & Traces Explained | PrepSpaces",
+    description:
+      "Master the three pillars of observability—structured logs, Prometheus metrics (RED/Golden Signals), and OpenTelemetry distributed traces—with cardinality tips.",
+    directAnswer:
+      "Observability measures how well you can infer a system's internal state from its external outputs. Metrics provide cheap aggregated numeric trends (alerting & SLOs), logs record discrete structured event context, and distributed traces follow a single request across service hops to pinpoint latency bottlenecks.",
+    sections: [
+      {
+        heading: "How the Three Pillars Work Together During an Incident",
+        paragraphs: [
+          "During a latency spike, start with Metrics (Golden Signals: latency, traffic, errors, saturation) on Grafana dashboards to detect *when* and *where* SLO burn started. Jump to Traces (propagated via W3C `traceparent` headers) to see *which downstream span* added 800 ms. Open structured Logs filtered by `trace_id` to read the exact exception or parameter context.",
+        ],
+      },
+      {
+        heading: "Avoiding High-Cardinality Metric Explosions",
+        paragraphs: [
+          "Every unique label combination in Prometheus creates a new time series in RAM and disk. Never put unbounded values like `user_id`, `request_id`, `email`, or raw dynamic URLs into metric labels—reserve high-cardinality identifiers for logs and trace attributes, and normalize route templates (`/users/:id`).",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Logs vs Metrics vs Traces",
+      headers: ["Signal", "Data Shape", "Storage Cost", "Primary Question Answered"],
+      rows: [
+        ["Metrics", "Aggregated numeric time series", "Low (if low cardinality)", "Is the system healthy right now?"],
+        ["Traces", "Causal tree of timed spans", "Medium (tail/head sampled)", "Where did this request spend time?"],
+        ["Logs", "Discrete structured JSON events", "High (sampled/indexed carefully)", "What exact error/state happened?"],
+      ],
+    },
+    codeExample: {
+      title: "PromQL p99 Latency & Error Rate Queries",
+      language: "promql",
+      code: `# 1. 99th-percentile HTTP latency over 5 minutes
+histogram_quantile(0.99, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m])))
+
+# 2. HTTP 5xx error ratio (SLI candidate)
+sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m]))`,
+      explanation:
+        "Use histogram buckets (`_bucket`) to compute accurate p99 percentiles across pods instead of averaging pre-computed averages.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Putting `user_id` or `request_id` inside Prometheus metric labels.",
+        correction: "Causes unbounded cardinality spikes that OOM Prometheus; keep per-user/request IDs in logs and traces only.",
+      },
+      {
+        mistake: "Averaging per-pod p99 latencies.",
+        correction: "Percentiles cannot be averaged accurately; aggregate raw histogram buckets with `histogram_quantile` instead.",
+      },
+      {
+        mistake: "Alerting on every noisy CPU blip instead of user-facing symptoms.",
+        correction: "Page on SLO burn rate / error ratio / latency symptoms; use dashboards for cause metrics like CPU and disk.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What are the Four Golden Signals from Google SRE?",
+        answer: "Latency (distinguishing success vs error latency), Traffic (demand rate), Errors (failed request rate), and Saturation (how full constrained resources like CPU, memory, or queues are).",
+      },
+      {
+        question: "Why use OpenTelemetry instead of vendor-proprietary agents?",
+        answer: "OpenTelemetry (CNCF) standardizes trace, metric, and log instrumentation and exports over OTLP, preventing vendor lock-in across Prometheus, Grafana, Jaeger, or commercial APMs.",
+      },
+      {
+        question: "When should you use tail-based vs head-based trace sampling?",
+        answer: "Head-based decides at request entry (cheap, simple, drops rare errors). Tail-based buffers briefly so you can keep 100% of slow/error traces while sampling normal traffic.",
+      },
+    ],
+    references: [
+      { title: "OpenTelemetry Official Documentation", url: "https://opentelemetry.io/docs/" },
+      { title: "Prometheus Documentation & Best Practices", url: "https://prometheus.io/docs/practices/naming/" },
+      { title: "Google SRE — Monitoring Distributed Systems", url: "https://sre.google/sre-book/monitoring-distributed-systems/" },
+    ],
+    relatedConcepts: ["sli-slo-sla-error-budgets", "observability-opentelemetry", "kubernetes-pod-lifecycle"],
+    relatedCourse: {
+      title: "DevOps & SRE Track",
+      route: "/learning/devops",
+      description: "Master SLOs, Prometheus, Grafana, incident response, and cloud-native operations.",
+    },
+    relatedModules: [
+      { title: "DevOps Module 8: SRE — SLIs, SLOs & Error Budgets", route: "/learning/devops/sre" },
+      { title: "DevOps Module 9: Production Resilience", route: "/learning/devops/reliability" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice SRE Observability Interview",
+      to: "/ai-interview/devops",
+      summary: "Explain Golden Signals, PromQL histograms, OpenTelemetry, and SLO burn alerts.",
     },
   },
 ];

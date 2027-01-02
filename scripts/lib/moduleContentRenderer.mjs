@@ -22,7 +22,31 @@ const ALLOWED_TAGS = new Set([
   "table", "thead", "tbody", "tr", "th", "td", "caption",
   "pre", "code", "blockquote", "strong", "em", "b", "i", "a",
   "dl", "dt", "dd", "section", "article", "div", "span", "sup", "sub",
+  "figure", "figcaption", "img", "details", "summary",
 ]);
+
+function isSafeUrl(url, allowRelative = true) {
+  if (typeof url !== "string") return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  if (/^(?:javascript|vbscript|data):/i.test(trimmed)) return false;
+  if (trimmed.startsWith("//")) return false;
+  if (/^https?:\/\//i.test(trimmed)) return true;
+  if (allowRelative && (trimmed.startsWith("/") || trimmed.startsWith("#"))) return true;
+  return false;
+}
+
+const LAB_HTML_HREF_RE =
+  /^\/(?:os|networks|system-design|cybersecurity|frontend|backend|cloud|devops|ml)-content\/(?:.*\/)?[^/]+\.html(?:[?#].*)?$/i;
+
+function isUiNoiseHeading(text) {
+  const t = String(text || "").trim();
+  if (!t) return true;
+  return (
+    /^\d+\.\s*(?:Curriculum\s*&(?:amp;)?\s*Theory|.*Sandbox\s*&(?:amp;)?\s*Lab|.*Checklist\s*\(\d+\/\d+\))$/i.test(t) ||
+    /^(?:Capstone\s+)?Checklist\s*\(\d+\/\d+\)$/i.test(t)
+  );
+}
 
 function escapeHtml(str) {
   return String(str || "")
@@ -69,6 +93,22 @@ function vdomToHtml(node, depth = 0) {
     return `<h3 style="font-size:1.05rem; font-weight:700; color:#111111; margin:0.9rem 0 0.35rem;">${cleaned}</h3>\n`;
   }
 
+  if (type === "img") {
+    const src = props?.src;
+    if (!isSafeUrl(src, true)) return "";
+    // Only emit educational images (Phase content packs or verified site assets)
+    if (!/^\/(?:os|networks|system-design|cybersecurity|frontend|backend|cloud|devops|ml)-content\//i.test(src) && !/^https:\/\/prepspaces\.com\//i.test(src)) {
+      return "";
+    }
+    const alt = String(props?.alt || "").trim();
+    const widthNum = Number(props?.width);
+    const heightNum = Number(props?.height);
+    const widthAttr = Number.isFinite(widthNum) && widthNum > 0 ? ` width="${Math.round(widthNum)}"` : "";
+    const heightAttr = Number.isFinite(heightNum) && heightNum > 0 ? ` height="${Math.round(heightNum)}"` : "";
+    const maxW = Number.isFinite(widthNum) && widthNum > 0 ? `min(100%, ${Math.round(widthNum)}px)` : "100%";
+    return `<img src="${escapeHtml(src.trim())}" alt="${escapeHtml(alt)}"${widthAttr}${heightAttr} loading="lazy" decoding="async" style="display:block;max-width:${maxW};height:auto;margin:0.75rem auto;border-radius:0.5rem;" />`;
+  }
+
   if (
     type === "svg" ||
     type === "input" ||
@@ -76,7 +116,12 @@ function vdomToHtml(node, depth = 0) {
     type === "select" ||
     type === "nav" ||
     type === "header" ||
-    type === "footer"
+    type === "footer" ||
+    type === "script" ||
+    type === "style" ||
+    type === "iframe" ||
+    type === "object" ||
+    type === "embed"
   ) {
     return "";
   }
@@ -88,10 +133,23 @@ function vdomToHtml(node, depth = 0) {
   if (type === "div" || type === "span") {
     return inner.startsWith("<") ? inner : `<span>${inner}</span> `;
   }
+  if (type === "figure") {
+    return `<figure style="margin:1.25rem 0;padding:0.75rem;border:1px solid #E5E5E5;border-radius:0.75rem;background:#FAFAFA;">${inner}</figure>\n`;
+  }
+  if (type === "figcaption") {
+    return `<figcaption style="font-size:0.85rem;line-height:1.5;color:#555555;margin-top:0.5rem;text-align:center;">${inner}</figcaption>`;
+  }
   if (type === "a") {
     const href = props?.href || "";
-    if (!href || !href.startsWith("http")) return inner;
-    return `<a href="${escapeHtml(href)}" rel="noopener noreferrer">${inner}</a>`;
+    if (!isSafeUrl(href, true)) return inner;
+    const isExt = /^https?:\/\//i.test(href) && !href.startsWith("https://prepspaces.com");
+    const isLabHtml = LAB_HTML_HREF_RE.test(href);
+    const relParts = [];
+    if (isExt) relParts.push("noopener", "noreferrer");
+    if (isLabHtml) relParts.push("nofollow");
+    const relAttr = relParts.length ? ` rel="${relParts.join(" ")}"` : "";
+    const dlAttr = props?.download ? " download" : "";
+    return `<a href="${escapeHtml(href.trim())}"${relAttr}${dlAttr}>${inner}</a>`;
   }
   if (type === "th") return `<th scope="col">${inner}</th>`;
   if (type === "table") {
@@ -103,9 +161,16 @@ function vdomToHtml(node, depth = 0) {
   if (type === "section" || type === "article") {
     return `<${type} style="margin-bottom:1.25rem;">${inner}</${type}>\n`;
   }
-  if (type === "h1") return `<h2>${inner}</h2>\n`;
-  if (type === "h2") return `<h2 style="font-size:1.3rem; font-weight:800; color:#111111; margin:1.25rem 0 0.5rem;">${inner}</h2>\n`;
-  if (type === "h3") return `<h3 style="font-size:1.05rem; font-weight:700; color:#111111; margin:0.9rem 0 0.35rem;">${inner}</h3>\n`;
+  if (type === "details") {
+    return `<details style="margin:0.75rem 0;border:1px solid #E5E5E5;border-radius:0.5rem;padding:0.6rem 0.9rem;">${inner}</details>\n`;
+  }
+  if (type === "summary") {
+    return `<summary style="font-weight:700;color:#111111;cursor:pointer;">${inner}</summary>`;
+  }
+  if (type === "h1") return isUiNoiseHeading(inner) ? "" : `<h2>${inner}</h2>\n`;
+  if (type === "h2") return isUiNoiseHeading(inner) ? "" : `<h2 style="font-size:1.3rem; font-weight:800; color:#111111; margin:1.25rem 0 0.5rem;">${inner}</h2>\n`;
+  if (type === "h3") return isUiNoiseHeading(inner) ? "" : `<h3 style="font-size:1.05rem; font-weight:700; color:#111111; margin:0.9rem 0 0.35rem;">${inner}</h3>\n`;
+  if (type === "h4") return isUiNoiseHeading(inner) ? "" : `<h4 style="font-size:0.98rem; font-weight:700; color:#111111; margin:0.75rem 0 0.25rem;">${inner}</h4>\n`;
   if (type === "p") return `<p style="font-size:0.95rem; line-height:1.65; color:#555555; margin:0 0 0.65rem;">${inner}</p>\n`;
   if (type === "ul" || type === "ol") {
     return `<${type} style="line-height:1.7; color:#555555; padding-left:1.35rem; margin:0 0 0.85rem;">${inner}</${type}>\n`;
@@ -281,6 +346,73 @@ function renderBackendTopicsJson(json) {
     }
   }
   return parts.join("\n");
+}
+
+function renderPhaseSupplementData(data) {
+  if (!data || typeof data !== "object") return "";
+  const parts = [];
+  if (data.title) {
+    parts.push(`<h2 style="font-size:1.25rem; font-weight:800; color:#111111; margin:1.5rem 0 0.5rem;">${escapeHtml(data.title)}</h2>`);
+  }
+  for (const b of data.blocks || []) {
+    if (!b || typeof b !== "object") continue;
+    if (b.type === "figure" && isSafeUrl(b.src, true)) {
+      const widthNum = Number(b.width);
+      const heightNum = Number(b.height);
+      const wAttr = Number.isFinite(widthNum) && widthNum > 0 ? ` width="${Math.round(widthNum)}"` : "";
+      const hAttr = Number.isFinite(heightNum) && heightNum > 0 ? ` height="${Math.round(heightNum)}"` : "";
+      const maxW = Number.isFinite(widthNum) && widthNum > 0 ? `min(100%, ${Math.round(widthNum)}px)` : "100%";
+      const figCap = b.caption ? `<figcaption style="font-size:0.85rem;line-height:1.5;color:#555555;margin-top:0.5rem;text-align:center;">${escapeHtml(b.caption)}</figcaption>` : "";
+      parts.push(`<figure style="margin:1.25rem 0;padding:0.75rem;border:1px solid #E5E5E5;border-radius:0.75rem;background:#FAFAFA;"><img src="${escapeHtml(b.src.trim())}" alt="${escapeHtml(b.alt || b.caption || "")}"${wAttr}${hAttr} loading="lazy" decoding="async" style="display:block;max-width:${maxW};height:auto;margin:0 auto;border-radius:0.5rem;" />${figCap}</figure>`);
+    } else if (b.type === "h3" && b.text) {
+      parts.push(`<h3 style="font-size:1.05rem; font-weight:700; color:#111111; margin:0.9rem 0 0.35rem;">${escapeHtml(b.text)}</h3>`);
+    } else if (b.type === "p" && b.text) {
+      parts.push(`<p style="font-size:0.95rem; line-height:1.65; color:#555555; margin:0 0 0.65rem;">${escapeHtml(b.text)}</p>`);
+    }
+  }
+  const dlLinks = [];
+  if (Array.isArray(data.downloads)) {
+    for (const d of data.downloads) {
+      if (d?.href && isSafeUrl(d.href, true)) {
+        dlLinks.push(`<li><a href="${escapeHtml(d.href)}"${LAB_HTML_HREF_RE.test(d.href) ? ' rel="nofollow"' : " download"}>${escapeHtml(d.label || d.href)}</a></li>`);
+      }
+    }
+  }
+  for (const field of ["notebook", "dataset", "zipFile"]) {
+    const val = data[field];
+    if (typeof val === "string" && isSafeUrl(val, true)) {
+      dlLinks.push(`<li><a href="${escapeHtml(val)}" download>${escapeHtml(val.split("/").pop())}</a></li>`);
+    } else if (val?.href && isSafeUrl(val.href, true)) {
+      dlLinks.push(`<li><a href="${escapeHtml(val.href)}" download>${escapeHtml(val.label || val.href.split("/").pop())}</a></li>`);
+    }
+  }
+  if (dlLinks.length) {
+    parts.push(`<section style="margin-top:1rem;"><h3 style="font-size:1rem; font-weight:700; color:#111111;">Downloadable Lab Resources</h3><ul style="line-height:1.7; color:#555555; padding-left:1.35rem;">${dlLinks.join("")}</ul></section>`);
+  }
+  if (Array.isArray(data.references) && data.references.length) {
+    const refItems = data.references
+      .map((r) => {
+        if (typeof r === "string") return `<li>${escapeHtml(r)}</li>`;
+        if (r?.url && isSafeUrl(r.url, false)) return `<li><a href="${escapeHtml(r.url)}" rel="noopener noreferrer">${escapeHtml(r.title || r.label || r.url)}</a></li>`;
+        if (r?.label || r?.title) return `<li>${escapeHtml(r.title || r.label)}</li>`;
+        return "";
+      })
+      .filter(Boolean);
+    if (refItems.length) {
+      parts.push(`<section style="margin-top:1rem;"><h3 style="font-size:1rem; font-weight:700; color:#111111;">Additional Module References</h3><ul style="line-height:1.7; color:#555555; padding-left:1.35rem;">${refItems.join("")}</ul></section>`);
+    }
+  }
+  return parts.length ? `<section style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid #E5E5E5;">${parts.join("\n")}</section>` : "";
+}
+
+function extractPhaseSupplementHtml(jsxSrc) {
+  const m = jsxSrc.match(/const\s+(PHASE\w+_DATA)\s*=\s*(\{[\s\S]*?\n\});/);
+  if (!m) return "";
+  try {
+    return renderPhaseSupplementData(JSON.parse(m[2]));
+  } catch {
+    return "";
+  }
 }
 
 export function createModuleContentRenderer(projectRoot) {
@@ -510,12 +642,14 @@ export function createModuleContentRenderer(projectRoot) {
 
     const jsxSrc = fs.readFileSync(absPath, "utf8");
 
+    const phaseSupplementHtml = extractPhaseSupplementHtml(jsxSrc);
+
     // 1. Direct Group B JSON curriculum import (backend, frontend, data-analytics, data-science)
     const jsonImp = jsxSrc.match(/import\s+\w+\s+from\s+["'](\.\.\/data\/[^"']*-curriculum\/module-\d+\.json)["']/);
     if (jsonImp) {
       const jsonPath = path.resolve(path.dirname(absPath), jsonImp[1]);
       if (fs.existsSync(jsonPath)) {
-        return renderCurriculumJson(JSON.parse(fs.readFileSync(jsonPath, "utf8")));
+        return [renderCurriculumJson(JSON.parse(fs.readFileSync(jsonPath, "utf8"))), phaseSupplementHtml].filter(Boolean).join("\n");
       }
     }
 
@@ -529,7 +663,7 @@ export function createModuleContentRenderer(projectRoot) {
         if (jImp2) {
           const jsonPath = path.resolve(path.dirname(secFile), jImp2[1]);
           if (fs.existsSync(jsonPath)) {
-            return renderCurriculumJson(JSON.parse(fs.readFileSync(jsonPath, "utf8")));
+            return [renderCurriculumJson(JSON.parse(fs.readFileSync(jsonPath, "utf8"))), phaseSupplementHtml].filter(Boolean).join("\n");
           }
         }
         hookControl.forceTab = null;
@@ -537,7 +671,7 @@ export function createModuleContentRenderer(projectRoot) {
         const evaluatedSec = await evalLocalModule(secFile);
         if (typeof evaluatedSec.default === "function") {
           const html = vdomToHtml(evaluatedSec.default({}));
-          if (html.length > 200) return html;
+          if (html.length > 200) return [html, phaseSupplementHtml].filter(Boolean).join("\n");
         }
       }
     }

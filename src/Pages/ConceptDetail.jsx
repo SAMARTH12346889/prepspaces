@@ -249,6 +249,63 @@ export default function ConceptDetail() {
               </section>
             )}
 
+            {concept.comparisonTable?.headers?.length > 0 && (
+              <section className="space-y-3 border-t border-[#E5E5E5] pt-6">
+                <h2 className="text-xl font-extrabold text-[#111111]">
+                  {concept.comparisonTable.heading}
+                </h2>
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
+                  <table className="w-full border-collapse text-left text-[14px]">
+                    <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5]">
+                      <tr>
+                        {concept.comparisonTable.headers.map((h) => (
+                          <th key={h} scope="col" className="px-4 py-2.5 font-bold text-[#111111]">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E5E5E5]">
+                      {(concept.comparisonTable.rows || []).map((row) => (
+                        <tr key={row[0]}>
+                          <th scope="row" className="px-4 py-2.5 font-semibold text-[#111111]">
+                            {row[0]}
+                          </th>
+                          {row.slice(1).map((cell, ci) => (
+                            <td key={ci} className="px-4 py-2.5 text-[#555555]">
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {concept.references?.length > 0 && (
+              <section className="space-y-2.5 border-t border-[#E5E5E5] pt-6">
+                <h2 className="text-lg font-extrabold text-[#111111]">
+                  Authoritative Primary References
+                </h2>
+                <ul className="list-disc pl-5 space-y-1.5 text-[14px] text-[#555555]">
+                  {concept.references.map((ref) => (
+                    <li key={ref.url}>
+                      <a
+                        href={ref.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#111111] underline hover:text-[#C2410C]"
+                      >
+                        {ref.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             {/* Single Mock CTA at the END of the lesson only */}
             <div className="rounded-2xl bg-[#111111] border border-[#262626] p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1 max-w-md">

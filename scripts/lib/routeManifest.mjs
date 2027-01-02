@@ -71,7 +71,7 @@ export const TRACK_DEFINITIONS = [
   {
     id: "devops",
     title: "DevOps & SRE Track",
-    route: "/learning/devops/linux",
+    route: "/learning/devops",
     modulePrefix: "/learning/devops/",
     featuredRoutes: [],
     tagline: "Linux, Git, Docker, Kubernetes, Terraform, CI/CD, GitOps & SRE SLOs",
@@ -489,9 +489,9 @@ export function buildSiteManifest() {
       return false;
     });
 
-    // Exclude separate /courses/* hub from module list if track ALSO has /learning/<id>/intro as Module 1
+    // Exclude separate hub route from module list when track has distinct sub-route modules
     const modules = matchedModules
-      .filter((m) => !(t.route.startsWith("/courses/") && m.path === t.route))
+      .filter((m) => !(m.path === t.route && (t.route.startsWith("/courses/") || t.route === "/learning/devops")))
       .map((m) => ({
         path: m.path,
         title: m.meta.title.split("—")[0].split("–")[0].split("|")[0].trim(),
@@ -547,7 +547,7 @@ export function buildSiteManifest() {
     ["/learn/machine-learning", "/courses/machine-learning"],
     ["/learn/backend-engineering", "/courses/backend-engineering"],
     ["/learn/frontend-engineering", "/courses/frontend-engineering"],
-    ["/learn/devops", "/learning/devops/linux"],
+    ["/learn/devops", "/learning/devops"],
     ["/learn/ai-engineering", "/learning/ai"],
     ["/learn/operating-systems", "/learning/os"],
     ["/learn/computer-networks", "/learning/networks"],

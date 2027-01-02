@@ -15,6 +15,36 @@
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
 
+/cloud-content/demos/*
+  X-Robots-Tag: noindex, follow
+
+/cloud-content/*.html
+  X-Robots-Tag: noindex, follow
+
+/cybersecurity-content/demos/*
+  X-Robots-Tag: noindex, follow
+
+/cybersecurity-content/*.html
+  X-Robots-Tag: noindex, follow
+
+/devops-content/demos/*
+  X-Robots-Tag: noindex, follow
+
+/devops-content/*.html
+  X-Robots-Tag: noindex, follow
+
+/frontend-content/demos/*
+  X-Robots-Tag: noindex, follow
+
+/frontend-content/*.html
+  X-Robots-Tag: noindex, follow
+
+/ml-content/demos/*
+  X-Robots-Tag: noindex, follow
+
+/ml-content/*.html
+  X-Robots-Tag: noindex, follow
+
 /site.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
   Cache-Control: public, max-age=3600

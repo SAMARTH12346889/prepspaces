@@ -27,7 +27,7 @@
 /learn/ai/structured-outputs /learning/ai/prompt-engineering 301
 /learn/ai/tiny-gpt /learning/ai/scratch-slm 301
 /learn/ai/transformer /learning/ai/transformers 301
-/learn/backend-engineering /learning/backend-engineering/foundations 301
+/learn/backend-engineering /courses/backend-engineering 301
 /learn/blockchain /courses/blockchain 301
 /learn/blockchain-technology /courses/blockchain 301
 /learn/blockchain/anchor /learning/blockchain/solana-rust 301
@@ -117,7 +117,7 @@
 /learn/cybersecurity/wifi /learning/cybersecurity/wireless-security 301
 /learn/cybersecurity/wireless /learning/cybersecurity/wireless-security 301
 /learn/data-engineering /learning/data-engineering/intro 301
-/learn/devops /learning/devops/linux 301
+/learn/devops /learning/devops 301
 /learn/devops/secops /learning/devops/devsecops 301
 /learn/frontend-engineering /courses/frontend-engineering 301
 /learn/machine-learning /learning/machine-learning/intro 301
@@ -277,7 +277,7 @@
 /learning/system-design/intro /learning/system-design 301
 /ai-interview/database/sql-dmbs /ai-interview/database/sql-dbms 301
 /courses /learning 301
-/courses/backend /learning/backend-engineering/foundations 301
+/courses/backend /courses/backend-engineering 301
 /courses/cloud /learning/cloud 301
 /courses/computer-networks /learning/networks 301
 /courses/cybersecurity /learning/cybersecurity 301
@@ -296,7 +296,7 @@
 /courses/data-science/sampling-theory-estimation-confidence-intervals /learning/data-science/sampling-theory-estimation-confidence-intervals 301
 /courses/data-science/statistical-visualization-analytical-interpretation /learning/data-science/statistical-visualization-analytical-interpretation 301
 /courses/data-science/time-series-analysis-statistical-forecasting /learning/data-science/time-series-analysis-statistical-forecasting 301
-/courses/devops /learning/devops/linux 301
+/courses/devops /learning/devops 301
 /courses/machine-learning/bayesian-methods /learning/machine-learning/probabilistic-machine-learning 301
 /courses/machine-learning/capstone /learning/machine-learning/final-capstone 301
 /courses/machine-learning/case-studies /learning/machine-learning/real-world-ml-case-studies 301
@@ -472,7 +472,7 @@
 /learning/ai/vision-language /learning/ai/multimodal-ai 301
 /learning/ai/vllm /learning/ai/inference-serving 301
 /learning/ai/vllm-optimization /learning/ai/inference-serving 301
-/learning/backend /learning/backend-engineering/foundations 301
+/learning/backend /courses/backend-engineering 301
 /learning/backend-engineering/capstone /learning/backend-engineering/capstone-project 301
 /learning/backend-engineering/intro /learning/backend-engineering/foundations 301
 /learning/backend-engineering/module-1 /learning/backend-engineering/foundations 301
@@ -851,7 +851,7 @@
 /learning/devops/strategies /learning/devops/deployment 301
 /learning/devops/supply-chain /learning/devops/devsecops 301
 /learning/devops/terraform /learning/devops/iac 301
-/learning/frontend /learning/frontend-engineering/web-architecture-foundations 301
+/learning/frontend /courses/frontend-engineering 301
 /learning/frontend-engineering/module-1 /learning/frontend-engineering/web-architecture-foundations 301
 /learning/frontend-engineering/module-10 /learning/frontend-engineering/frontend-data-engineering 301
 /learning/frontend-engineering/module-11 /learning/frontend-engineering/nextjs-architecture 301

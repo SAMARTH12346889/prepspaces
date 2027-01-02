@@ -56,10 +56,33 @@ Allow: /
 Disallow: /api/
 Disallow: /dashboard
 
+# Additional AI search & answer crawlers
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+
+# General research / training crawlers (keep public educational content accessible;
+# manage independently from search crawlers above)
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /dashboard
 
-# Authoritative XML Sitemap
+# Authoritative XML Sitemap Index
 Sitemap: https://prepspaces.com/sitemap.xml

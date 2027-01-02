@@ -900,6 +900,308 @@ Optimistic Rollup              ZK-Rollup
       { title: "Blockchain Module 12: ERC Token Standards", route: "/learning/blockchain/tokens" },
       { title: "Blockchain Module 14: Full-Stack DApp Development", route: "/learning/blockchain/dapp-development" },
     ],
-    practiceAction: { label: "Practice DeFi & Smart Contract Interview", to: "/ai-interview" },
+    practiceAction: { label: "Practice DeFi & Smart Contract Interview", to: "/ai-interview/blockchain" },
+  },
+  {
+    slug: "logistic-regression-and-loss",
+    category: "machine-learning",
+    subcategory: "Supervised Learning",
+    difficulty: "Beginner",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Logistic Regression, Sigmoid & Binary Cross-Entropy Loss Explained",
+    metaTitle: "Logistic Regression & Log Loss | PrepSpaces",
+    description:
+      "Understand logistic regression for binary classification: sigmoid probability mapping, log-odds, why MSE fails, binary cross-entropy loss, and thresholding.",
+    directAnswer:
+      "Logistic regression is a linear classification algorithm that passes a weighted sum of features through the sigmoid function to output calibrated probabilities between 0 and 1. It is trained by minimizing Binary Cross-Entropy (log loss) via gradient descent rather than MSE.",
+    sections: [
+      {
+        heading: "Why Binary Cross-Entropy Instead of MSE?",
+        paragraphs: [
+          "Pairing sigmoid with Mean Squared Error produces a **non-convex** loss surface with flat plateaus when predictions are confidently wrong, stalling gradient descent. Binary Cross-Entropy (derived from Maximum Likelihood Estimation under a Bernoulli model) is **convex**, ensuring a unique global minimum and strong gradients for wrong confident predictions.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Linear Regression vs Logistic Regression",
+      headers: ["Property", "Linear Regression", "Logistic Regression"],
+      rows: [
+        ["Task", "Continuous regression", "Binary / multiclass classification"],
+        ["Output", "Unbounded real number", "Probability in (0, 1) via sigmoid/softmax"],
+        ["Loss Function", "MSE / Huber", "Binary Cross-Entropy (Log Loss)"],
+        ["Decision Boundary", "N/A (predicts value)", "Linear hyperplane (tune threshold)"],
+      ],
+    },
+    codeExample: {
+      title: "Logistic Regression Pipeline with Class Weighting (scikit-learn)",
+      language: "python",
+      code: `from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+clf = make_pipeline(
+    StandardScaler(),
+    LogisticRegression(C=1.0, class_weight="balanced", max_iter=1000)
+)
+# Fit strictly on X_train, y_train to avoid leakage:
+# clf.fit(X_train, y_train)
+# probs = clf.predict_proba(X_test)[:, 1]`,
+      explanation:
+        "Standardizing features speeds up L-BFGS convergence and keeps L2 regularization (`C = 1/lambda`) fair across features of different scales.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Assuming 0.5 is always the optimal classification threshold.",
+        correction: "On imbalanced tasks (fraud, medical screening), tune the probability threshold against business cost, Precision, and Recall.",
+      },
+      {
+        mistake: "Forgetting to scale features when L2/L1 regularization is active.",
+        correction: "Unscaled features distort penalty strength disproportionately.",
+      },
+      {
+        mistake: "Expecting linear logistic regression to learn XOR/radial boundaries directly.",
+        correction: "Add interaction/polynomial features or switch to trees/SVMs with RBF kernels/neural nets.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "Why is logistic regression called 'regression' if it classifies?",
+        answer: "Because it models the continuous **log-odds** (`ln(p / (1 - p))`) linearly as a regression equation, then applies sigmoid to map to probability.",
+      },
+      {
+        question: "What does the hyperparameter `C` mean in scikit-learn's `LogisticRegression`?",
+        answer: "`C` is the inverse of regularization strength (`1 / lambda`): smaller `C` means stronger regularization (simpler model, higher bias).",
+      },
+      {
+        question: "How does multiclass logistic regression generalize sigmoid?",
+        answer: "It uses Multinomial / Softmax regression with Categorical Cross-Entropy loss across K mutually exclusive classes.",
+      },
+    ],
+    references: [
+      { title: "scikit-learn User Guide — Logistic Regression", url: "https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression" },
+      { title: "scikit-learn — Log Loss Documentation", url: "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.log_loss.html" },
+    ],
+    relatedConcepts: ["linear-regression", "classification-metrics", "regularization-ridge-lasso"],
+    relatedCourse: {
+      title: "Machine Learning Master Course",
+      route: "/courses/machine-learning",
+      description: "Master regression, classification, ensembles, validation, and explainable ML.",
+    },
+    relatedModules: [
+      { title: "ML Module 7: Classification & Logistic Regression", route: "/learning/machine-learning/classification" },
+      { title: "ML Module 12: Model Evaluation Metrics", route: "/learning/machine-learning/model-evaluation" },
+    ],
+    relatedGuides: ["/guides/interview-questions-for-freshers"],
+    practiceAction: {
+      label: "Practice ML Classification Interview",
+      to: "/ai-interview/machine-learning",
+      summary: "Explain sigmoid, log-odds, cross-entropy convexity, and threshold tuning.",
+    },
+  },
+  {
+    slug: "kmeans-vs-dbscan-clustering",
+    category: "machine-learning",
+    subcategory: "Unsupervised Learning",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "K-Means vs DBSCAN Clustering: Centroids, Density, Outliers & Trade-Offs",
+    metaTitle: "K-Means vs DBSCAN Clustering | PrepSpaces",
+    description:
+      "Compare K-Means (centroid, fixed K, Elbow/Silhouette) vs DBSCAN (density, arbitrary shapes, noise rejection, eps/minPts) with Python code.",
+    directAnswer:
+      "K-Means partitions points into K spherical clusters by minimizing squared distance to centroids—fast and scalable, but sensitive to outliers and requires choosing K upfront. DBSCAN groups dense neighborhoods using radius `eps` and `minPts`—discovering arbitrary shapes and marking outliers as noise without specifying K.",
+    sections: [
+      {
+        heading: "How to Choose Between K-Means and DBSCAN",
+        paragraphs: [
+          "Use K-Means when clusters are roughly convex/equal-sized, dataset size is huge (MiniBatchKMeans scales cleanly), and you want interpretable centroids for customer segmentation or quantization. Always scale features first because Euclidean distance is dominated by large-magnitude columns.",
+          "Use DBSCAN for geospatial points, anomaly isolation, or curved/nested shapes where noise must be rejected explicitly rather than forced into the nearest centroid. Keep in mind DBSCAN struggles when clusters have vastly different densities (consider HDBSCAN instead).",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "K-Means vs DBSCAN",
+      headers: ["Dimension", "K-Means", "DBSCAN"],
+      rows: [
+        ["Requires K upfront?", "Yes", "No (uses `eps` & `minPts`)"],
+        ["Cluster Shapes", "Spherical / convex", "Arbitrary shapes"],
+        ["Outlier Handling", "Distorts centroids", "Explicitly labels noise (`-1`)"],
+        ["Varying Densities", "Moderate", "Weak (prefer HDBSCAN)"],
+      ],
+    },
+    codeExample: {
+      title: "Scaled K-Means vs DBSCAN with Silhouette Score",
+      language: "python",
+      code: `from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans, DBSCAN
+from sklearn.metrics import silhouette_score
+
+X_scaled = StandardScaler().fit_transform(X)
+
+km = KMeans(n_clusters=4, n_init="auto", random_state=42).fit(X_scaled)
+db = DBSCAN(eps=0.5, min_samples=5).fit(X_scaled)
+
+print("K-Means silhouette:", silhouette_score(X_scaled, km.labels_))
+print("DBSCAN noise points:", (db.labels_ == -1).sum())`,
+      explanation:
+        "Always standardize features before distance-based clustering so one wide-range column (e.g., annual salary) does not drown out smaller features (e.g., age).",
+    },
+    commonMistakes: [
+      {
+        mistake: "Running K-Means or DBSCAN on unscaled mixed-unit features.",
+        correction: "Distance metrics break down; apply `StandardScaler` or `RobustScaler` first.",
+      },
+      {
+        mistake: "Evaluating clustering using plain label IDs.",
+        correction: "Cluster labels are arbitrary permutations; use Silhouette, Davies-Bouldin, inertia elbow curves, or downstream task metrics.",
+      },
+      {
+        mistake: "Forgetting curse of dimensionality in high-dimensional spaces.",
+        correction: "Euclidean distances concentrate in high dimensions; reduce dimensions with PCA/UMAP first when appropriate.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "How does K-Means++ improve standard K-Means?",
+        answer: "It spreads initial centroids probabilistically farther apart, dramatically reducing poor local minima and speeding convergence.",
+      },
+      {
+        question: "How do you pick `eps` in DBSCAN?",
+        answer: "Plot the sorted distance to the k-th nearest neighbor (where `k = min_samples`) and pick the sharp elbow ('knee') where sparse noise distances jump upward.",
+      },
+      {
+        question: "Why can K-Means fail on concentric rings or crescent shapes?",
+        answer: "K-Means assigns every point to its nearest straight-line centroid, producing linear Voronoi boundaries that slice curved clusters apart.",
+      },
+    ],
+    references: [
+      { title: "scikit-learn User Guide — Clustering", url: "https://scikit-learn.org/stable/modules/clustering.html" },
+      { title: "scikit-learn — DBSCAN Documentation", url: "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html" },
+    ],
+    relatedConcepts: ["pca-dimensionality-reduction", "scikit-learn-pipelines", "linear-regression"],
+    relatedCourse: {
+      title: "Machine Learning Master Course",
+      route: "/courses/machine-learning",
+      description: "Master unsupervised clustering, anomaly detection, PCA, and production ML.",
+    },
+    relatedModules: [
+      { title: "ML Module 15: Unsupervised Clustering", route: "/learning/machine-learning/unsupervised-clustering" },
+      { title: "ML Module 17: Anomaly Detection", route: "/learning/machine-learning/anomaly-detection" },
+    ],
+    relatedGuides: ["/guides/technical-interview-preparation-roadmap"],
+    practiceAction: {
+      label: "Practice Unsupervised ML Interview",
+      to: "/ai-interview/machine-learning",
+      summary: "Compare K-Means, DBSCAN, HDBSCAN, elbow curves, and Silhouette scores.",
+    },
+  },
+  {
+    slug: "pca-dimensionality-reduction",
+    category: "machine-learning",
+    subcategory: "Feature Engineering & Unsupervised",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "PCA (Principal Component Analysis) Explained: Variance, SVD & Scaling",
+    metaTitle: "PCA Dimensionality Reduction | PrepSpaces",
+    description:
+      "Learn Principal Component Analysis (PCA): centering and scaling, covariance matrix & SVD, explained variance ratio, leakage traps, and PCA vs feature selection.",
+    directAnswer:
+      "Principal Component Analysis (PCA) is a linear unsupervised dimensionality reduction technique that projects correlated features onto orthogonal axes (principal components) ordered by maximum captured variance. Always standardize features and fit PCA strictly inside the training fold to prevent data leakage.",
+    sections: [
+      {
+        heading: "How PCA Works Step by Step",
+        paragraphs: [
+          "1) Center (and standardize if units differ) each feature. 2) Compute the covariance matrix or run SVD directly on the centered data matrix (numerically cleaner). 3) Sort eigenvectors/singular vectors by descending eigenvalue (variance explained). 4) Project data onto the top-k components capturing your target cumulative variance (often 90–95%).",
+        ],
+      },
+      {
+        heading: "PCA vs Feature Selection",
+        paragraphs: [
+          "Feature selection keeps a subset of original columns—preserving full human interpretability. PCA creates linear combinations of all columns, which removes multicollinearity and compresses data efficiently, but makes individual components harder to explain to business stakeholders.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "PCA vs Feature Selection vs t-SNE/UMAP",
+      headers: ["Method", "Linear?", "Preserves Original Features?", "Best For"],
+      rows: [
+        ["PCA", "Yes", "No (orthogonal mixes)", "Compression, denoising, decorrelation"],
+        ["Feature Selection", "N/A", "Yes", "Interpretability & simpler pipelines"],
+        ["t-SNE / UMAP", "No", "No", "2D/3D visual cluster exploration"],
+      ],
+    },
+    codeExample: {
+      title: "Leakage-Free PCA Inside a scikit-learn Pipeline",
+      language: "python",
+      code: `from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+from sklearn.linear_model import LogisticRegression
+
+pipe = Pipeline([
+    ("scaler", StandardScaler()),
+    ("pca", PCA(n_components=0.95)),  # Keep smallest k capturing >= 95% variance
+    ("clf", LogisticRegression()),
+])
+# Fit strictly on X_train:
+# pipe.fit(X_train, y_train)
+# print("Components kept:", pipe.named_steps["pca"].n_components_)`,
+      explanation:
+        "Fitting `StandardScaler` and `PCA` inside `Pipeline` ensures validation/test folds are transformed strictly using training statistics.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Running PCA without scaling features with different units.",
+        correction: "A column measured in dollars (`0–100,000`) absorbs ~99.9% of variance over age (`0–100`), ruining projections.",
+      },
+      {
+        mistake: "Fitting PCA on the entire dataset before `train_test_split`.",
+        correction: "Introduces silent data leakage; always fit inside the training fold.",
+      },
+      {
+        mistake: "Assuming highest-variance directions are always most predictive of the target `y`.",
+        correction: "PCA is completely unsupervised—it ignores `y`, so low-variance axes can still carry crucial class separation.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "Why are principal components guaranteed to be uncorrelated?",
+        answer: "Because the covariance matrix is symmetric and real, its eigenvectors are mutually orthogonal—zero linear covariance between distinct components.",
+      },
+      {
+        question: "How do you choose the number of components k?",
+        answer: "Inspect the cumulative explained variance ratio (scree plot) or cross-validate downstream model performance inside a pipeline.",
+      },
+      {
+        question: "Why do libraries like scikit-learn compute PCA with SVD instead of eigendecomposition?",
+        answer: "SVD avoids explicitly forming `X^T X`, which squares condition numbers and amplifies floating-point rounding errors.",
+      },
+    ],
+    references: [
+      { title: "scikit-learn User Guide — PCA", url: "https://scikit-learn.org/stable/modules/decomposition.html#pca" },
+      { title: "NumPy Linear Algebra — SVD", url: "https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html" },
+    ],
+    relatedConcepts: ["kmeans-vs-dbscan-clustering", "scikit-learn-pipelines", "regularization-ridge-lasso"],
+    relatedCourse: {
+      title: "Machine Learning Master Course",
+      route: "/courses/machine-learning",
+      description: "Master dimensionality reduction, SVD, scaling, and production pipelines.",
+    },
+    relatedModules: [
+      { title: "ML Module 16: Dimensionality Reduction (PCA/t-SNE)", route: "/learning/machine-learning/dimensionality-reduction" },
+      { title: "ML Module 13: Feature Engineering", route: "/learning/machine-learning/feature-engineering" },
+    ],
+    relatedGuides: ["/guides/technical-interview-preparation-roadmap"],
+    practiceAction: {
+      label: "Practice PCA & Feature Eng Interview",
+      to: "/ai-interview/machine-learning",
+      summary: "Explain SVD, explained variance, scaling pitfalls, and PCA vs t-SNE.",
+    },
   },
 ];

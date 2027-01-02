@@ -1161,8 +1161,367 @@ class ResourcePool:
     ],
     practiceAction: {
       label: "Practice OS Concurrency Mock Interview",
-      to: "/ai-interview",
+      to: "/ai-interview/operating-systems",
       summary: "Practice distinguishing mutexes, semaphores, condition variables, and spinlocks with AI scoring.",
+    },
+  },
+  {
+    slug: "bankers-algorithm",
+    category: "os",
+    subcategory: "Synchronization & Deadlocks",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Banker's Algorithm for Deadlock Avoidance (Safe State & Worked Example)",
+    metaTitle: "Banker's Algorithm: Safe State & Example | PrepSpaces",
+    description:
+      "Learn Banker's algorithm for deadlock avoidance in operating systems: Need matrix, safe sequence check, worked example, and practical trade-offs.",
+    directAnswer:
+      "Banker's algorithm is a deadlock-avoidance algorithm that checks whether granting a resource request keeps the system in a safe state—meaning at least one execution order exists in which every process can acquire its remaining maximum needed resources and terminate.",
+    sections: [
+      {
+        heading: "How Does Banker's Algorithm Track System State?",
+        paragraphs: [
+          "Before entering execution, each process declares the maximum instances of every resource type it may ever request. The OS maintains four data structures across n processes and m resource types: Available (unallocated instances), Max (declared upper bound), Allocation (currently held), and Need = Max − Allocation.",
+          "Whenever a process submits a Request vector, the OS pretends to grant it (decreasing Available and Need, increasing Allocation) and runs the safety algorithm. If no safe sequence exists, the request is denied and the process waits.",
+        ],
+        bullets: [
+          "Initialize Work = Available and Finish[i] = false for every process i.",
+          "Find an unfinished process whose Need[i] <= Work; simulate completion with Work = Work + Allocation[i] and Finish[i] = true.",
+          "Repeat until all processes finish (safe state) or no eligible process remains (unsafe state).",
+        ],
+      },
+      {
+        heading: "Safe State vs Unsafe State vs Deadlock",
+        paragraphs: [
+          "Every deadlocked state is unsafe, but not every unsafe state is already deadlocked. An unsafe state simply means the OS can no longer guarantee deadlock will be avoided if processes request their declared maximums.",
+          "Because real-world applications rarely know their peak resource demands ahead of time—and running the O(m · n²) safety check on every allocation adds overhead—general-purpose OS kernels like Linux rely on lock ordering, timeouts, and detection instead of Banker's algorithm.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Deadlock Handling Strategies Compared",
+      headers: ["Strategy", "When It Acts", "Overhead", "Practical Use"],
+      rows: [
+        ["Prevention", "Breaks one Coffman condition", "Low–Moderate", "Global lock ordering in kernels/databases"],
+        ["Avoidance (Banker's)", "Before granting each request", "High: O(m·n²)", "Real-time / embedded fixed-demand systems"],
+        ["Detection & Recovery", "After cycle forms", "Periodic check", "Database lock managers (abort victim tx)"],
+        ["Ostrich Algorithm", "Ignores rare deadlocks", "None", "Desktop apps, general-purpose OS default"],
+      ],
+    },
+    codeExample: {
+      title: "Safety Check in Python",
+      language: "python",
+      code: `def is_safe_state(available, max_need, allocation):
+    n, m = len(allocation), len(available)
+    need = [[max_need[i][j] - allocation[i][j] for j in range(m)] for i in range(n)]
+    work = available[:]
+    finish = [False] * n
+    sequence = []
+
+    while len(sequence) < n:
+        progressed = False
+        for i in range(n):
+            if not finish[i] and all(need[i][j] <= work[j] for j in range(m)):
+                for j in range(m):
+                    work[j] += allocation[i][j]
+                finish[i] = True
+                sequence.append(f"P{i}")
+                progressed = True
+        if not progressed:
+            return False, []
+    return True, sequence
+
+safe, seq = is_safe_state([3, 3, 2], [[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]], [[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]])
+print(safe, seq)  # True ['P1', 'P3', 'P4', 'P0', 'P2']`,
+      explanation:
+        "Computes the Need matrix and searches for a valid completion order. Returns (True, safe_sequence) if all processes can finish without circular wait.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Assuming an unsafe state immediately causes deadlock.",
+        correction: "An unsafe state only loses the guarantee against deadlock if processes later request up to Max.",
+      },
+      {
+        mistake: "Forgetting to roll back the tentative allocation when a state is unsafe.",
+        correction: "Only commit Available/Allocation/Need updates after the safety check returns True.",
+      },
+      {
+        mistake: "Claiming Linux uses Banker's algorithm for mutexes.",
+        correction: "Linux does not require processes to declare max lock usage; it uses lock ordering, lockdep diagnostics, and timeouts.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What is the time complexity of Banker's safety algorithm?",
+        answer: "With n processes and m resource types, checking whether each Need vector fits inside Work across up to n passes takes O(m · n²) time.",
+      },
+      {
+        question: "Why is Banker's algorithm rarely used in modern operating systems?",
+        answer: "Processes cannot reliably predict maximum resource needs upfront, the number of processes changes dynamically, and running an O(m · n²) check on every allocation is too slow for general-purpose kernels.",
+      },
+      {
+        question: "What happens if a request exceeds Need[i] vs Available?",
+        answer: "If Request[i] > Need[i], the process violated its declared maximum (error). If Request[i] > Available, the process must wait until enough instances are released.",
+      },
+    ],
+    references: [
+      { title: "MIT 6.1810 / xv6 Operating System Engineering", url: "https://pdos.csail.mit.edu/6.828/2023/xv6.html" },
+      { title: "Linux Kernel Locking Documentation", url: "https://docs.kernel.org/locking/" },
+    ],
+    relatedConcepts: ["deadlock-and-coffman-conditions", "mutex-vs-semaphore", "process-vs-thread"],
+    relatedCourse: {
+      title: "Operating Systems Master Course",
+      route: "/learning/os",
+      description: "Master synchronization, deadlocks, scheduling, memory, and filesystems.",
+    },
+    relatedModules: [
+      { title: "OS Module 8: Synchronization & Deadlocks", route: "/learning/os/concurrency" },
+      { title: "OS Module 21: Advanced Synchronization & Spinlocks", route: "/learning/os/advanced-sync" },
+    ],
+    relatedGuides: ["/guides/technical-interview-preparation-roadmap"],
+    practiceAction: {
+      label: "Practice OS Deadlock Interview",
+      to: "/ai-interview/operating-systems",
+      summary: "Explain safe states, Coffman conditions, and deadlock prevention aloud.",
+    },
+  },
+  {
+    slug: "page-replacement-algorithms",
+    category: "os",
+    subcategory: "Memory Management",
+    difficulty: "Intermediate",
+    readTime: "9 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Page Replacement Algorithms: FIFO, Optimal, LRU, Clock & Thrashing",
+    metaTitle: "Page Replacement: FIFO, LRU & Clock | PrepSpaces",
+    description:
+      "Compare OS page replacement algorithms—FIFO, Optimal (Belady's), LRU, and Clock—plus Belady's anomaly, working sets, and thrashing prevention.",
+    directAnswer:
+      "Page replacement algorithms decide which memory page to evict from physical RAM when a page fault occurs and no free frame is available. Optimal minimizes faults theoretically, LRU approximates it using recency, Clock approximates LRU cheaply in hardware, and FIFO can suffer Belady's anomaly.",
+    sections: [
+      {
+        heading: "Why Do Operating Systems Need Page Replacement?",
+        paragraphs: [
+          "Demand paging loads virtual pages into physical frames only when accessed. When physical RAM is full and a process triggers a major page fault, the kernel must select a victim frame, flush it to swap/disk if its dirty bit is set, and load the requested page.",
+          "Poor victim choices cause repeated eviction and reload of hot pages. When total active working sets exceed available RAM, the system enters thrashing—CPU utilization collapses while disk I/O saturates.",
+        ],
+      },
+      {
+        heading: "How FIFO, Optimal, LRU, and Clock Compare",
+        paragraphs: [
+          "FIFO evicts the oldest loaded page using a simple queue, but ignores frequency and exhibits Belady's anomaly (more frames can paradoxically increase faults). Optimal (Belady's MIN) evicts the page used farthest in the future—impossible online, used as the theoretical lower bound.",
+          "LRU (Least Recently Used) exploits temporal locality by evicting the page untouched longest. Exact LRU is expensive on every memory reference, so real kernels like Linux use Clock (Second-Chance) or multi-generation LRU (MGLRU) approximations built on hardware accessed bits.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Page Replacement Algorithms Compared",
+      headers: ["Algorithm", "Eviction Rule", "Belady's Anomaly?", "Implementation Cost"],
+      rows: [
+        ["FIFO", "Oldest loaded frame", "Yes", "Low (simple queue)"],
+        ["Optimal (MIN)", "Used farthest in future", "No", "Impossible online (benchmark only)"],
+        ["LRU", "Least recently accessed", "No (stack algorithm)", "High (needs timestamps/list per access)"],
+        ["Clock / Second-Chance", "Circular scan clearing ref bit", "No", "Low (hardware accessed bit)"],
+      ],
+    },
+    codeExample: {
+      title: "Simulate FIFO vs LRU Page Faults in Python",
+      language: "python",
+      code: `from collections import OrderedDict, deque
+
+def fifo_faults(pages, capacity):
+    frames, q, faults = set(), deque(), 0
+    for p in pages:
+        if p not in frames:
+            faults += 1
+            if len(frames) == capacity:
+                frames.remove(q.popleft())
+            frames.add(p)
+            q.append(p)
+    return faults
+
+def lru_faults(pages, capacity):
+    cache, faults = OrderedDict(), 0
+    for p in pages:
+        if p in cache:
+            cache.move_to_end(p)
+        else:
+            faults += 1
+            if len(cache) == capacity:
+                cache.popitem(last=False)
+            cache[p] = True
+    return faults
+
+ref = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]
+print("FIFO (3 frames):", fifo_faults(ref, 3), "| (4 frames):", fifo_faults(ref, 4))  # 9 vs 10 (Belady's anomaly!)
+print("LRU  (3 frames):", lru_faults(ref, 3),  "| (4 frames):", lru_faults(ref, 4))   # 10 vs 8`,
+      explanation:
+        "Demonstrates Belady's anomaly directly on the classic reference string where FIFO faults increase from 9 to 10 when adding a 4th frame, while LRU improves cleanly.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Saying LRU can suffer Belady's anomaly.",
+        correction: "LRU and Optimal are stack algorithms (inclusion property holds), so adding frames never increases faults.",
+      },
+      {
+        mistake: "Ignoring dirty bits during eviction cost analysis.",
+        correction: "Evicting a clean page only updates the page table; evicting a modified (dirty) page requires writing it back to disk first.",
+      },
+      {
+        mistake: "Confusing minor and major page faults.",
+        correction: "Minor faults resolve in RAM (e.g., COW, already-cached page); major faults require slow disk/swap I/O.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What is Belady's anomaly?",
+        answer: "A counterintuitive phenomenon in non-stack replacement policies like FIFO where giving a process more physical frames causes more page faults for certain reference strings.",
+      },
+      {
+        question: "How does Linux mitigate thrashing?",
+        answer: "Linux tracks working sets via active/inactive LRU lists (and MGLRU), uses swap pressure metrics (PSI), reclaims clean page cache first, and invokes the OOM killer only when memory exhaustion persists.",
+      },
+      {
+        question: "Why is Clock preferred over exact LRU in OS kernels?",
+        answer: "Exact LRU requires updating a linked list or timestamp on every single memory read/write. Clock only scans a circular pointer using the MMU's hardware-set accessed bit during page faults.",
+      },
+    ],
+    references: [
+      { title: "Linux Kernel Memory Management & MGLRU", url: "https://docs.kernel.org/admin-guide/mm/multigen_lru.html" },
+      { title: "MIT 6.1810 / xv6 Operating System Engineering", url: "https://pdos.csail.mit.edu/6.828/2023/xv6.html" },
+    ],
+    relatedConcepts: ["virtual-memory-and-paging", "process-vs-thread", "cpu-scheduling-algorithms"],
+    relatedCourse: {
+      title: "Operating Systems Master Course",
+      route: "/learning/os",
+      description: "Deep dive into demand paging, TLBs, working sets, and Linux memory pressure.",
+    },
+    relatedModules: [
+      { title: "OS Module 11: Demand Paging & Page Replacement", route: "/learning/os/demand-paging" },
+      { title: "OS Module 10: Virtual Memory & Paging", route: "/learning/os/virtual-memory" },
+    ],
+    relatedGuides: ["/guides/interview-questions-for-freshers"],
+    practiceAction: {
+      label: "Practice OS Memory Interview",
+      to: "/ai-interview/operating-systems",
+      summary: "Walk through demand paging, Clock, LRU, and thrashing with AI rubric scoring.",
+    },
+  },
+  {
+    slug: "ipc-and-shared-memory",
+    category: "os",
+    subcategory: "Kernel & Communication",
+    difficulty: "Intermediate",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "IPC & Shared Memory: Pipes, FIFOs, Message Queues & Sockets",
+    metaTitle: "OS IPC & Shared Memory Explained | PrepSpaces",
+    description:
+      "Compare Linux IPC mechanisms—anonymous pipes, named FIFOs, POSIX shared memory (mmap/shm), message queues, and Unix domain sockets—with trade-offs.",
+    directAnswer:
+      "Inter-Process Communication (IPC) lets isolated processes exchange data and coordinate safely. Shared memory (POSIX shm/mmap) offers the lowest latency by mapping the same physical frames into multiple address spaces, while pipes, message queues, and Unix domain sockets copy data via the kernel for simpler isolation.",
+    sections: [
+      {
+        heading: "Why Processes Cannot Share Memory by Default",
+        paragraphs: [
+          "Each process runs inside its own protected virtual address space enforced by the MMU. Passing data between two processes therefore requires either a kernel-mediated copy (pipes, sockets, message queues) or explicitly asking the kernel to map identical physical pages into both virtual spaces (shared memory).",
+        ],
+        bullets: [
+          "Pipes & FIFOs: Unidirectional byte streams; anonymous pipes link parent/child processes, named FIFOs use filesystem paths.",
+          "POSIX Shared Memory (`shm_open` + `mmap`): Zero-copy data exchange after setup; caller must add mutex/semaphore synchronization.",
+          "Unix Domain Sockets (UDS): Bidirectional, reliable stream or datagram IPC with optional file-descriptor passing (`SCM_RIGHTS`).",
+          "Signals: Asynchronous lightweight notifications (SIGTERM, SIGKILL, SIGCHLD)—not suited for bulk payloads.",
+        ],
+      },
+      {
+        heading: "Choosing the Right IPC Mechanism",
+        paragraphs: [
+          "When throughput dominates and processes run on the same host (databases, video pipelines, ML dataloaders), shared memory ring buffers eliminate kernel-to-user copy overhead. When you need structured framing, backpressure, or future portability to networked hosts, Unix domain sockets are usually safer and easier to debug.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Linux IPC Mechanisms Compared",
+      headers: ["Mechanism", "Data Copies", "Direction", "Synchronization Built-In?"],
+      rows: [
+        ["Anonymous Pipe", "2 (user→kernel→user)", "Unidirectional", "Yes (blocks when full/empty)"],
+        ["POSIX Shared Memory", "0 after mapping", "Bidirectional", "No (needs mutex/sem/futex)"],
+        ["Message Queue", "2 (via kernel)", "Prioritized msgs", "Yes (bounded queue)"],
+        ["Unix Domain Socket", "2 (via kernel)", "Full-duplex", "Yes (stream/dgram semantics)"],
+      ],
+    },
+    codeExample: {
+      title: "Zero-Copy Shared Memory Example (Python multiprocessing)",
+      language: "python",
+      code: `from multiprocessing import shared_memory
+import struct
+
+# Writer process creates a 16-byte shared segment
+shm = shared_memory.SharedMemory(create=True, size=16, name="ps_ipc_demo")
+struct.pack_into("dd", shm.buf, 0, 3.14, 42.0)
+
+# Reader process attaches by name with zero extra copy
+reader = shared_memory.SharedMemory(name="ps_ipc_demo")
+val_a, val_b = struct.unpack_from("dd", reader.buf, 0)
+print("Read from shared memory:", val_a, val_b)
+
+reader.close()
+shm.close()
+shm.unlink()  # Remove backing object from /dev/shm`,
+      explanation:
+        "Maps a POSIX shared memory object (`/dev/shm/ps_ipc_demo`) across processes without copying serialized bytes through kernel socket buffers.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Using shared memory without synchronization primitives.",
+        correction: "Shared memory gives raw bytes with zero built-in locking; guard access with POSIX semaphores, process-shared mutexes, or atomic ring-buffer indices.",
+      },
+      {
+        mistake: "Forgetting to `shm_unlink()` shared segments after exit.",
+        correction: "POSIX shared memory persists in `/dev/shm` until explicitly unlinked or rebooted, leaking RAM.",
+      },
+      {
+        mistake: "Treating pipes as message-preserving records.",
+        correction: "Pipes are unstructured byte streams; writes can split or coalesce across reads unless you frame messages explicitly.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "Why is shared memory faster than pipes or sockets?",
+        answer: "Pipes and sockets copy bytes twice (writer user buffer → kernel buffer → reader user buffer). Shared memory maps the same physical RAM pages directly into both processes' page tables, requiring zero data copies after setup.",
+      },
+      {
+        question: "Why do systems still prefer Unix domain sockets over shared memory?",
+        answer: "UDS provides built-in framing/backpressure, crash isolation, credential checking (`SO_PEERCRED`), epoll readiness, and straightforward migration to TCP sockets.",
+      },
+      {
+        question: "What happens if a pipe reader closes while a writer writes?",
+        answer: "The kernel sends `SIGPIPE` to the writer (default: terminate) or returns `EPIPE` from `write()` if `SIGPIPE` is ignored.",
+      },
+    ],
+    references: [
+      { title: "POSIX shm_overview(7) — Linux man-pages", url: "https://man7.org/linux/man-pages/man7/shm_overview.7.html" },
+      { title: "unix(7) — Sockets for Local IPC", url: "https://man7.org/linux/man-pages/man7/unix.7.html" },
+    ],
+    relatedConcepts: ["process-vs-thread", "mutex-vs-semaphore", "virtual-memory-and-paging"],
+    relatedCourse: {
+      title: "Operating Systems Master Course",
+      route: "/learning/os",
+      description: "Master IPC, signals, syscalls, virtual memory, and Linux kernel primitives.",
+    },
+    relatedModules: [
+      { title: "OS Module 15: IPC, Pipes, Shared Memory & Signals", route: "/learning/os/ipc" },
+      { title: "OS Module 4: System Calls & Kernel Entry", route: "/learning/os/syscalls" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice OS IPC Interview",
+      to: "/ai-interview/operating-systems",
+      summary: "Compare pipes, shared memory, and Unix sockets under real throughput constraints.",
     },
   },
 ];

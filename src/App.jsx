@@ -2067,11 +2067,11 @@ function App() {
             <Route path="/learning/backend-engineering/module-1" element={<Navigate to="/learning/backend-engineering/foundations" replace />} />
             <Route path="/learning/backend-engineering/foundations" element={<BackendFoundations />} />
             <Route path="/courses/backend-engineering" element={<BackendFoundations />} />
-            <Route path="/learn/backend-engineering" element={<Navigate to="/learning/backend-engineering/foundations" replace />} />
-            <Route path="/learning/backend" element={<Navigate to="/learning/backend-engineering/foundations" replace />} />
+            <Route path="/learn/backend-engineering" element={<Navigate to="/courses/backend-engineering" replace />} />
+            <Route path="/learning/backend" element={<Navigate to="/courses/backend-engineering" replace />} />
             <Route path="/learning/backend/module-1" element={<Navigate to="/learning/backend-engineering/foundations" replace />} />
             <Route path="/learning/backend/foundations" element={<Navigate to="/learning/backend-engineering/foundations" replace />} />
-            <Route path="/courses/backend" element={<Navigate to="/learning/backend-engineering/foundations" replace />} />
+            <Route path="/courses/backend" element={<Navigate to="/courses/backend-engineering" replace />} />
             <Route path="/learning/backend-engineering/http-api-design" element={<BackendHttpApiDesign />} />
             <Route path="/learning/backend-engineering/module-2" element={<Navigate to="/learning/backend-engineering/http-api-design" replace />} />
             <Route path="/courses/backend-engineering/http-api-design" element={<Navigate to="/learning/backend-engineering/http-api-design" replace />} />
@@ -2129,7 +2129,7 @@ function App() {
             <Route path="/learning/frontend-engineering/web-architecture-foundations" element={<FrontendWebArchitecture />} />
             <Route path="/learning/frontend-engineering/module-1" element={<Navigate to="/learning/frontend-engineering/web-architecture-foundations" replace />} />
             <Route path="/courses/frontend-engineering" element={<FrontendWebArchitecture />} />
-            <Route path="/learning/frontend" element={<Navigate to="/learning/frontend-engineering/web-architecture-foundations" replace />} />
+            <Route path="/learning/frontend" element={<Navigate to="/courses/frontend-engineering" replace />} />
             <Route path="/learning/frontend/module-1" element={<Navigate to="/learning/frontend-engineering/web-architecture-foundations" replace />} />
             <Route path="/learning/frontend-engineering/semantic-html" element={<FrontendSemanticHtml />} />
             <Route path="/learning/frontend-engineering/module-2" element={<Navigate to="/learning/frontend-engineering/semantic-html" replace />} />
@@ -2387,7 +2387,7 @@ function App() {
             <Route path="/courses/cybersecurity" element={<Navigate to="/learning/cybersecurity" replace />} />
             <Route path="/courses/system-design" element={<Navigate to="/learning/system-design" replace />} />
             <Route path="/courses/cloud" element={<Navigate to="/learning/cloud" replace />} />
-            <Route path="/courses/devops" element={<Navigate to="/learning/devops/linux" replace />} />
+            <Route path="/courses/devops" element={<Navigate to="/learning/devops" replace />} />
             {/* INTERVIEW PAGE (Allows guests to complete Q1 & view feedback preview before signing in) */}
             <Route
               path="/interview"

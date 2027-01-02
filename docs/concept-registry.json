@@ -1,0 +1,4838 @@
+{
+  "generatedAt": "2027-01-02",
+  "manifestCounts": {
+    "trackCount": 14,
+    "moduleCount": 285,
+    "interviewTrackCount": 10,
+    "interviewModuleCount": 216,
+    "interviewSeoCategoryCount": 113,
+    "interviewSeoModuleCount": 28,
+    "interviewSeoTotalCount": 141,
+    "conceptCategoryCount": 15,
+    "conceptCount": 82,
+    "guideCount": 8,
+    "indexablePageCount": 547,
+    "prerenderedPageCount": 552
+  },
+  "publishedConceptCount": 109,
+  "categoryCount": 15,
+  "auditSummary": {
+    "totalAuditItems": 238,
+    "byStatus": {
+      "fully_covered": 139,
+      "module_only": 70,
+      "partially_covered": 19,
+      "missing": 10
+    }
+  },
+  "auditMatrix": [
+    {
+      "category": "os",
+      "concept": "Processes and threads",
+      "canonicalTarget": "/concepts/os/process-vs-thread",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Process Control Block",
+      "canonicalTarget": "/learning/os/processes",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "os",
+      "concept": "Context switching",
+      "canonicalTarget": "/concepts/os/process-vs-thread",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "CPU scheduling algorithms",
+      "canonicalTarget": "/concepts/os/cpu-scheduling-algorithms",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Deadlock and four necessary conditions",
+      "canonicalTarget": "/concepts/os/deadlock-and-coffman-conditions",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Banker's algorithm",
+      "canonicalTarget": "/concepts/os/bankers-algorithm",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Starvation and aging",
+      "canonicalTarget": "/concepts/os/cpu-scheduling-algorithms",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Race conditions",
+      "canonicalTarget": "/concepts/os/mutex-vs-semaphore",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Mutex vs semaphore",
+      "canonicalTarget": "/concepts/os/mutex-vs-semaphore",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Monitors and synchronization",
+      "canonicalTarget": "/learning/os/concurrency",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "os",
+      "concept": "Producer-consumer problem",
+      "canonicalTarget": "/learning/os/concurrency",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "os",
+      "concept": "Readers-writers problem",
+      "canonicalTarget": "/learning/os/concurrency",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "os",
+      "concept": "Dining philosophers problem",
+      "canonicalTarget": "/learning/os/concurrency",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "os",
+      "concept": "Paging and segmentation",
+      "canonicalTarget": "/concepts/os/virtual-memory-and-paging",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Virtual memory",
+      "canonicalTarget": "/concepts/os/virtual-memory-and-paging",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Demand paging",
+      "canonicalTarget": "/learning/os/demand-paging",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "os",
+      "concept": "Page faults",
+      "canonicalTarget": "/concepts/os/page-replacement-algorithms",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Page replacement algorithms",
+      "canonicalTarget": "/concepts/os/page-replacement-algorithms",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Thrashing",
+      "canonicalTarget": "/concepts/os/page-replacement-algorithms",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "TLB",
+      "canonicalTarget": "/concepts/os/virtual-memory-and-paging",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Fragmentation",
+      "canonicalTarget": "/learning/os/memory",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "os",
+      "concept": "IPC and shared memory",
+      "canonicalTarget": "/concepts/os/ipc-and-shared-memory",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "os",
+      "concept": "Kernel architectures",
+      "canonicalTarget": "/learning/os/kernel-architecture",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "os",
+      "concept": "File systems, system calls and crash consistency",
+      "canonicalTarget": "/learning/os/crash-consistency",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "networks",
+      "concept": "OSI model and TCP/IP model",
+      "canonicalTarget": "/concepts/networks/osi-vs-tcp-ip-model",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "TCP vs UDP",
+      "canonicalTarget": "/concepts/networks/tcp-vs-udp",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "TCP three-way handshake",
+      "canonicalTarget": "/concepts/networks/tcp-vs-udp",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "TCP congestion and flow control",
+      "canonicalTarget": "/concepts/networks/tcp-congestion-and-flow-control",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "Sliding window protocol",
+      "canonicalTarget": "/concepts/networks/tcp-congestion-and-flow-control",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "IP addressing",
+      "canonicalTarget": "/concepts/networks/cidr-and-subnetting",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "Subnetting and CIDR",
+      "canonicalTarget": "/concepts/networks/cidr-and-subnetting",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "IPv4 vs IPv6",
+      "canonicalTarget": "/learning/networks/ipv6",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "networks",
+      "concept": "DNS resolution",
+      "canonicalTarget": "/concepts/networks/dns-resolution",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "DHCP",
+      "canonicalTarget": "/concepts/networks/nat-arp-dhcp-icmp",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "ARP",
+      "canonicalTarget": "/concepts/networks/nat-arp-dhcp-icmp",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "ICMP",
+      "canonicalTarget": "/concepts/networks/nat-arp-dhcp-icmp",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "NAT",
+      "canonicalTarget": "/concepts/networks/nat-arp-dhcp-icmp",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "Routing and switching",
+      "canonicalTarget": "/learning/networks/routing",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "networks",
+      "concept": "VLAN and VPN",
+      "canonicalTarget": "/learning/networks/switching",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "networks",
+      "concept": "HTTP/1.1, HTTP/2 and HTTP/3",
+      "canonicalTarget": "/concepts/networks/http3-and-quic",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "HTTPS and TLS handshake",
+      "canonicalTarget": "/concepts/networks/http-vs-https-tls",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "WebSockets",
+      "canonicalTarget": "/learning/networks/application-layer",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "networks",
+      "concept": "QUIC",
+      "canonicalTarget": "/concepts/networks/http3-and-quic",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "networks",
+      "concept": "Socket programming",
+      "canonicalTarget": "/learning/networks/tcp",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "networks",
+      "concept": "Packet loss, jitter, latency and bandwidth",
+      "canonicalTarget": "/learning/networks/packet-analysis",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "networks",
+      "concept": "Network troubleshooting",
+      "canonicalTarget": "/concepts/networks/nat-arp-dhcp-icmp",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Vertical vs horizontal scaling",
+      "canonicalTarget": "/learning/system-design/scalability",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "system-design",
+      "concept": "Load balancing",
+      "canonicalTarget": "/concepts/system-design/load-balancing-and-api-gateway",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Reverse proxies",
+      "canonicalTarget": "/concepts/system-design/load-balancing-and-api-gateway",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "API gateways",
+      "canonicalTarget": "/concepts/system-design/load-balancing-and-api-gateway",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "CAP theorem",
+      "canonicalTarget": "/concepts/system-design/cap-theorem",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "PACELC theorem",
+      "canonicalTarget": "/concepts/system-design/cap-theorem",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Consistency models",
+      "canonicalTarget": "/learning/system-design/consistency",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "system-design",
+      "concept": "Database replication",
+      "canonicalTarget": "/concepts/system-design/database-sharding-and-replication",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Database sharding",
+      "canonicalTarget": "/concepts/system-design/database-sharding-and-replication",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Consistent hashing",
+      "canonicalTarget": "/concepts/system-design/consistent-hashing",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Caching strategies",
+      "canonicalTarget": "/concepts/system-design/cache-aside-vs-write-through",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Cache invalidation",
+      "canonicalTarget": "/concepts/system-design/cache-aside-vs-write-through",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Cache stampede",
+      "canonicalTarget": "/concepts/system-design/cache-aside-vs-write-through",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Rate limiting",
+      "canonicalTarget": "/concepts/system-design/rate-limiting-algorithms",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Message queues",
+      "canonicalTarget": "/learning/system-design/messaging",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "system-design",
+      "concept": "Event-driven architecture",
+      "canonicalTarget": "/learning/system-design/messaging",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "system-design",
+      "concept": "Pub/sub",
+      "canonicalTarget": "/learning/system-design/messaging",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "system-design",
+      "concept": "Backpressure",
+      "canonicalTarget": "/learning/system-design/traffic",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "system-design",
+      "concept": "Circuit breakers",
+      "canonicalTarget": "/concepts/backend/api-rate-limiting-resilience",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Retry with exponential backoff",
+      "canonicalTarget": "/concepts/backend/api-rate-limiting-resilience",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Idempotency",
+      "canonicalTarget": "/concepts/backend/rest-api-design",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Distributed transactions",
+      "canonicalTarget": "/concepts/system-design/saga-pattern-distributed-transactions",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Saga pattern",
+      "canonicalTarget": "/concepts/system-design/saga-pattern-distributed-transactions",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "CQRS",
+      "canonicalTarget": "/learning/system-design/architecture",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "system-design",
+      "concept": "Event sourcing",
+      "canonicalTarget": "/learning/system-design/architecture",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "system-design",
+      "concept": "Distributed locks",
+      "canonicalTarget": "/learning/system-design/consensus",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "system-design",
+      "concept": "Consensus algorithms",
+      "canonicalTarget": "/concepts/system-design/raft-consensus-algorithm",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Leader election",
+      "canonicalTarget": "/concepts/system-design/raft-consensus-algorithm",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "system-design",
+      "concept": "Distributed storage",
+      "canonicalTarget": "/learning/system-design/storage",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "system-design",
+      "concept": "Capacity estimation",
+      "canonicalTarget": "/learning/system-design/requirements",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "backend",
+      "concept": "REST APIs",
+      "canonicalTarget": "/concepts/backend/rest-api-design",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "GraphQL, gRPC and WebSockets",
+      "canonicalTarget": "/concepts/backend/graphql-vs-rest-vs-grpc",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "HTTP methods and status codes",
+      "canonicalTarget": "/concepts/backend/rest-api-design",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "API versioning",
+      "canonicalTarget": "/learning/backend-engineering/http-api-design",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "backend",
+      "concept": "Authentication vs authorization",
+      "canonicalTarget": "/concepts/cybersecurity/jwt-security-and-oauth2",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "JWT",
+      "canonicalTarget": "/concepts/cybersecurity/jwt-security-and-oauth2",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "OAuth 2.0, OIDC and sessions",
+      "canonicalTarget": "/concepts/cybersecurity/jwt-security-and-oauth2",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "Cookies and CORS",
+      "canonicalTarget": "/concepts/frontend/browser-storage-and-cookies",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "Middleware",
+      "canonicalTarget": "/learning/backend-engineering/http-api-design",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "backend",
+      "concept": "MVC architecture",
+      "canonicalTarget": "/concepts/backend/clean-architecture-mvc",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "Dependency injection",
+      "canonicalTarget": "/concepts/backend/clean-architecture-mvc",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "SQL vs NoSQL",
+      "canonicalTarget": "/learning/backend-engineering/database-persistence",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "backend",
+      "concept": "ACID transactions",
+      "canonicalTarget": "/concepts/backend/database-indexing-acid",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "Database isolation levels",
+      "canonicalTarget": "/concepts/backend/database-isolation-levels",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "Database normalization",
+      "canonicalTarget": "/learning/backend-engineering/database-persistence",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "backend",
+      "concept": "Indexing and query optimization",
+      "canonicalTarget": "/concepts/backend/database-indexing-acid",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "Connection pooling",
+      "canonicalTarget": "/concepts/backend/orm-and-n-plus-one-queries",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "ORM and N+1 queries",
+      "canonicalTarget": "/concepts/backend/orm-and-n-plus-one-queries",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "Microservices vs monoliths",
+      "canonicalTarget": "/learning/backend-engineering/foundations",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "backend",
+      "concept": "API pagination",
+      "canonicalTarget": "/learning/backend-engineering/http-api-design",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "backend",
+      "concept": "Request validation",
+      "canonicalTarget": "/learning/backend-engineering/validation-reliability",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "backend",
+      "concept": "Idempotency and backpressure",
+      "canonicalTarget": "/concepts/backend/api-rate-limiting-resilience",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "Background jobs",
+      "canonicalTarget": "/concepts/backend/redis-caching-patterns",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "backend",
+      "concept": "Error handling",
+      "canonicalTarget": "/learning/backend-engineering/validation-reliability",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "backend",
+      "concept": "Backend testing and observability",
+      "canonicalTarget": "/concepts/backend/observability-opentelemetry",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "HTML semantics",
+      "canonicalTarget": "/concepts/frontend/semantic-html-accessibility",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "DOM and virtual DOM",
+      "canonicalTarget": "/concepts/frontend/critical-rendering-path",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "CSS box model",
+      "canonicalTarget": "/concepts/frontend/css-flexbox-grid",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Specificity and cascade",
+      "canonicalTarget": "/concepts/frontend/css-flexbox-grid",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Flexbox vs Grid",
+      "canonicalTarget": "/concepts/frontend/css-flexbox-grid",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Responsive design",
+      "canonicalTarget": "/learning/frontend-engineering/responsive-accessibility-ui",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "frontend",
+      "concept": "JavaScript event loop",
+      "canonicalTarget": "/concepts/frontend/javascript-closures",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Closures",
+      "canonicalTarget": "/concepts/frontend/javascript-closures",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Hoisting",
+      "canonicalTarget": "/learning/frontend-engineering/modern-javascript",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "frontend",
+      "concept": "Promises",
+      "canonicalTarget": "/learning/frontend-engineering/browser-apis-async",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "frontend",
+      "concept": "Async/await",
+      "canonicalTarget": "/learning/frontend-engineering/browser-apis-async",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "frontend",
+      "concept": "Prototypes",
+      "canonicalTarget": "/learning/frontend-engineering/modern-javascript",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "frontend",
+      "concept": "Event bubbling and capturing",
+      "canonicalTarget": "/concepts/frontend/event-bubbling-and-capturing",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Debouncing vs throttling",
+      "canonicalTarget": "/concepts/frontend/debouncing-vs-throttling",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "React hooks",
+      "canonicalTarget": "/concepts/frontend/react-reconciliation-hooks",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "State management",
+      "canonicalTarget": "/concepts/frontend/tanstack-query",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "CSR vs SSR vs SSG vs ISR",
+      "canonicalTarget": "/concepts/frontend/nextjs-app-router",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "React Server Components",
+      "canonicalTarget": "/concepts/frontend/nextjs-app-router",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Hydration",
+      "canonicalTarget": "/concepts/frontend/nextjs-app-router",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Code splitting",
+      "canonicalTarget": "/learning/frontend-engineering/frontend-performance-security-seo",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "frontend",
+      "concept": "Lazy loading",
+      "canonicalTarget": "/learning/frontend-engineering/frontend-performance-security-seo",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "frontend",
+      "concept": "Browser rendering pipeline",
+      "canonicalTarget": "/concepts/frontend/critical-rendering-path",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Accessibility",
+      "canonicalTarget": "/concepts/frontend/semantic-html-accessibility",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Service workers",
+      "canonicalTarget": "/learning/frontend-engineering/browser-apis-async",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "frontend",
+      "concept": "Core Web Vitals",
+      "canonicalTarget": "/concepts/frontend/core-web-vitals",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Frontend security",
+      "canonicalTarget": "/concepts/cybersecurity/xss-cross-site-scripting",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "frontend",
+      "concept": "Browser storage",
+      "canonicalTarget": "/concepts/frontend/browser-storage-and-cookies",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "IaaS, PaaS and SaaS",
+      "canonicalTarget": "/concepts/cloud/iaas-paas-saas",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Public, private and hybrid cloud",
+      "canonicalTarget": "/concepts/cloud/iaas-paas-saas",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Virtual machines vs containers",
+      "canonicalTarget": "/concepts/devops/docker-containers-vs-vms",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Serverless computing",
+      "canonicalTarget": "/concepts/cloud/serverless-cold-starts",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Regions and availability zones",
+      "canonicalTarget": "/concepts/cloud/multi-region-failover",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "VPC, subnets and security groups",
+      "canonicalTarget": "/concepts/cloud/vpc-networking",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Cloud IAM",
+      "canonicalTarget": "/concepts/cloud/iam-least-privilege",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Autoscaling",
+      "canonicalTarget": "/concepts/cloud/cloud-autoscaling-and-elasticity",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Elasticity",
+      "canonicalTarget": "/concepts/cloud/cloud-autoscaling-and-elasticity",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Object, block and file storage",
+      "canonicalTarget": "/concepts/cloud/object-vs-block-vs-file-storage",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "CDN",
+      "canonicalTarget": "/concepts/cloud/cdn-and-edge-computing",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Cloud databases",
+      "canonicalTarget": "/learning/cloud/databases",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cloud",
+      "concept": "Infrastructure as Code",
+      "canonicalTarget": "/concepts/devops/terraform-state-locking",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Disaster recovery",
+      "canonicalTarget": "/concepts/cloud/multi-region-failover",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "RTO vs RPO",
+      "canonicalTarget": "/concepts/cloud/multi-region-failover",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Shared responsibility model",
+      "canonicalTarget": "/concepts/cloud/iaas-paas-saas",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Multi-cloud architecture",
+      "canonicalTarget": "/learning/cloud/multicloud",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cloud",
+      "concept": "Edge computing",
+      "canonicalTarget": "/concepts/cloud/cdn-and-edge-computing",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cloud",
+      "concept": "Cloud cost optimization",
+      "canonicalTarget": "/learning/cloud/economics",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cloud",
+      "concept": "Cloud reliability and monitoring",
+      "canonicalTarget": "/concepts/devops/observability-logs-metrics-traces",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Git internals",
+      "canonicalTarget": "/learning/devops/git",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "devops",
+      "concept": "Git merge vs rebase",
+      "canonicalTarget": "/concepts/devops/git-merge-vs-rebase-reset-revert",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Git reset vs revert",
+      "canonicalTarget": "/concepts/devops/git-merge-vs-rebase-reset-revert",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "CI/CD",
+      "canonicalTarget": "/concepts/devops/gitops-and-cicd-pipelines",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Linux administration",
+      "canonicalTarget": "/learning/devops/linux",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "devops",
+      "concept": "Docker images, layers and containers",
+      "canonicalTarget": "/concepts/devops/docker-containers-vs-vms",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Kubernetes architecture",
+      "canonicalTarget": "/concepts/devops/kubernetes-pod-lifecycle",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Pods, deployments and services",
+      "canonicalTarget": "/concepts/devops/kubernetes-pod-lifecycle",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Ingress",
+      "canonicalTarget": "/learning/devops/k8s",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "devops",
+      "concept": "Helm",
+      "canonicalTarget": "/learning/devops/k8s",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "devops",
+      "concept": "Terraform",
+      "canonicalTarget": "/concepts/devops/terraform-state-locking",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "GitOps",
+      "canonicalTarget": "/concepts/devops/gitops-and-cicd-pipelines",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Blue-green deployment",
+      "canonicalTarget": "/concepts/devops/blue-green-vs-canary-deployment",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Canary deployment",
+      "canonicalTarget": "/concepts/devops/blue-green-vs-canary-deployment",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Rolling deployment",
+      "canonicalTarget": "/learning/devops",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "devops",
+      "concept": "Observability",
+      "canonicalTarget": "/concepts/devops/observability-logs-metrics-traces",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Logs, metrics and traces",
+      "canonicalTarget": "/concepts/devops/observability-logs-metrics-traces",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "SLI, SLO and SLA",
+      "canonicalTarget": "/concepts/devops/sli-slo-sla-error-budgets",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Error budgets",
+      "canonicalTarget": "/concepts/devops/sli-slo-sla-error-budgets",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Incident response",
+      "canonicalTarget": "/learning/devops/sre",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "devops",
+      "concept": "Prometheus and Grafana",
+      "canonicalTarget": "/concepts/devops/observability-logs-metrics-traces",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Infrastructure automation",
+      "canonicalTarget": "/concepts/devops/terraform-state-locking",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "devops",
+      "concept": "Release rollback strategies",
+      "canonicalTarget": "/concepts/devops/blue-green-vs-canary-deployment",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "CIA triad",
+      "canonicalTarget": "/learning/cybersecurity",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "AAA security model",
+      "canonicalTarget": "/learning/cybersecurity/iam",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Hashing vs encryption",
+      "canonicalTarget": "/concepts/cybersecurity/hashing-vs-encryption-pki",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Symmetric vs asymmetric encryption",
+      "canonicalTarget": "/concepts/cybersecurity/hashing-vs-encryption-pki",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "AES and RSA",
+      "canonicalTarget": "/concepts/cybersecurity/hashing-vs-encryption-pki",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Digital signatures",
+      "canonicalTarget": "/concepts/cybersecurity/hashing-vs-encryption-pki",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "PKI and certificates",
+      "canonicalTarget": "/concepts/cybersecurity/hashing-vs-encryption-pki",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "OWASP Top 10",
+      "canonicalTarget": "/learning/cybersecurity/owasp-top-10",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "SQL injection prevention",
+      "canonicalTarget": "/concepts/cybersecurity/sql-injection",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "XSS prevention",
+      "canonicalTarget": "/concepts/cybersecurity/xss-cross-site-scripting",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "CSRF prevention",
+      "canonicalTarget": "/concepts/cybersecurity/csrf-and-ssrf",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "SSRF prevention",
+      "canonicalTarget": "/concepts/cybersecurity/csrf-and-ssrf",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Broken access control",
+      "canonicalTarget": "/learning/cybersecurity/auth-api-security",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Password security",
+      "canonicalTarget": "/concepts/cybersecurity/hashing-vs-encryption-pki",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Multi-factor authentication",
+      "canonicalTarget": "/learning/cybersecurity/iam",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Zero Trust architecture",
+      "canonicalTarget": "/concepts/cybersecurity/zero-trust-architecture",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Firewall vs IDS vs IPS",
+      "canonicalTarget": "/concepts/cybersecurity/firewall-vs-ids-vs-ips",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Vulnerability management",
+      "canonicalTarget": "/learning/cybersecurity/vulnerability-assessment",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Threat modeling",
+      "canonicalTarget": "/concepts/cybersecurity/stride-threat-modeling",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "SIEM and SOAR",
+      "canonicalTarget": "/concepts/cybersecurity/firewall-vs-ids-vs-ips",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "CVE and CVSS",
+      "canonicalTarget": "/learning/cybersecurity/vulnerability-assessment",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Security auditing",
+      "canonicalTarget": "/learning/cybersecurity/secure-code-review",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Secure API design",
+      "canonicalTarget": "/learning/cybersecurity/auth-api-security",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "cybersecurity",
+      "concept": "Incident response",
+      "canonicalTarget": "/learning/cybersecurity/soc-siem",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Supervised vs unsupervised learning",
+      "canonicalTarget": "/learning/machine-learning/intro",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Regression vs classification",
+      "canonicalTarget": "/concepts/machine-learning/logistic-regression-and-loss",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Linear regression",
+      "canonicalTarget": "/concepts/machine-learning/linear-regression",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Logistic regression",
+      "canonicalTarget": "/concepts/machine-learning/logistic-regression-and-loss",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Gradient descent",
+      "canonicalTarget": "/concepts/machine-learning/linear-regression",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Backpropagation",
+      "canonicalTarget": "/learning/ai",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Loss functions",
+      "canonicalTarget": "/concepts/machine-learning/logistic-regression-and-loss",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Bias-variance trade-off",
+      "canonicalTarget": "/concepts/machine-learning/regularization-ridge-lasso",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Overfitting and underfitting",
+      "canonicalTarget": "/concepts/machine-learning/regularization-ridge-lasso",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Regularization",
+      "canonicalTarget": "/concepts/machine-learning/regularization-ridge-lasso",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "L1 vs L2 regularization",
+      "canonicalTarget": "/concepts/machine-learning/regularization-ridge-lasso",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Feature engineering",
+      "canonicalTarget": "/learning/machine-learning/feature-engineering",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Normalization vs standardization",
+      "canonicalTarget": "/learning/machine-learning/feature-engineering",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Decision trees",
+      "canonicalTarget": "/learning/machine-learning/decision-trees",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Random forests",
+      "canonicalTarget": "/concepts/machine-learning/gradient-boosted-trees",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Support vector machines",
+      "canonicalTarget": "/learning/machine-learning/svm",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "K-nearest neighbors",
+      "canonicalTarget": "/learning/machine-learning/knn-naive-bayes",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Naive Bayes",
+      "canonicalTarget": "/learning/machine-learning/knn-naive-bayes",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "K-means clustering",
+      "canonicalTarget": "/concepts/machine-learning/kmeans-vs-dbscan-clustering",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "DBSCAN",
+      "canonicalTarget": "/concepts/machine-learning/kmeans-vs-dbscan-clustering",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "PCA",
+      "canonicalTarget": "/concepts/machine-learning/pca-dimensionality-reduction",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Confusion matrix",
+      "canonicalTarget": "/concepts/machine-learning/classification-metrics",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Precision, recall and F1 score",
+      "canonicalTarget": "/concepts/machine-learning/classification-metrics",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "ROC-AUC",
+      "canonicalTarget": "/concepts/machine-learning/classification-metrics",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Cross-validation",
+      "canonicalTarget": "/concepts/machine-learning/scikit-learn-pipelines",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Hyperparameter tuning",
+      "canonicalTarget": "/learning/machine-learning/hyperparameter-optimization-xai",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Data leakage",
+      "canonicalTarget": "/concepts/machine-learning/scikit-learn-pipelines",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Neural networks",
+      "canonicalTarget": "/learning/ai",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "CNNs, RNNs and Transformers",
+      "canonicalTarget": "/concepts/ai/transformer-self-attention",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Model explainability",
+      "canonicalTarget": "/learning/machine-learning/hyperparameter-optimization-xai",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Model deployment",
+      "canonicalTarget": "/learning/machine-learning/final-capstone",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "Data and model drift",
+      "canonicalTarget": "/learning/machine-learning/real-world-ml-case-studies",
+      "status": "module_only",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "machine-learning",
+      "concept": "MLOps",
+      "canonicalTarget": "/ai-interview/specializations/mlops",
+      "status": "partially_covered",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Backtracking",
+      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
+      "status": "missing",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Recursion",
+      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
+      "status": "missing",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Dynamic programming",
+      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
+      "status": "missing",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Divide and conquer",
+      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
+      "status": "missing",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Greedy algorithms",
+      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
+      "status": "missing",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Searching and sorting",
+      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
+      "status": "missing",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Time and space complexity (Big-O/Omega/Theta)",
+      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
+      "status": "missing",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Graph algorithms",
+      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
+      "status": "missing",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Trees and heaps",
+      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
+      "status": "missing",
+      "existsAsStandaloneConcept": false
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Escape sequences & exception handling",
+      "canonicalTarget": "/ai-interview/programming/java",
+      "status": "missing",
+      "existsAsStandaloneConcept": false
+    }
+  ],
+  "publishedConcepts": [
+    {
+      "id": "java:jvm",
+      "name": "Java Virtual Machine (JVM) Architecture, ClassLoader & Runtime Memory",
+      "category": "java",
+      "subcategory": "Runtime & Execution",
+      "canonicalUrl": "https://prepspaces.com/concepts/java/jvm",
+      "route": "/concepts/java/jvm",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/systems-programming",
+        "/learning/os/virtual-memory",
+        "/learning/system-design/scalability"
+      ],
+      "relatedConcepts": [
+        "/concepts/java/garbage-collection",
+        "/concepts/java/java-memory-model",
+        "/concepts/os/virtual-memory-and-paging"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "java:garbage-collection",
+      "name": "Garbage Collection in Java: Generational Hypothesis, G1GC & ZGC",
+      "category": "java",
+      "subcategory": "Memory Management",
+      "canonicalUrl": "https://prepspaces.com/concepts/java/garbage-collection",
+      "route": "/concepts/java/garbage-collection",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/devops/linux",
+      "relatedModules": [
+        "/learning/os/memory",
+        "/learning/devops/docker",
+        "/learning/system-design/reliability"
+      ],
+      "relatedConcepts": [
+        "/concepts/java/jvm",
+        "/concepts/java/java-memory-model",
+        "/concepts/os/virtual-memory-and-paging"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "java:hashmap-internals",
+      "name": "How HashMap Works Internally in Java (Hashing, Resizing & Treeification)",
+      "category": "java",
+      "subcategory": "Collections & Data Structures",
+      "canonicalUrl": "https://prepspaces.com/concepts/java/hashmap-internals",
+      "route": "/concepts/java/hashmap-internals",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/system-design",
+      "relatedModules": [
+        "/learning/system-design/databases",
+        "/learning/system-design/caching"
+      ],
+      "relatedConcepts": [
+        "/concepts/java/jvm",
+        "/concepts/java/multithreading-and-concurrency",
+        "/concepts/system-design/consistent-hashing"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "java:multithreading-and-concurrency",
+      "name": "Java Multithreading: Thread Pools, synchronized vs ReentrantLock & Virtual Threads",
+      "category": "java",
+      "subcategory": "Concurrency",
+      "canonicalUrl": "https://prepspaces.com/concepts/java/multithreading-and-concurrency",
+      "route": "/concepts/java/multithreading-and-concurrency",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/threads",
+        "/learning/os/concurrency",
+        "/learning/os/advanced-sync"
+      ],
+      "relatedConcepts": [
+        "/concepts/java/java-memory-model",
+        "/concepts/os/deadlock-and-coffman-conditions",
+        "/concepts/os/mutex-vs-semaphore"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "java:java-memory-model",
+      "name": "Java Memory Model (JMM), `volatile` & Happens-Before Guarantees",
+      "category": "java",
+      "subcategory": "Concurrency & Internals",
+      "canonicalUrl": "https://prepspaces.com/concepts/java/java-memory-model",
+      "route": "/concepts/java/java-memory-model",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/advanced-sync",
+        "/learning/os/concurrency"
+      ],
+      "relatedConcepts": [
+        "/concepts/java/multithreading-and-concurrency",
+        "/concepts/os/mutex-vs-semaphore",
+        "/concepts/os/process-vs-thread"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "os:process-vs-thread",
+      "name": "Process vs Thread: Address Space, Context Switching & Linux Internals",
+      "category": "os",
+      "subcategory": "Processes & Concurrency",
+      "canonicalUrl": "https://prepspaces.com/concepts/os/process-vs-thread",
+      "route": "/concepts/os/process-vs-thread",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/syscalls",
+        "/learning/os/processes",
+        "/learning/os/threads"
+      ],
+      "relatedConcepts": [
+        "/concepts/os/virtual-memory-and-paging",
+        "/concepts/os/cpu-scheduling-algorithms",
+        "/concepts/os/mutex-vs-semaphore"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "os:virtual-memory-and-paging",
+      "name": "Virtual Memory, Page Tables & TLB Address Translation Explained",
+      "category": "os",
+      "subcategory": "Memory Management",
+      "canonicalUrl": "https://prepspaces.com/concepts/os/virtual-memory-and-paging",
+      "route": "/concepts/os/virtual-memory-and-paging",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/virtual-memory",
+        "/learning/os/demand-paging",
+        "/learning/os/virtualization"
+      ],
+      "relatedConcepts": [
+        "/concepts/os/process-vs-thread",
+        "/concepts/java/jvm",
+        "/concepts/java/garbage-collection"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "os:deadlock-and-coffman-conditions",
+      "name": "Deadlock in Operating Systems: The 4 Coffman Conditions & Prevention",
+      "category": "os",
+      "subcategory": "Synchronization",
+      "canonicalUrl": "https://prepspaces.com/concepts/os/deadlock-and-coffman-conditions",
+      "route": "/concepts/os/deadlock-and-coffman-conditions",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/concurrency",
+        "/learning/data-engineering/sql"
+      ],
+      "relatedConcepts": [
+        "/concepts/os/mutex-vs-semaphore",
+        "/concepts/java/multithreading-and-concurrency",
+        "/concepts/os/process-vs-thread"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "os:cpu-scheduling-algorithms",
+      "name": "CPU Scheduling Algorithms: FCFS, SJF, Round Robin, MLFQ & Linux EEVDF",
+      "category": "os",
+      "subcategory": "CPU Scheduling",
+      "canonicalUrl": "https://prepspaces.com/concepts/os/cpu-scheduling-algorithms",
+      "route": "/concepts/os/cpu-scheduling-algorithms",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/scheduling",
+        "/learning/os/diagnostics"
+      ],
+      "relatedConcepts": [
+        "/concepts/os/process-vs-thread",
+        "/concepts/os/mutex-vs-semaphore",
+        "/concepts/java/multithreading-and-concurrency"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "os:mutex-vs-semaphore",
+      "name": "Mutex vs Semaphore: Ownership, Signaling & Priority Inversion",
+      "category": "os",
+      "subcategory": "Synchronization",
+      "canonicalUrl": "https://prepspaces.com/concepts/os/mutex-vs-semaphore",
+      "route": "/concepts/os/mutex-vs-semaphore",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/concurrency",
+        "/learning/os/advanced-sync"
+      ],
+      "relatedConcepts": [
+        "/concepts/os/deadlock-and-coffman-conditions",
+        "/concepts/os/process-vs-thread",
+        "/concepts/java/multithreading-and-concurrency"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "os:bankers-algorithm",
+      "name": "Banker's Algorithm for Deadlock Avoidance (Safe State & Worked Example)",
+      "category": "os",
+      "subcategory": "Synchronization & Deadlocks",
+      "canonicalUrl": "https://prepspaces.com/concepts/os/bankers-algorithm",
+      "route": "/concepts/os/bankers-algorithm",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/concurrency",
+        "/learning/os/advanced-sync"
+      ],
+      "relatedConcepts": [
+        "deadlock-and-coffman-conditions",
+        "mutex-vs-semaphore",
+        "process-vs-thread"
+      ],
+      "primaryReferences": [
+        "https://pdos.csail.mit.edu/6.828/2023/xv6.html",
+        "https://docs.kernel.org/locking/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "os:page-replacement-algorithms",
+      "name": "Page Replacement Algorithms: FIFO, Optimal, LRU, Clock & Thrashing",
+      "category": "os",
+      "subcategory": "Memory Management",
+      "canonicalUrl": "https://prepspaces.com/concepts/os/page-replacement-algorithms",
+      "route": "/concepts/os/page-replacement-algorithms",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/demand-paging",
+        "/learning/os/virtual-memory"
+      ],
+      "relatedConcepts": [
+        "virtual-memory-and-paging",
+        "process-vs-thread",
+        "cpu-scheduling-algorithms"
+      ],
+      "primaryReferences": [
+        "https://docs.kernel.org/admin-guide/mm/multigen_lru.html",
+        "https://pdos.csail.mit.edu/6.828/2023/xv6.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "os:ipc-and-shared-memory",
+      "name": "IPC & Shared Memory: Pipes, FIFOs, Message Queues & Sockets",
+      "category": "os",
+      "subcategory": "Kernel & Communication",
+      "canonicalUrl": "https://prepspaces.com/concepts/os/ipc-and-shared-memory",
+      "route": "/concepts/os/ipc-and-shared-memory",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/os",
+      "relatedModules": [
+        "/learning/os/ipc",
+        "/learning/os/syscalls"
+      ],
+      "relatedConcepts": [
+        "process-vs-thread",
+        "mutex-vs-semaphore",
+        "virtual-memory-and-paging"
+      ],
+      "primaryReferences": [
+        "https://man7.org/linux/man-pages/man7/shm_overview.7.html",
+        "https://man7.org/linux/man-pages/man7/unix.7.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "networks:tcp-vs-udp",
+      "name": "TCP vs UDP: Connection Handshake, Reliability, Flow Control & Use Cases",
+      "category": "networks",
+      "subcategory": "Transport Protocols",
+      "canonicalUrl": "https://prepspaces.com/concepts/networks/tcp-vs-udp",
+      "route": "/concepts/networks/tcp-vs-udp",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/networks",
+      "relatedModules": [
+        "/learning/networks/tcp",
+        "/learning/networks/udp"
+      ],
+      "relatedConcepts": [
+        "/concepts/networks/http-vs-https-tls",
+        "/concepts/networks/dns-resolution",
+        "/concepts/networks/osi-vs-tcp-ip-model"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "networks:dns-resolution",
+      "name": "How DNS Works: Recursive Resolvers, Root/TLD Servers & Caching",
+      "category": "networks",
+      "subcategory": "Application & Naming",
+      "canonicalUrl": "https://prepspaces.com/concepts/networks/dns-resolution",
+      "route": "/concepts/networks/dns-resolution",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/networks",
+      "relatedModules": [
+        "/learning/networks/dns",
+        "/learning/networks/config"
+      ],
+      "relatedConcepts": [
+        "/concepts/networks/tcp-vs-udp",
+        "/concepts/networks/http-vs-https-tls",
+        "/concepts/cloud/multi-region-failover"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "networks:http-vs-https-tls",
+      "name": "HTTP vs HTTPS: TLS 1.3 Handshake, Certificates & Forward Secrecy",
+      "category": "networks",
+      "subcategory": "Web Security & Transport",
+      "canonicalUrl": "https://prepspaces.com/concepts/networks/http-vs-https-tls",
+      "route": "/concepts/networks/http-vs-https-tls",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/networks",
+      "relatedModules": [
+        "/learning/networks/application-layer",
+        "/learning/cybersecurity/cryptography"
+      ],
+      "relatedConcepts": [
+        "/concepts/networks/tcp-vs-udp",
+        "/concepts/networks/dns-resolution",
+        "/concepts/cybersecurity/jwt-security-and-oauth2"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "networks:osi-vs-tcp-ip-model",
+      "name": "OSI 7-Layer Model vs TCP/IP 4-Layer Architecture Explained",
+      "category": "networks",
+      "subcategory": "Network Architecture",
+      "canonicalUrl": "https://prepspaces.com/concepts/networks/osi-vs-tcp-ip-model",
+      "route": "/concepts/networks/osi-vs-tcp-ip-model",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/networks",
+      "relatedModules": [
+        "/learning/networks/models",
+        "/learning/networks/packet-analysis"
+      ],
+      "relatedConcepts": [
+        "/concepts/networks/tcp-vs-udp",
+        "/concepts/networks/cidr-and-subnetting",
+        "/concepts/networks/http-vs-https-tls"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "networks:cidr-and-subnetting",
+      "name": "CIDR Notation & IPv4 Subnetting Math Explained Step by Step",
+      "category": "networks",
+      "subcategory": "IP Addressing & Routing",
+      "canonicalUrl": "https://prepspaces.com/concepts/networks/cidr-and-subnetting",
+      "route": "/concepts/networks/cidr-and-subnetting",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/networks",
+      "relatedModules": [
+        "/learning/networks/ipv4",
+        "/learning/cloud/networking"
+      ],
+      "relatedConcepts": [
+        "/concepts/cloud/vpc-networking",
+        "/concepts/networks/osi-vs-tcp-ip-model",
+        "/concepts/networks/dns-resolution"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cybersecurity:sql-injection",
+      "name": "SQL Injection (SQLi): Attack Mechanics, UNION/Blind Vectors & Prepared Statements",
+      "category": "cybersecurity",
+      "subcategory": "OWASP Top 10",
+      "canonicalUrl": "https://prepspaces.com/concepts/cybersecurity/sql-injection",
+      "route": "/concepts/cybersecurity/sql-injection",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cybersecurity",
+      "relatedModules": [
+        "/learning/cybersecurity/owasp-top-10",
+        "/learning/cybersecurity/secure-code-review"
+      ],
+      "relatedConcepts": [
+        "/concepts/cybersecurity/xss-cross-site-scripting",
+        "/concepts/cybersecurity/csrf-and-ssrf",
+        "/concepts/cybersecurity/stride-threat-modeling"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cybersecurity:xss-cross-site-scripting",
+      "name": "Cross-Site Scripting (XSS): Stored, Reflected, DOM XSS & CSP Defense",
+      "category": "cybersecurity",
+      "subcategory": "Browser & Web Security",
+      "canonicalUrl": "https://prepspaces.com/concepts/cybersecurity/xss-cross-site-scripting",
+      "route": "/concepts/cybersecurity/xss-cross-site-scripting",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cybersecurity",
+      "relatedModules": [
+        "/learning/cybersecurity/web-security",
+        "/learning/cybersecurity/owasp-top-10"
+      ],
+      "relatedConcepts": [
+        "/concepts/cybersecurity/sql-injection",
+        "/concepts/cybersecurity/csrf-and-ssrf",
+        "/concepts/networks/http-vs-https-tls"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cybersecurity:jwt-security-and-oauth2",
+      "name": "JWT & OAuth 2.0 Authentication Security: Signing, Claims & Pitfalls",
+      "category": "cybersecurity",
+      "subcategory": "Identity & Access Management",
+      "canonicalUrl": "https://prepspaces.com/concepts/cybersecurity/jwt-security-and-oauth2",
+      "route": "/concepts/cybersecurity/jwt-security-and-oauth2",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cybersecurity",
+      "relatedModules": [
+        "/learning/cybersecurity/iam",
+        "/learning/cybersecurity/auth-api-security"
+      ],
+      "relatedConcepts": [
+        "/concepts/cybersecurity/xss-cross-site-scripting",
+        "/concepts/cybersecurity/csrf-and-ssrf",
+        "/concepts/networks/http-vs-https-tls"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cybersecurity:stride-threat-modeling",
+      "name": "STRIDE Threat Modeling Framework for Software & Cloud Architectures",
+      "category": "cybersecurity",
+      "subcategory": "Security Architecture",
+      "canonicalUrl": "https://prepspaces.com/concepts/cybersecurity/stride-threat-modeling",
+      "route": "/concepts/cybersecurity/stride-threat-modeling",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cybersecurity",
+      "relatedModules": [
+        "/learning/cybersecurity/threat-modeling",
+        "/learning/system-design/security"
+      ],
+      "relatedConcepts": [
+        "/concepts/cybersecurity/jwt-security-and-oauth2",
+        "/concepts/cybersecurity/csrf-and-ssrf",
+        "/concepts/cloud/iam-least-privilege"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cybersecurity:csrf-and-ssrf",
+      "name": "CSRF vs SSRF Vulnerabilities: Attack Targets & Defenses Explained",
+      "category": "cybersecurity",
+      "subcategory": "Web & Cloud Vulnerabilities",
+      "canonicalUrl": "https://prepspaces.com/concepts/cybersecurity/csrf-and-ssrf",
+      "route": "/concepts/cybersecurity/csrf-and-ssrf",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cybersecurity",
+      "relatedModules": [
+        "/learning/cybersecurity/owasp-top-10",
+        "/learning/cybersecurity/cloud-security"
+      ],
+      "relatedConcepts": [
+        "/concepts/cybersecurity/xss-cross-site-scripting",
+        "/concepts/cybersecurity/sql-injection",
+        "/concepts/cloud/iam-least-privilege"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "networks:http3-and-quic",
+      "name": "HTTP/3 & QUIC Explained: Multiplexing, 0-RTT & Head-of-Line Blocking",
+      "category": "networks",
+      "subcategory": "Application & Transport",
+      "canonicalUrl": "https://prepspaces.com/concepts/networks/http3-and-quic",
+      "route": "/concepts/networks/http3-and-quic",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/networks",
+      "relatedModules": [
+        "/learning/networks/application-layer",
+        "/learning/networks/udp"
+      ],
+      "relatedConcepts": [
+        "tcp-vs-udp",
+        "http-vs-https-tls",
+        "tcp-congestion-and-flow-control"
+      ],
+      "primaryReferences": [
+        "https://www.rfc-editor.org/rfc/rfc9000",
+        "https://www.rfc-editor.org/rfc/rfc9114"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "networks:tcp-congestion-and-flow-control",
+      "name": "TCP Flow Control vs Congestion Control (rwnd, cwnd, Slow Start & BBR)",
+      "category": "networks",
+      "subcategory": "Transport Layer",
+      "canonicalUrl": "https://prepspaces.com/concepts/networks/tcp-congestion-and-flow-control",
+      "route": "/concepts/networks/tcp-congestion-and-flow-control",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/networks",
+      "relatedModules": [
+        "/learning/networks/tcp",
+        "/learning/networks/advanced-routing"
+      ],
+      "relatedConcepts": [
+        "tcp-vs-udp",
+        "http3-and-quic",
+        "osi-vs-tcp-ip-model"
+      ],
+      "primaryReferences": [
+        "https://www.rfc-editor.org/rfc/rfc9293",
+        "https://www.rfc-editor.org/rfc/rfc5681"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "networks:nat-arp-dhcp-icmp",
+      "name": "ARP, DHCP, NAT & ICMP Explained: How Local Networks Actually Work",
+      "category": "networks",
+      "subcategory": "Network & Link Layers",
+      "canonicalUrl": "https://prepspaces.com/concepts/networks/nat-arp-dhcp-icmp",
+      "route": "/concepts/networks/nat-arp-dhcp-icmp",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/networks",
+      "relatedModules": [
+        "/learning/networks/ipv4",
+        "/learning/networks/packet-analysis"
+      ],
+      "relatedConcepts": [
+        "cidr-and-subnetting",
+        "osi-vs-tcp-ip-model",
+        "dns-resolution"
+      ],
+      "primaryReferences": [
+        "https://www.rfc-editor.org/rfc/rfc2131",
+        "https://www.rfc-editor.org/rfc/rfc826"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "cybersecurity:zero-trust-architecture",
+      "name": "Zero Trust Architecture (NIST SP 800-207): Principles & Implementation",
+      "category": "cybersecurity",
+      "subcategory": "Defensive Architecture",
+      "canonicalUrl": "https://prepspaces.com/concepts/cybersecurity/zero-trust-architecture",
+      "route": "/concepts/cybersecurity/zero-trust-architecture",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cybersecurity",
+      "relatedModules": [
+        "/learning/cybersecurity/iam",
+        "/learning/networks/security-architecture"
+      ],
+      "relatedConcepts": [
+        "jwt-security-and-oauth2",
+        "stride-threat-modeling",
+        "iam-least-privilege"
+      ],
+      "primaryReferences": [
+        "https://csrc.nist.gov/pubs/sp/800/207/final",
+        "https://www.cisa.gov/zero-trust-maturity-model"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "cybersecurity:hashing-vs-encryption-pki",
+      "name": "Hashing vs Encryption, Digital Signatures & PKI Explained",
+      "category": "cybersecurity",
+      "subcategory": "Cryptography & PKI",
+      "canonicalUrl": "https://prepspaces.com/concepts/cybersecurity/hashing-vs-encryption-pki",
+      "route": "/concepts/cybersecurity/hashing-vs-encryption-pki",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cybersecurity",
+      "relatedModules": [
+        "/learning/cybersecurity/cryptography",
+        "/learning/networks/security-architecture"
+      ],
+      "relatedConcepts": [
+        "http-vs-https-tls",
+        "jwt-security-and-oauth2",
+        "zero-trust-architecture"
+      ],
+      "primaryReferences": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        "https://csrc.nist.gov/pubs/fips/197/final"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "cybersecurity:firewall-vs-ids-vs-ips",
+      "name": "Firewall vs IDS vs IPS & SIEM/SOAR Explained",
+      "category": "cybersecurity",
+      "subcategory": "Network Defense & SOC",
+      "canonicalUrl": "https://prepspaces.com/concepts/cybersecurity/firewall-vs-ids-vs-ips",
+      "route": "/concepts/cybersecurity/firewall-vs-ids-vs-ips",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cybersecurity",
+      "relatedModules": [
+        "/learning/cybersecurity/soc-siem",
+        "/learning/networks/ids-ips-soc"
+      ],
+      "relatedConcepts": [
+        "zero-trust-architecture",
+        "stride-threat-modeling",
+        "nat-arp-dhcp-icmp"
+      ],
+      "primaryReferences": [
+        "https://attack.mitre.org/",
+        "https://www.nist.gov/cyberframework"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "ai:rag",
+      "name": "Retrieval-Augmented Generation (RAG): Chunking, Hybrid Search & Reranking",
+      "category": "ai",
+      "subcategory": "LLM Systems & Retrieval",
+      "canonicalUrl": "https://prepspaces.com/concepts/ai/rag",
+      "route": "/concepts/ai/rag",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/ai",
+      "relatedModules": [
+        "/learning/ai/rag-architecture",
+        "/learning/ai/vector-databases",
+        "/learning/ai/graph-rag"
+      ],
+      "relatedConcepts": [
+        "/concepts/ai/vector-embeddings-and-hnsw",
+        "/concepts/ai/lora-and-qlora-fine-tuning",
+        "/concepts/ai/transformer-self-attention"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "ai:transformer-self-attention",
+      "name": "Transformer Self-Attention & Multi-Head Attention Explained",
+      "category": "ai",
+      "subcategory": "Deep Learning & Transformers",
+      "canonicalUrl": "https://prepspaces.com/concepts/ai/transformer-self-attention",
+      "route": "/concepts/ai/transformer-self-attention",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/ai",
+      "relatedModules": [
+        "/learning/ai/transformers",
+        "/learning/ai/llms"
+      ],
+      "relatedConcepts": [
+        "/concepts/ai/kv-cache-llm-inference",
+        "/concepts/ai/rag",
+        "/concepts/ai/lora-and-qlora-fine-tuning"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "ai:lora-and-qlora-fine-tuning",
+      "name": "LoRA & QLoRA Fine-Tuning: Low-Rank Adaptation & 4-Bit Quantization",
+      "category": "ai",
+      "subcategory": "LLM Fine-Tuning",
+      "canonicalUrl": "https://prepspaces.com/concepts/ai/lora-and-qlora-fine-tuning",
+      "route": "/concepts/ai/lora-and-qlora-fine-tuning",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/ai",
+      "relatedModules": [
+        "/learning/ai/fine-tuning",
+        "/learning/ai/fine-tuning-domain"
+      ],
+      "relatedConcepts": [
+        "/concepts/ai/rag",
+        "/concepts/ai/transformer-self-attention",
+        "/concepts/ai/kv-cache-llm-inference"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "ai:vector-embeddings-and-hnsw",
+      "name": "Vector Embeddings, Cosine Similarity & HNSW Indexing Explained",
+      "category": "ai",
+      "subcategory": "Vector Search",
+      "canonicalUrl": "https://prepspaces.com/concepts/ai/vector-embeddings-and-hnsw",
+      "route": "/concepts/ai/vector-embeddings-and-hnsw",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/ai",
+      "relatedModules": [
+        "/learning/ai/vector-databases",
+        "/learning/ai/rag-architecture"
+      ],
+      "relatedConcepts": [
+        "/concepts/ai/rag",
+        "/concepts/ai/transformer-self-attention",
+        "/concepts/system-design/consistent-hashing"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "ai:kv-cache-llm-inference",
+      "name": "KV Cache, Prefill vs Decode & PagedAttention in LLM Inference",
+      "category": "ai",
+      "subcategory": "LLM Serving & Performance",
+      "canonicalUrl": "https://prepspaces.com/concepts/ai/kv-cache-llm-inference",
+      "route": "/concepts/ai/kv-cache-llm-inference",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/ai",
+      "relatedModules": [
+        "/learning/ai/inference-serving",
+        "/learning/ai/scalability-optimization"
+      ],
+      "relatedConcepts": [
+        "/concepts/ai/transformer-self-attention",
+        "/concepts/os/virtual-memory-and-paging",
+        "/concepts/ai/lora-and-qlora-fine-tuning"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cloud:vpc-networking",
+      "name": "Cloud VPC Networking: Public vs Private Subnets, Route Tables & NAT Gateways",
+      "category": "cloud",
+      "subcategory": "Cloud Networking",
+      "canonicalUrl": "https://prepspaces.com/concepts/cloud/vpc-networking",
+      "route": "/concepts/cloud/vpc-networking",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cloud",
+      "relatedModules": [
+        "/learning/cloud/networking",
+        "/learning/cloud/aws"
+      ],
+      "relatedConcepts": [
+        "/concepts/networks/cidr-and-subnetting",
+        "/concepts/cloud/iam-least-privilege",
+        "/concepts/cloud/multi-region-failover"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cloud:iam-least-privilege",
+      "name": "Cloud IAM & Least-Privilege Policy Design (Roles, STS & Explicit Deny)",
+      "category": "cloud",
+      "subcategory": "Cloud Security & Identity",
+      "canonicalUrl": "https://prepspaces.com/concepts/cloud/iam-least-privilege",
+      "route": "/concepts/cloud/iam-least-privilege",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cloud",
+      "relatedModules": [
+        "/learning/cloud/security",
+        "/learning/cybersecurity/cloud-security"
+      ],
+      "relatedConcepts": [
+        "/concepts/cloud/vpc-networking",
+        "/concepts/cybersecurity/jwt-security-and-oauth2",
+        "/concepts/cybersecurity/stride-threat-modeling"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cloud:serverless-cold-starts",
+      "name": "Serverless Compute & Cold Starts: Execution Contexts & Optimization",
+      "category": "cloud",
+      "subcategory": "Serverless & Edge Compute",
+      "canonicalUrl": "https://prepspaces.com/concepts/cloud/serverless-cold-starts",
+      "route": "/concepts/cloud/serverless-cold-starts",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cloud",
+      "relatedModules": [
+        "/learning/cloud/compute",
+        "/learning/cloud/advanced"
+      ],
+      "relatedConcepts": [
+        "/concepts/cloud/vpc-networking",
+        "/concepts/cloud/object-vs-block-vs-file-storage",
+        "/concepts/devops/docker-containers-vs-vms"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cloud:object-vs-block-vs-file-storage",
+      "name": "Object vs Block vs File Storage in Cloud (S3, EBS, EFS Compared)",
+      "category": "cloud",
+      "subcategory": "Cloud Storage",
+      "canonicalUrl": "https://prepspaces.com/concepts/cloud/object-vs-block-vs-file-storage",
+      "route": "/concepts/cloud/object-vs-block-vs-file-storage",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cloud",
+      "relatedModules": [
+        "/learning/cloud/storage",
+        "/learning/data-engineering/lakehouse"
+      ],
+      "relatedConcepts": [
+        "/concepts/cloud/vpc-networking",
+        "/concepts/os/virtual-memory-and-paging",
+        "/concepts/system-design/cache-aside-vs-write-through"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cloud:multi-region-failover",
+      "name": "Multi-Region Cloud Architecture: Active-Active vs Active-Passive & RTO/RPO",
+      "category": "cloud",
+      "subcategory": "High Availability & DR",
+      "canonicalUrl": "https://prepspaces.com/concepts/cloud/multi-region-failover",
+      "route": "/concepts/cloud/multi-region-failover",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/system-design",
+      "relatedModules": [
+        "/learning/system-design/multi-region",
+        "/learning/cloud/architecture"
+      ],
+      "relatedConcepts": [
+        "/concepts/system-design/cap-theorem",
+        "/concepts/cloud/vpc-networking",
+        "/concepts/networks/dns-resolution"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "cloud:iaas-paas-saas",
+      "name": "IaaS vs PaaS vs SaaS & the Shared Responsibility Model",
+      "category": "cloud",
+      "subcategory": "Cloud Fundamentals",
+      "canonicalUrl": "https://prepspaces.com/concepts/cloud/iaas-paas-saas",
+      "route": "/concepts/cloud/iaas-paas-saas",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cloud",
+      "relatedModules": [
+        "/learning/cloud/compute",
+        "/learning/cloud/security"
+      ],
+      "relatedConcepts": [
+        "vpc-networking",
+        "iam-least-privilege",
+        "serverless-cold-starts"
+      ],
+      "primaryReferences": [
+        "https://csrc.nist.gov/pubs/sp/800/145/final",
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "cloud:cdn-and-edge-computing",
+      "name": "CDN & Edge Computing Explained: PoPs, Cache-Control, Anycast & Workers",
+      "category": "cloud",
+      "subcategory": "Edge & Networking",
+      "canonicalUrl": "https://prepspaces.com/concepts/cloud/cdn-and-edge-computing",
+      "route": "/concepts/cloud/cdn-and-edge-computing",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cloud",
+      "relatedModules": [
+        "/learning/cloud/advanced",
+        "/learning/cloud/networking"
+      ],
+      "relatedConcepts": [
+        "serverless-cold-starts",
+        "core-web-vitals",
+        "load-balancing-and-api-gateway"
+      ],
+      "primaryReferences": [
+        "https://www.rfc-editor.org/rfc/rfc9111",
+        "https://developers.cloudflare.com/cache/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "cloud:cloud-autoscaling-and-elasticity",
+      "name": "Cloud Autoscaling & Elasticity: Horizontal Scaling, Warm-Up & FinOps",
+      "category": "cloud",
+      "subcategory": "Compute & Reliability",
+      "canonicalUrl": "https://prepspaces.com/concepts/cloud/cloud-autoscaling-and-elasticity",
+      "route": "/concepts/cloud/cloud-autoscaling-and-elasticity",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/cloud",
+      "relatedModules": [
+        "/learning/cloud/compute",
+        "/learning/cloud/economics"
+      ],
+      "relatedConcepts": [
+        "iaas-paas-saas",
+        "serverless-cold-starts",
+        "kubernetes-pod-lifecycle"
+      ],
+      "primaryReferences": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "devops:docker-containers-vs-vms",
+      "name": "Docker Containers vs Virtual Machines: Namespaces, Cgroups & Image Layers",
+      "category": "devops",
+      "subcategory": "Containers & Linux Isolation",
+      "canonicalUrl": "https://prepspaces.com/concepts/devops/docker-containers-vs-vms",
+      "route": "/concepts/devops/docker-containers-vs-vms",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/devops/linux",
+      "relatedModules": [
+        "/learning/devops/docker",
+        "/learning/os/virtualization"
+      ],
+      "relatedConcepts": [
+        "/concepts/devops/kubernetes-pod-lifecycle",
+        "/concepts/os/process-vs-thread",
+        "/concepts/cloud/serverless-cold-starts"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "devops:kubernetes-pod-lifecycle",
+      "name": "Kubernetes Pod Lifecycle, Health Probes, Services & Graceful Shutdown",
+      "category": "devops",
+      "subcategory": "Orchestration",
+      "canonicalUrl": "https://prepspaces.com/concepts/devops/kubernetes-pod-lifecycle",
+      "route": "/concepts/devops/kubernetes-pod-lifecycle",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/devops/linux",
+      "relatedModules": [
+        "/learning/devops/k8s",
+        "/learning/devops/deployment"
+      ],
+      "relatedConcepts": [
+        "/concepts/devops/docker-containers-vs-vms",
+        "/concepts/devops/blue-green-vs-canary-deployment",
+        "/concepts/devops/sli-slo-sla-error-budgets"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "devops:blue-green-vs-canary-deployment",
+      "name": "Blue-Green vs Canary Deployments: Zero-Downtime Rollout Strategies",
+      "category": "devops",
+      "subcategory": "CI/CD & Release Engineering",
+      "canonicalUrl": "https://prepspaces.com/concepts/devops/blue-green-vs-canary-deployment",
+      "route": "/concepts/devops/blue-green-vs-canary-deployment",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/devops/linux",
+      "relatedModules": [
+        "/learning/devops/deployment",
+        "/learning/devops/cicd"
+      ],
+      "relatedConcepts": [
+        "/concepts/devops/kubernetes-pod-lifecycle",
+        "/concepts/devops/sli-slo-sla-error-budgets",
+        "/concepts/cloud/multi-region-failover"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "devops:terraform-state-locking",
+      "name": "Terraform Infrastructure as Code, Remote State & State Locking Explained",
+      "category": "devops",
+      "subcategory": "Infrastructure as Code",
+      "canonicalUrl": "https://prepspaces.com/concepts/devops/terraform-state-locking",
+      "route": "/concepts/devops/terraform-state-locking",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/devops/linux",
+      "relatedModules": [
+        "/learning/devops/iac",
+        "/learning/cloud/aws"
+      ],
+      "relatedConcepts": [
+        "/concepts/cloud/vpc-networking",
+        "/concepts/devops/blue-green-vs-canary-deployment",
+        "/concepts/devops/kubernetes-pod-lifecycle"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "devops:sli-slo-sla-error-budgets",
+      "name": "SLI, SLO, SLA & Error Budgets in Site Reliability Engineering (SRE)",
+      "category": "devops",
+      "subcategory": "Site Reliability Engineering",
+      "canonicalUrl": "https://prepspaces.com/concepts/devops/sli-slo-sla-error-budgets",
+      "route": "/concepts/devops/sli-slo-sla-error-budgets",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/devops/linux",
+      "relatedModules": [
+        "/learning/devops/sre",
+        "/learning/system-design/reliability"
+      ],
+      "relatedConcepts": [
+        "/concepts/devops/blue-green-vs-canary-deployment",
+        "/concepts/cloud/multi-region-failover",
+        "/concepts/system-design/rate-limiting-algorithms"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "system-design:consistent-hashing",
+      "name": "Consistent Hashing & Virtual Nodes in Distributed Systems",
+      "category": "system-design",
+      "subcategory": "Data Partitioning",
+      "canonicalUrl": "https://prepspaces.com/concepts/system-design/consistent-hashing",
+      "route": "/concepts/system-design/consistent-hashing",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/system-design",
+      "relatedModules": [
+        "/learning/system-design/replication",
+        "/learning/system-design/caching"
+      ],
+      "relatedConcepts": [
+        "/concepts/system-design/cache-aside-vs-write-through",
+        "/concepts/system-design/cap-theorem",
+        "/concepts/java/hashmap-internals"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "system-design:cap-theorem",
+      "name": "CAP Theorem & PACELC Explained: Consistency, Availability & Partitions",
+      "category": "system-design",
+      "subcategory": "Distributed Systems Theory",
+      "canonicalUrl": "https://prepspaces.com/concepts/system-design/cap-theorem",
+      "route": "/concepts/system-design/cap-theorem",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/system-design",
+      "relatedModules": [
+        "/learning/system-design/distributed-systems",
+        "/learning/system-design/consistency"
+      ],
+      "relatedConcepts": [
+        "/concepts/system-design/raft-consensus-algorithm",
+        "/concepts/cloud/multi-region-failover",
+        "/concepts/system-design/consistent-hashing"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "system-design:rate-limiting-algorithms",
+      "name": "API Rate Limiting Algorithms: Token Bucket, Leaky Bucket & Sliding Window",
+      "category": "system-design",
+      "subcategory": "Traffic Control & Resilience",
+      "canonicalUrl": "https://prepspaces.com/concepts/system-design/rate-limiting-algorithms",
+      "route": "/concepts/system-design/rate-limiting-algorithms",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/system-design",
+      "relatedModules": [
+        "/learning/system-design/traffic",
+        "/learning/system-design/case-studies"
+      ],
+      "relatedConcepts": [
+        "/concepts/system-design/cache-aside-vs-write-through",
+        "/concepts/system-design/consistent-hashing",
+        "/concepts/devops/sli-slo-sla-error-budgets"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "system-design:cache-aside-vs-write-through",
+      "name": "Distributed Caching Strategies: Cache-Aside, Write-Through & Stampede Protection",
+      "category": "system-design",
+      "subcategory": "Caching & Latency",
+      "canonicalUrl": "https://prepspaces.com/concepts/system-design/cache-aside-vs-write-through",
+      "route": "/concepts/system-design/cache-aside-vs-write-through",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/system-design",
+      "relatedModules": [
+        "/learning/system-design/caching",
+        "/learning/system-design/scalability"
+      ],
+      "relatedConcepts": [
+        "/concepts/system-design/consistent-hashing",
+        "/concepts/system-design/rate-limiting-algorithms",
+        "/concepts/cloud/object-vs-block-vs-file-storage"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "system-design:raft-consensus-algorithm",
+      "name": "Raft Consensus Algorithm: Leader Election, Log Replication & Safety",
+      "category": "system-design",
+      "subcategory": "Consensus & Coordination",
+      "canonicalUrl": "https://prepspaces.com/concepts/system-design/raft-consensus-algorithm",
+      "route": "/concepts/system-design/raft-consensus-algorithm",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/system-design",
+      "relatedModules": [
+        "/learning/system-design/consensus",
+        "/learning/system-design/consistency"
+      ],
+      "relatedConcepts": [
+        "/concepts/system-design/cap-theorem",
+        "/concepts/system-design/consistent-hashing",
+        "/concepts/cloud/multi-region-failover"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "system-design:database-sharding-and-replication",
+      "name": "Database Sharding vs Replication: Topologies, Keys & Hotspots",
+      "category": "system-design",
+      "subcategory": "Data Scalability",
+      "canonicalUrl": "https://prepspaces.com/concepts/system-design/database-sharding-and-replication",
+      "route": "/concepts/system-design/database-sharding-and-replication",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/system-design",
+      "relatedModules": [
+        "/learning/system-design/replication",
+        "/learning/system-design/consistency"
+      ],
+      "relatedConcepts": [
+        "consistent-hashing",
+        "cap-theorem",
+        "database-indexing-acid"
+      ],
+      "primaryReferences": [
+        "https://aws.amazon.com/builders-library/",
+        "https://www.postgresql.org/docs/current/high-availability.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "system-design:saga-pattern-distributed-transactions",
+      "name": "Distributed Transactions & Saga Pattern: 2PC vs Choreography vs Orchestration",
+      "category": "system-design",
+      "subcategory": "Distributed Transactions",
+      "canonicalUrl": "https://prepspaces.com/concepts/system-design/saga-pattern-distributed-transactions",
+      "route": "/concepts/system-design/saga-pattern-distributed-transactions",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/system-design",
+      "relatedModules": [
+        "/learning/system-design/transactions",
+        "/learning/system-design/messaging"
+      ],
+      "relatedConcepts": [
+        "cap-theorem",
+        "database-sharding-and-replication",
+        "api-rate-limiting-resilience"
+      ],
+      "primaryReferences": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html",
+        "https://sre.google/sre-book/addressing-cascading-failures/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "system-design:load-balancing-and-api-gateway",
+      "name": "Load Balancing, Reverse Proxies & API Gateways Explained",
+      "category": "system-design",
+      "subcategory": "Traffic & Edge",
+      "canonicalUrl": "https://prepspaces.com/concepts/system-design/load-balancing-and-api-gateway",
+      "route": "/concepts/system-design/load-balancing-and-api-gateway",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/system-design",
+      "relatedModules": [
+        "/learning/system-design/traffic",
+        "/learning/system-design/architecture"
+      ],
+      "relatedConcepts": [
+        "rate-limiting-algorithms",
+        "consistent-hashing",
+        "blue-green-vs-canary-deployment"
+      ],
+      "primaryReferences": [
+        "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/arch_overview",
+        "https://cloud.google.com/load-balancing/docs/load-balancing-overview"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "devops:git-merge-vs-rebase-reset-revert",
+      "name": "Git Merge vs Rebase & Reset vs Revert Explained (Safe DAG Rules)",
+      "category": "devops",
+      "subcategory": "Git & Workflows",
+      "canonicalUrl": "https://prepspaces.com/concepts/devops/git-merge-vs-rebase-reset-revert",
+      "route": "/concepts/devops/git-merge-vs-rebase-reset-revert",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/devops",
+      "relatedModules": [
+        "/learning/devops/git",
+        "/learning/devops/cicd"
+      ],
+      "relatedConcepts": [
+        "gitops-and-cicd-pipelines",
+        "blue-green-vs-canary-deployment"
+      ],
+      "primaryReferences": [
+        "https://git-scm.com/docs",
+        "https://git-scm.com/book/en/v2"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "devops:gitops-and-cicd-pipelines",
+      "name": "CI/CD Pipelines & GitOps Explained: Declarative Reconciliation & Rollbacks",
+      "category": "devops",
+      "subcategory": "Delivery & Automation",
+      "canonicalUrl": "https://prepspaces.com/concepts/devops/gitops-and-cicd-pipelines",
+      "route": "/concepts/devops/gitops-and-cicd-pipelines",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/devops",
+      "relatedModules": [
+        "/learning/devops/cicd",
+        "/learning/devops/devsecops"
+      ],
+      "relatedConcepts": [
+        "git-merge-vs-rebase-reset-revert",
+        "kubernetes-pod-lifecycle",
+        "terraform-state-locking"
+      ],
+      "primaryReferences": [
+        "https://opengitops.dev/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "devops:observability-logs-metrics-traces",
+      "name": "Observability: Logs, Metrics & Traces (Prometheus, Grafana & OpenTelemetry)",
+      "category": "devops",
+      "subcategory": "SRE & Observability",
+      "canonicalUrl": "https://prepspaces.com/concepts/devops/observability-logs-metrics-traces",
+      "route": "/concepts/devops/observability-logs-metrics-traces",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/devops",
+      "relatedModules": [
+        "/learning/devops/sre",
+        "/learning/devops/reliability"
+      ],
+      "relatedConcepts": [
+        "sli-slo-sla-error-budgets",
+        "observability-opentelemetry",
+        "kubernetes-pod-lifecycle"
+      ],
+      "primaryReferences": [
+        "https://opentelemetry.io/docs/",
+        "https://prometheus.io/docs/practices/naming/",
+        "https://sre.google/sre-book/monitoring-distributed-systems/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "frontend:critical-rendering-path",
+      "name": "Critical Rendering Path: DOM, CSSOM, Render Tree, Layout & Paint",
+      "category": "frontend",
+      "subcategory": "Browser Internals",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/critical-rendering-path",
+      "route": "/concepts/frontend/critical-rendering-path",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/web-architecture-foundations",
+        "/learning/frontend-engineering/frontend-performance-security-seo"
+      ],
+      "relatedConcepts": [
+        "/concepts/frontend/core-web-vitals",
+        "/concepts/frontend/javascript-closures",
+        "/concepts/networks/http-https-tls"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "frontend:semantic-html-accessibility",
+      "name": "Semantic HTML5, ARIA & WCAG 2.2 Accessibility Engineering",
+      "category": "frontend",
+      "subcategory": "HTML5 & Accessibility",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/semantic-html-accessibility",
+      "route": "/concepts/frontend/semantic-html-accessibility",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/semantic-html",
+        "/learning/frontend-engineering/responsive-accessibility-ui"
+      ],
+      "relatedConcepts": [
+        "/concepts/frontend/css-flexbox-grid",
+        "/concepts/frontend/critical-rendering-path",
+        "/concepts/frontend/core-web-vitals"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "frontend:css-flexbox-grid",
+      "name": "CSS Cascade, Specificity, Flexbox & CSS Grid Layout Systems",
+      "category": "frontend",
+      "subcategory": "Layout & Styling",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/css-flexbox-grid",
+      "route": "/concepts/frontend/css-flexbox-grid",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/css-engineering-layout",
+        "/learning/frontend-engineering/responsive-accessibility-ui"
+      ],
+      "relatedConcepts": [
+        "/concepts/frontend/semantic-html-accessibility",
+        "/concepts/frontend/critical-rendering-path",
+        "/concepts/frontend/core-web-vitals"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "frontend:javascript-closures",
+      "name": "JavaScript Closures, Lexical Scope & Event Loop Execution",
+      "category": "frontend",
+      "subcategory": "JavaScript Internals",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/javascript-closures",
+      "route": "/concepts/frontend/javascript-closures",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/modern-javascript",
+        "/learning/frontend-engineering/browser-apis-async"
+      ],
+      "relatedConcepts": [
+        "/concepts/frontend/react-reconciliation-hooks",
+        "/concepts/frontend/typescript-type-system",
+        "/concepts/frontend/critical-rendering-path"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "frontend:typescript-type-system",
+      "name": "TypeScript Type System: Generics, Discriminated Unions & Zod",
+      "category": "frontend",
+      "subcategory": "Type Safety & Validation",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/typescript-type-system",
+      "route": "/concepts/frontend/typescript-type-system",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/typescript-scalable-frontend",
+        "/learning/frontend-engineering/frontend-data-engineering"
+      ],
+      "relatedConcepts": [
+        "/concepts/frontend/tanstack-query",
+        "/concepts/frontend/javascript-closures",
+        "/concepts/backend/rest-api-design"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "frontend:react-reconciliation-hooks",
+      "name": "React Reconciliation, Component Identity & Hooks Lifecycle",
+      "category": "frontend",
+      "subcategory": "React Core",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/react-reconciliation-hooks",
+      "route": "/concepts/frontend/react-reconciliation-hooks",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/react-fundamentals",
+        "/learning/frontend-engineering/advanced-react"
+      ],
+      "relatedConcepts": [
+        "/concepts/frontend/react-router",
+        "/concepts/frontend/tanstack-query",
+        "/concepts/frontend/javascript-closures"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "frontend:react-router",
+      "name": "React Router: Nested Layouts, Dynamic Params & Protected Routes",
+      "category": "frontend",
+      "subcategory": "Client Routing",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/react-router",
+      "route": "/concepts/frontend/react-router",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/advanced-react",
+        "/learning/frontend-engineering/frontend-production-capstone"
+      ],
+      "relatedConcepts": [
+        "/concepts/frontend/react-reconciliation-hooks",
+        "/concepts/frontend/nextjs-app-router",
+        "/concepts/cybersecurity/jwt-oauth2-security"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "frontend:tanstack-query",
+      "name": "TanStack Query: Server State, Caching, Invalidation & Optimistic UI",
+      "category": "frontend",
+      "subcategory": "Server State & Caching",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/tanstack-query",
+      "route": "/concepts/frontend/tanstack-query",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/frontend-data-engineering",
+        "/learning/frontend-engineering/advanced-react"
+      ],
+      "relatedConcepts": [
+        "/concepts/frontend/typescript-type-system",
+        "/concepts/backend/rest-api-design",
+        "/concepts/backend/redis-caching-patterns"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "frontend:nextjs-app-router",
+      "name": "Next.js App Router: Server Components, SSR, SSG, ISR & Hydration",
+      "category": "frontend",
+      "subcategory": "Full-Stack React Framework",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/nextjs-app-router",
+      "route": "/concepts/frontend/nextjs-app-router",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/nextjs-architecture",
+        "/learning/frontend-engineering/frontend-performance-security-seo"
+      ],
+      "relatedConcepts": [
+        "/concepts/frontend/react-reconciliation-hooks",
+        "/concepts/frontend/core-web-vitals",
+        "/concepts/frontend/react-router"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "frontend:core-web-vitals",
+      "name": "Core Web Vitals: LCP, INP, CLS & Real User Monitoring",
+      "category": "frontend",
+      "subcategory": "Performance & Technical SEO",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/core-web-vitals",
+      "route": "/concepts/frontend/core-web-vitals",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/frontend-performance-security-seo",
+        "/learning/frontend-engineering/frontend-production-capstone"
+      ],
+      "relatedConcepts": [
+        "/concepts/frontend/critical-rendering-path",
+        "/concepts/frontend/nextjs-app-router",
+        "/concepts/frontend/css-flexbox-grid"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "frontend:debouncing-vs-throttling",
+      "name": "Debouncing vs Throttling in JavaScript (Code Examples & Use Cases)",
+      "category": "frontend",
+      "subcategory": "JavaScript & Performance",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/debouncing-vs-throttling",
+      "route": "/concepts/frontend/debouncing-vs-throttling",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/modern-javascript",
+        "/learning/frontend-engineering/browser-apis-async"
+      ],
+      "relatedConcepts": [
+        "javascript-closures",
+        "core-web-vitals",
+        "event-bubbling-and-capturing"
+      ],
+      "primaryReferences": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures",
+        "https://web.dev/articles/optimize-inp"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "frontend:event-bubbling-and-capturing",
+      "name": "DOM Event Bubbling, Capturing & Delegation Explained",
+      "category": "frontend",
+      "subcategory": "DOM & Events",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/event-bubbling-and-capturing",
+      "route": "/concepts/frontend/event-bubbling-and-capturing",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/browser-apis-async",
+        "/learning/frontend-engineering/react-fundamentals"
+      ],
+      "relatedConcepts": [
+        "debouncing-vs-throttling",
+        "react-reconciliation-hooks",
+        "critical-rendering-path"
+      ],
+      "primaryReferences": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling",
+        "https://www.w3.org/TR/uievents/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "frontend:browser-storage-and-cookies",
+      "name": "localStorage vs sessionStorage vs Cookies vs IndexedDB Explained",
+      "category": "frontend",
+      "subcategory": "Browser APIs & Security",
+      "canonicalUrl": "https://prepspaces.com/concepts/frontend/browser-storage-and-cookies",
+      "route": "/concepts/frontend/browser-storage-and-cookies",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/frontend-engineering",
+      "relatedModules": [
+        "/learning/frontend-engineering/browser-apis-async",
+        "/learning/frontend-engineering/frontend-performance-security-seo"
+      ],
+      "relatedConcepts": [
+        "xss-cross-site-scripting",
+        "csrf-and-ssrf",
+        "jwt-security-and-oauth2"
+      ],
+      "primaryReferences": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Client-side_storage",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "backend:rest-api-design",
+      "name": "REST API Design: HTTP Methods (PUT vs PATCH), Idempotency & Status Codes",
+      "category": "backend",
+      "subcategory": "API Architecture",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/rest-api-design",
+      "route": "/concepts/backend/rest-api-design",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/learning/backend-engineering/http-api-design",
+        "/learning/backend-engineering/validation-reliability"
+      ],
+      "relatedConcepts": [
+        "/concepts/backend/api-rate-limiting-resilience",
+        "/concepts/backend/clean-architecture-mvc",
+        "/concepts/frontend/tanstack-query"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "backend:clean-architecture-mvc",
+      "name": "Layered, MVC, Clean Architecture & Repository Pattern",
+      "category": "backend",
+      "subcategory": "Software Architecture",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/clean-architecture-mvc",
+      "route": "/concepts/backend/clean-architecture-mvc",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/courses/backend-engineering",
+        "/learning/backend-engineering/spring-boot"
+      ],
+      "relatedConcepts": [
+        "/concepts/backend/rest-api-design",
+        "/concepts/backend/database-indexing-acid",
+        "/concepts/java/jvm"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "backend:database-indexing-acid",
+      "name": "Database Indexing (B-Tree), Query Plans & ACID Transactions",
+      "category": "backend",
+      "subcategory": "Databases & Persistence",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/database-indexing-acid",
+      "route": "/concepts/backend/database-indexing-acid",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/learning/backend-engineering/database-persistence",
+        "/learning/data-engineering/internals"
+      ],
+      "relatedConcepts": [
+        "/concepts/backend/redis-caching-patterns",
+        "/concepts/backend/clean-architecture-mvc",
+        "/concepts/data-engineering/dimensional-modeling"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "backend:redis-caching-patterns",
+      "name": "Redis Caching Patterns: Cache-Aside, TTL, Stampede & Queues",
+      "category": "backend",
+      "subcategory": "Caching & Messaging",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/redis-caching-patterns",
+      "route": "/concepts/backend/redis-caching-patterns",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/learning/backend-engineering/caching-async-messaging",
+        "/learning/system-design"
+      ],
+      "relatedConcepts": [
+        "/concepts/backend/database-indexing-acid",
+        "/concepts/system-design/cache-aside-vs-write-through",
+        "/concepts/frontend/tanstack-query"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "backend:api-rate-limiting-resilience",
+      "name": "API Rate Limiting, Timeouts, Retries & Circuit Breakers",
+      "category": "backend",
+      "subcategory": "Reliability & Resilience",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/api-rate-limiting-resilience",
+      "route": "/concepts/backend/api-rate-limiting-resilience",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/learning/backend-engineering/validation-reliability",
+        "/learning/backend-engineering/api-security"
+      ],
+      "relatedConcepts": [
+        "/concepts/backend/rest-api-design",
+        "/concepts/system-design/rate-limiting",
+        "/concepts/backend/observability-opentelemetry"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "backend:observability-opentelemetry",
+      "name": "Backend Observability: Structured Logs, Metrics & OpenTelemetry Tracing",
+      "category": "backend",
+      "subcategory": "Production & Observability",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/observability-opentelemetry",
+      "route": "/concepts/backend/observability-opentelemetry",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/learning/backend-engineering/production-observability",
+        "/learning/devops/reliability"
+      ],
+      "relatedConcepts": [
+        "/concepts/backend/api-rate-limiting-resilience",
+        "/concepts/devops/sli-slo-sla",
+        "/concepts/devops/kubernetes-probes"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "data-engineering:etl-vs-elt",
+      "name": "ETL vs ELT Pipelines, OLTP vs OLAP & Idempotent Backfills",
+      "category": "data-engineering",
+      "subcategory": "Pipeline Architecture",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-engineering/etl-vs-elt",
+      "route": "/concepts/data-engineering/etl-vs-elt",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/data-engineering",
+      "relatedModules": [
+        "/courses/data-engineering",
+        "/learning/data-engineering/etl-batch"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-engineering/dimensional-modeling",
+        "/concepts/data-engineering/data-lakehouse",
+        "/concepts/data-engineering/apache-airflow-dbt"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "data-engineering:apache-kafka",
+      "name": "Apache Kafka: Topics, Partitions, Consumer Groups & Offsets",
+      "category": "data-engineering",
+      "subcategory": "Streaming & Event Systems",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-engineering/apache-kafka",
+      "route": "/concepts/data-engineering/apache-kafka",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/data-engineering",
+      "relatedModules": [
+        "/learning/data-engineering/ingestion-cdc",
+        "/learning/data-engineering/kafka-event-driven"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-engineering/etl-vs-elt",
+        "/concepts/data-engineering/apache-spark",
+        "/concepts/backend/redis-caching-patterns"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "data-engineering:apache-spark",
+      "name": "Apache Spark: Lazy Evaluation, Catalyst Optimizer, Shuffles & Skew",
+      "category": "data-engineering",
+      "subcategory": "Distributed Compute",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-engineering/apache-spark",
+      "route": "/concepts/data-engineering/apache-spark",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/data-engineering",
+      "relatedModules": [
+        "/learning/data-engineering/spark-processing",
+        "/learning/data-engineering/distributed-systems"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-engineering/data-lakehouse",
+        "/concepts/data-engineering/apache-kafka",
+        "/concepts/data-engineering/etl-vs-elt"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "data-engineering:dimensional-modeling",
+      "name": "Dimensional Modeling: Star Schema, Fact/Dimension Tables & SCD Type 2",
+      "category": "data-engineering",
+      "subcategory": "Data Modeling",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-engineering/dimensional-modeling",
+      "route": "/concepts/data-engineering/dimensional-modeling",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/data-engineering",
+      "relatedModules": [
+        "/learning/data-engineering/data-modeling",
+        "/learning/data-engineering/data-warehousing"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-engineering/etl-vs-elt",
+        "/concepts/data-engineering/data-lakehouse",
+        "/concepts/backend/database-indexing-acid"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "data-engineering:data-lakehouse",
+      "name": "Data Lakehouse Architecture: Parquet, Apache Iceberg & Delta Lake",
+      "category": "data-engineering",
+      "subcategory": "Storage & Lakehouse",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-engineering/data-lakehouse",
+      "route": "/concepts/data-engineering/data-lakehouse",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/data-engineering",
+      "relatedModules": [
+        "/learning/data-engineering/data-formats",
+        "/learning/data-engineering/lakehouse"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-engineering/apache-spark",
+        "/concepts/data-engineering/etl-vs-elt",
+        "/concepts/cloud/s3-ebs-efs-storage"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "data-engineering:apache-airflow-dbt",
+      "name": "Apache Airflow DAGs & dbt Analytics Engineering Models",
+      "category": "data-engineering",
+      "subcategory": "Orchestration & Analytics Engineering",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-engineering/apache-airflow-dbt",
+      "route": "/concepts/data-engineering/apache-airflow-dbt",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/data-engineering",
+      "relatedModules": [
+        "/learning/data-engineering/airflow-orchestration",
+        "/learning/data-engineering/analytics-engineering-dbt"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-engineering/etl-vs-elt",
+        "/concepts/data-engineering/dimensional-modeling",
+        "/concepts/data-engineering/data-lakehouse"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "backend:database-isolation-levels",
+      "name": "SQL Database Isolation Levels & MVCC Explained (Dirty, Fuzzy & Phantom Reads)",
+      "category": "backend",
+      "subcategory": "Databases & Concurrency",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/database-isolation-levels",
+      "route": "/concepts/backend/database-isolation-levels",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/learning/backend-engineering/database-persistence",
+        "/learning/backend-engineering/validation-reliability"
+      ],
+      "relatedConcepts": [
+        "database-indexing-acid",
+        "orm-and-n-plus-one-queries",
+        "database-sharding-and-replication"
+      ],
+      "primaryReferences": [
+        "https://www.postgresql.org/docs/current/transaction-iso.html",
+        "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "backend:orm-and-n-plus-one-queries",
+      "name": "ORM & the N+1 Query Problem: Detection, Joins, Batching & Connection Pools",
+      "category": "backend",
+      "subcategory": "Persistence & Performance",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/orm-and-n-plus-one-queries",
+      "route": "/concepts/backend/orm-and-n-plus-one-queries",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/learning/backend-engineering/spring-boot",
+        "/learning/backend-engineering/database-persistence"
+      ],
+      "relatedConcepts": [
+        "database-indexing-acid",
+        "database-isolation-levels",
+        "graphql-vs-rest-vs-grpc"
+      ],
+      "primaryReferences": [
+        "https://docs.jboss.org/hibernate/orm/6.6/userguide/html_single/Hibernate_User_Guide.html#fetching",
+        "https://www.postgresql.org/docs/current/sql-explain.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "backend:graphql-vs-rest-vs-grpc",
+      "name": "REST vs GraphQL vs gRPC: When to Use Each API Style",
+      "category": "backend",
+      "subcategory": "API Architecture",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/graphql-vs-rest-vs-grpc",
+      "route": "/concepts/backend/graphql-vs-rest-vs-grpc",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/learning/backend-engineering/http-api-design",
+        "/learning/system-design/networking"
+      ],
+      "relatedConcepts": [
+        "rest-api-design",
+        "orm-and-n-plus-one-queries",
+        "load-balancing-and-api-gateway"
+      ],
+      "primaryReferences": [
+        "https://www.rfc-editor.org/rfc/rfc9110",
+        "https://spec.graphql.org/",
+        "https://grpc.io/docs/what-is-grpc/introduction/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "machine-learning:linear-regression",
+      "name": "Linear Regression (OLS), Gradient Descent & Residual Analysis",
+      "category": "machine-learning",
+      "subcategory": "Supervised Regression",
+      "canonicalUrl": "https://prepspaces.com/concepts/machine-learning/linear-regression",
+      "route": "/concepts/machine-learning/linear-regression",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/machine-learning",
+      "relatedModules": [
+        "/learning/machine-learning/regression",
+        "/learning/machine-learning/model-evaluation"
+      ],
+      "relatedConcepts": [
+        "/concepts/machine-learning/regularization-ridge-lasso",
+        "/concepts/machine-learning/scikit-learn-pipelines",
+        "/concepts/machine-learning/classification-metrics"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "machine-learning:regularization-ridge-lasso",
+      "name": "Regularization: Ridge (L2), Lasso (L1), Elastic Net & Bias-Variance",
+      "category": "machine-learning",
+      "subcategory": "Regularization & Generalization",
+      "canonicalUrl": "https://prepspaces.com/concepts/machine-learning/regularization-ridge-lasso",
+      "route": "/concepts/machine-learning/regularization-ridge-lasso",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/machine-learning",
+      "relatedModules": [
+        "/learning/machine-learning/advanced-regression",
+        "/learning/machine-learning/model-evaluation"
+      ],
+      "relatedConcepts": [
+        "/concepts/machine-learning/linear-regression",
+        "/concepts/machine-learning/scikit-learn-pipelines",
+        "/concepts/machine-learning/gradient-boosted-trees"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "machine-learning:classification-metrics",
+      "name": "Classification Metrics: Precision, Recall, F1, ROC-AUC & PR-AUC",
+      "category": "machine-learning",
+      "subcategory": "Classification & Evaluation",
+      "canonicalUrl": "https://prepspaces.com/concepts/machine-learning/classification-metrics",
+      "route": "/concepts/machine-learning/classification-metrics",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/machine-learning",
+      "relatedModules": [
+        "/learning/machine-learning/classification",
+        "/learning/machine-learning/model-evaluation"
+      ],
+      "relatedConcepts": [
+        "/concepts/machine-learning/gradient-boosted-trees",
+        "/concepts/machine-learning/scikit-learn-pipelines",
+        "/concepts/machine-learning/linear-regression"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "machine-learning:gradient-boosted-trees",
+      "name": "Gradient Boosted Trees: XGBoost, LightGBM & Bagging vs Boosting",
+      "category": "machine-learning",
+      "subcategory": "Ensemble Learning",
+      "canonicalUrl": "https://prepspaces.com/concepts/machine-learning/gradient-boosted-trees",
+      "route": "/concepts/machine-learning/gradient-boosted-trees",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/machine-learning",
+      "relatedModules": [
+        "/learning/machine-learning/decision-trees",
+        "/learning/machine-learning/ensemble-learning"
+      ],
+      "relatedConcepts": [
+        "/concepts/machine-learning/regularization-ridge-lasso",
+        "/concepts/machine-learning/classification-metrics",
+        "/concepts/machine-learning/scikit-learn-pipelines"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "machine-learning:scikit-learn-pipelines",
+      "name": "Scikit-learn Pipelines, ColumnTransformer & Data Leakage Prevention",
+      "category": "machine-learning",
+      "subcategory": "ML Engineering",
+      "canonicalUrl": "https://prepspaces.com/concepts/machine-learning/scikit-learn-pipelines",
+      "route": "/concepts/machine-learning/scikit-learn-pipelines",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/machine-learning",
+      "relatedModules": [
+        "/learning/machine-learning/feature-engineering",
+        "/learning/machine-learning/ml-pipelines"
+      ],
+      "relatedConcepts": [
+        "/concepts/machine-learning/linear-regression",
+        "/concepts/machine-learning/regularization-ridge-lasso",
+        "/concepts/machine-learning/gradient-boosted-trees"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "blockchain:blockchain-consensus",
+      "name": "Blockchain Consensus: Proof of Work, Proof of Stake & Merkle Trees",
+      "category": "blockchain",
+      "subcategory": "Distributed Consensus",
+      "canonicalUrl": "https://prepspaces.com/concepts/blockchain/blockchain-consensus",
+      "route": "/concepts/blockchain/blockchain-consensus",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/blockchain",
+      "relatedModules": [
+        "/learning/blockchain/cryptography",
+        "/learning/blockchain/consensus"
+      ],
+      "relatedConcepts": [
+        "/concepts/blockchain/ethereum-evm-gas",
+        "/concepts/blockchain/layer-2-rollups",
+        "/concepts/system-design/raft-consensus"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "blockchain:ethereum-evm-gas",
+      "name": "Ethereum Virtual Machine (EVM), State Trie & Gas Mechanics",
+      "category": "blockchain",
+      "subcategory": "Execution Engine",
+      "canonicalUrl": "https://prepspaces.com/concepts/blockchain/ethereum-evm-gas",
+      "route": "/concepts/blockchain/ethereum-evm-gas",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/blockchain",
+      "relatedModules": [
+        "/learning/blockchain/ethereum-evm",
+        "/learning/blockchain/evm-internals"
+      ],
+      "relatedConcepts": [
+        "/concepts/blockchain/smart-contracts-solidity",
+        "/concepts/blockchain/blockchain-consensus",
+        "/concepts/blockchain/layer-2-rollups"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "blockchain:smart-contracts-solidity",
+      "name": "Solidity Smart Contracts: Checks-Effects-Interactions & Reentrancy Defense",
+      "category": "blockchain",
+      "subcategory": "Smart Contracts & Security",
+      "canonicalUrl": "https://prepspaces.com/concepts/blockchain/smart-contracts-solidity",
+      "route": "/concepts/blockchain/smart-contracts-solidity",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/blockchain",
+      "relatedModules": [
+        "/learning/blockchain/solidity",
+        "/learning/blockchain/testing"
+      ],
+      "relatedConcepts": [
+        "/concepts/blockchain/ethereum-evm-gas",
+        "/concepts/blockchain/defi-amm-oracles",
+        "/concepts/blockchain/layer-2-rollups"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "blockchain:layer-2-rollups",
+      "name": "Layer 2 Scaling: Optimistic Rollups vs ZK-Rollups & Data Availability",
+      "category": "blockchain",
+      "subcategory": "Scalability",
+      "canonicalUrl": "https://prepspaces.com/concepts/blockchain/layer-2-rollups",
+      "route": "/concepts/blockchain/layer-2-rollups",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/blockchain",
+      "relatedModules": [
+        "/learning/blockchain/ethereum-evm",
+        "/learning/blockchain/dapp-development"
+      ],
+      "relatedConcepts": [
+        "/concepts/blockchain/ethereum-evm-gas",
+        "/concepts/blockchain/blockchain-consensus",
+        "/concepts/blockchain/defi-amm-oracles"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "blockchain:defi-amm-oracles",
+      "name": "DeFi Automated Market Makers (AMM x*y=k) & Decentralized Oracles",
+      "category": "blockchain",
+      "subcategory": "DeFi & Oracles",
+      "canonicalUrl": "https://prepspaces.com/concepts/blockchain/defi-amm-oracles",
+      "route": "/concepts/blockchain/defi-amm-oracles",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/blockchain",
+      "relatedModules": [
+        "/learning/blockchain/tokens",
+        "/learning/blockchain/dapp-development"
+      ],
+      "relatedConcepts": [
+        "/concepts/blockchain/smart-contracts-solidity",
+        "/concepts/blockchain/ethereum-evm-gas",
+        "/concepts/blockchain/layer-2-rollups"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "machine-learning:logistic-regression-and-loss",
+      "name": "Logistic Regression, Sigmoid & Binary Cross-Entropy Loss Explained",
+      "category": "machine-learning",
+      "subcategory": "Supervised Learning",
+      "canonicalUrl": "https://prepspaces.com/concepts/machine-learning/logistic-regression-and-loss",
+      "route": "/concepts/machine-learning/logistic-regression-and-loss",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/machine-learning",
+      "relatedModules": [
+        "/learning/machine-learning/classification",
+        "/learning/machine-learning/model-evaluation"
+      ],
+      "relatedConcepts": [
+        "linear-regression",
+        "classification-metrics",
+        "regularization-ridge-lasso"
+      ],
+      "primaryReferences": [
+        "https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",
+        "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.log_loss.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "machine-learning:kmeans-vs-dbscan-clustering",
+      "name": "K-Means vs DBSCAN Clustering: Centroids, Density, Outliers & Trade-Offs",
+      "category": "machine-learning",
+      "subcategory": "Unsupervised Learning",
+      "canonicalUrl": "https://prepspaces.com/concepts/machine-learning/kmeans-vs-dbscan-clustering",
+      "route": "/concepts/machine-learning/kmeans-vs-dbscan-clustering",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/machine-learning",
+      "relatedModules": [
+        "/learning/machine-learning/unsupervised-clustering",
+        "/learning/machine-learning/anomaly-detection"
+      ],
+      "relatedConcepts": [
+        "pca-dimensionality-reduction",
+        "scikit-learn-pipelines",
+        "linear-regression"
+      ],
+      "primaryReferences": [
+        "https://scikit-learn.org/stable/modules/clustering.html",
+        "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "machine-learning:pca-dimensionality-reduction",
+      "name": "PCA (Principal Component Analysis) Explained: Variance, SVD & Scaling",
+      "category": "machine-learning",
+      "subcategory": "Feature Engineering & Unsupervised",
+      "canonicalUrl": "https://prepspaces.com/concepts/machine-learning/pca-dimensionality-reduction",
+      "route": "/concepts/machine-learning/pca-dimensionality-reduction",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/machine-learning",
+      "relatedModules": [
+        "/learning/machine-learning/dimensionality-reduction",
+        "/learning/machine-learning/feature-engineering"
+      ],
+      "relatedConcepts": [
+        "kmeans-vs-dbscan-clustering",
+        "scikit-learn-pipelines",
+        "regularization-ridge-lasso"
+      ],
+      "primaryReferences": [
+        "https://scikit-learn.org/stable/modules/decomposition.html#pca",
+        "https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "data-science:ab-testing-statistical-power",
+      "name": "A/B Testing, Sample Size & Statistical Power",
+      "category": "data-science",
+      "subcategory": "Experimentation",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-science/ab-testing-statistical-power",
+      "route": "/concepts/data-science/ab-testing-statistical-power",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/data-science",
+      "relatedModules": [
+        "/learning/data-science/experimental-design-ab-testing",
+        "/learning/data-science/hypothesis-testing-statistical-decision-making"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-science/p-values-confidence-intervals",
+        "/concepts/data-science/causal-inference-confounding",
+        "/concepts/data-analytics/kpi-trees-cohort-retention"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "data-science:bayesian-inference-priors",
+      "name": "Bayesian Inference: Priors, Likelihood & Posteriors",
+      "category": "data-science",
+      "subcategory": "Statistical Inference",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-science/bayesian-inference-priors",
+      "route": "/concepts/data-science/bayesian-inference-priors",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/data-science",
+      "relatedModules": [
+        "/learning/data-science/bayesian-statistics-computational-inference",
+        "/learning/data-science/probability-theory-random-variables"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-science/ab-testing-statistical-power",
+        "/concepts/data-science/p-values-confidence-intervals",
+        "/concepts/machine-learning/ridge-lasso-regularization"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "data-science:causal-inference-confounding",
+      "name": "Causal Inference, Confounders & Quasi-Experiments",
+      "category": "data-science",
+      "subcategory": "Causal Inference",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-science/causal-inference-confounding",
+      "route": "/concepts/data-science/causal-inference-confounding",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Advanced",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/data-science",
+      "relatedModules": [
+        "/learning/data-science/causal-inference-observational-studies",
+        "/learning/data-science/regression-analysis-generalized-linear-models"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-science/ab-testing-statistical-power",
+        "/concepts/data-science/p-values-confidence-intervals",
+        "/concepts/machine-learning/precision-recall-roc-auc"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "data-science:p-values-confidence-intervals",
+      "name": "p-Values, Type I/II Errors & Confidence Intervals",
+      "category": "data-science",
+      "subcategory": "Hypothesis Testing",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-science/p-values-confidence-intervals",
+      "route": "/concepts/data-science/p-values-confidence-intervals",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/data-science",
+      "relatedModules": [
+        "/learning/data-science/hypothesis-testing-statistical-decision-making",
+        "/learning/data-science/sampling-theory-estimation-confidence-intervals"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-science/ab-testing-statistical-power",
+        "/concepts/data-science/bayesian-inference-priors",
+        "/concepts/data-science/causal-inference-confounding"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "data-science:time-series-stationarity-arima",
+      "name": "Time Series Stationarity, ACF/PACF & ARIMA",
+      "category": "data-science",
+      "subcategory": "Forecasting",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-science/time-series-stationarity-arima",
+      "route": "/concepts/data-science/time-series-stationarity-arima",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/data-science",
+      "relatedModules": [
+        "/learning/data-science/time-series-analysis-statistical-forecasting",
+        "/learning/data-science/data-quality-statistical-preprocessing"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-science/ab-testing-statistical-power",
+        "/concepts/machine-learning/linear-regression",
+        "/concepts/machine-learning/data-leakage-pipelines"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "data-analytics:sql-window-functions",
+      "name": "SQL Window Functions: RANK, LAG & Running Totals",
+      "category": "data-analytics",
+      "subcategory": "Analytical SQL",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-analytics/sql-window-functions",
+      "route": "/concepts/data-analytics/sql-window-functions",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/data-analytics",
+      "relatedModules": [
+        "/learning/data-analytics/advanced-sql-analytical-querying",
+        "/learning/data-analytics/sql-joins-subqueries-business-data-analysis"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-analytics/kpi-trees-cohort-retention",
+        "/concepts/data-analytics/star-schema-bi-modeling",
+        "/concepts/data-engineering/sql-indexing-window-functions"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "data-analytics:kpi-trees-cohort-retention",
+      "name": "KPI Trees, North Star Metrics & Cohort Retention",
+      "category": "data-analytics",
+      "subcategory": "Product & Business Metrics",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-analytics/kpi-trees-cohort-retention",
+      "route": "/concepts/data-analytics/kpi-trees-cohort-retention",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/data-analytics",
+      "relatedModules": [
+        "/learning/data-analytics/business-problem-solving-kpi-frameworks",
+        "/learning/data-analytics/industry-specific-business-functional-analytics"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-analytics/sql-window-functions",
+        "/concepts/data-science/ab-testing-statistical-power",
+        "/concepts/data-analytics/exploratory-data-analysis-pandas"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "data-analytics:dax-evaluation-context",
+      "name": "DAX Evaluation Context: Row vs Filter Context & CALCULATE",
+      "category": "data-analytics",
+      "subcategory": "Power BI & DAX",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-analytics/dax-evaluation-context",
+      "route": "/concepts/data-analytics/dax-evaluation-context",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/data-analytics",
+      "relatedModules": [
+        "/learning/data-analytics/dax-fundamentals-business-calculations",
+        "/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-analytics/star-schema-bi-modeling",
+        "/concepts/data-analytics/sql-window-functions",
+        "/concepts/data-analytics/kpi-trees-cohort-retention"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "data-analytics:star-schema-bi-modeling",
+      "name": "Star Schema, Fact/Dimension Tables & BI Relationships",
+      "category": "data-analytics",
+      "subcategory": "Data Modeling",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-analytics/star-schema-bi-modeling",
+      "route": "/concepts/data-analytics/star-schema-bi-modeling",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/data-analytics",
+      "relatedModules": [
+        "/learning/data-analytics/dimensional-modeling-analytical-data-design",
+        "/learning/data-analytics/power-bi-data-modeling-relationships"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-analytics/dax-evaluation-context",
+        "/concepts/data-analytics/sql-window-functions",
+        "/concepts/data-engineering/star-schema-dimensional-modeling"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "data-analytics:exploratory-data-analysis-pandas",
+      "name": "Exploratory Data Analysis (EDA): Profiling, Skew & Outliers",
+      "category": "data-analytics",
+      "subcategory": "Python EDA",
+      "canonicalUrl": "https://prepspaces.com/concepts/data-analytics/exploratory-data-analysis-pandas",
+      "route": "/concepts/data-analytics/exploratory-data-analysis-pandas",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/learning/data-analytics",
+      "relatedModules": [
+        "/learning/data-analytics/exploratory-data-analysis-data-visualization-python",
+        "/learning/data-analytics/numpy-pandas-data-manipulation"
+      ],
+      "relatedConcepts": [
+        "/concepts/data-analytics/kpi-trees-cohort-retention",
+        "/concepts/data-analytics/sql-window-functions",
+        "/concepts/data-science/p-values-confidence-intervals"
+      ],
+      "primaryReferences": [],
+      "hasComparisonTable": false,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
+    }
+  ]
+}

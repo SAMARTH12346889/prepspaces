@@ -7,6 +7,7 @@ import {
   getGuideBySlug,
 } from "../data/seoContent.js";
 import generatedManifest from "../data/generatedManifest.js";
+import { COURSE_SEO_ENRICHMENT } from "../data/courseSeoEnrichment.js";
 import {
   EDITORIAL_LAST_UPDATED,
   EDITORIAL_PUBLISHED,
@@ -460,6 +461,7 @@ export function buildPageJsonLdMap(pathname, meta, {
     if (parts.length === 1) {
       const cat = conceptsMod.getConceptCategory(parts[0]);
       if (cat) {
+        const catConcepts = conceptsMod.getConceptsByCategory(cat.id);
         result["jsonld-webpage"] = {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
@@ -469,7 +471,7 @@ export function buildPageJsonLdMap(pathname, meta, {
           "isPartOf": { "@id": `${BASE_URL}/#website` },
           "mainEntity": {
             "@type": "ItemList",
-            "itemListElement": conceptsMod.getConceptsByCategory(cat.id).map((c, idx) => ({
+            "itemListElement": catConcepts.map((c, idx) => ({
               "@type": "ListItem",
               "position": idx + 1,
               "name": c.title,
@@ -477,26 +479,109 @@ export function buildPageJsonLdMap(pathname, meta, {
             })),
           },
         };
+        result["jsonld-definedtermset"] = {
+          "@context": "https://schema.org",
+          "@type": "DefinedTermSet",
+          "@id": `${BASE_URL}${cat.route}#defined-term-set`,
+          "name": cat.title,
+          "description": cat.description,
+          "url": `${BASE_URL}${cat.route}`,
+          "hasDefinedTerm": catConcepts.map((c) => ({
+            "@type": "DefinedTerm",
+            "name": c.title,
+            "description": c.directAnswer || c.description,
+            "url": `${BASE_URL}${c.route}`,
+          })),
+        };
       }
       return result;
     }
     if (parts.length === 2) {
       const concept = conceptsMod.getConceptByPath(parts[0], parts[1]);
       if (concept) {
-        result["jsonld-article"] = {
+        const parentCat = conceptsMod.getConceptCategory(concept.category);
+        const relConcepts = conceptsMod.resolveRelatedConcepts
+          ? conceptsMod.resolveRelatedConcepts(concept).slice(0, 5)
+          : [];
+        result["jsonld-techarticle"] = {
           "@context": "https://schema.org",
-          "@type": "Article",
+          "@type": "TechArticle",
           "headline": concept.title,
           "description": concept.description,
           "image": OG_IMAGE_URL,
           "articleSection": `${concept.category} / ${concept.subcategory}`,
+          "proficiencyLevel": concept.difficulty || "Intermediate",
           "datePublished": concept.publishedAt,
           "dateModified": concept.updatedAt || dateModified,
           "inLanguage": "en",
           "mainEntityOfPage": { "@type": "WebPage", "@id": `${BASE_URL}${concept.route}` },
           "author": orgRef,
           "publisher": orgRef,
+          "about": {
+            "@type": "DefinedTerm",
+            "name": concept.title,
+            "description": concept.directAnswer || concept.description,
+            "url": `${BASE_URL}${concept.route}`,
+            ...(parentCat
+              ? {
+                  "inDefinedTermSet": {
+                    "@type": "DefinedTermSet",
+                    "@id": `${BASE_URL}${parentCat.route}#defined-term-set`,
+                    "name": parentCat.title,
+                    "url": `${BASE_URL}${parentCat.route}`,
+                  },
+                }
+              : {}),
+          },
+          ...(relConcepts.length > 0
+            ? {
+                "mentions": relConcepts.map((rc) => ({
+                  "@type": "Thing",
+                  "name": rc.title,
+                  "url": `${BASE_URL}${rc.route}`,
+                })),
+              }
+            : {}),
+          ...(concept.relatedCourse?.route
+            ? {
+                "isPartOf": {
+                  "@type": "Course",
+                  "@id": `${BASE_URL}${concept.relatedCourse.route}#course`,
+                  "name": concept.relatedCourse.title,
+                  "url": `${BASE_URL}${concept.relatedCourse.route}`,
+                },
+              }
+            : {}),
         };
+        result["jsonld-definedterm"] = {
+          "@context": "https://schema.org",
+          "@type": "DefinedTerm",
+          "@id": `${BASE_URL}${concept.route}#term`,
+          "name": concept.title,
+          "description": concept.directAnswer || concept.description,
+          "url": `${BASE_URL}${concept.route}`,
+          ...(parentCat
+            ? {
+                "inDefinedTermSet": {
+                  "@type": "DefinedTermSet",
+                  "@id": `${BASE_URL}${parentCat.route}#defined-term-set`,
+                  "name": parentCat.title,
+                  "url": `${BASE_URL}${parentCat.route}`,
+                },
+              }
+            : {}),
+        };
+        if (Array.isArray(concept.interviewQuestions) && concept.interviewQuestions.length > 0) {
+          result["jsonld-faq"] = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": concept.interviewQuestions.map((q) => ({
+              "@type": "Question",
+              "name": q.question,
+              "acceptedAnswer": { "@type": "Answer", "text": q.answer },
+            })),
+          };
+        }
       }
       return result;
     }
@@ -524,21 +609,32 @@ export function buildPageJsonLdMap(pathname, meta, {
     return result;
   }
 
-  // 9. Track Hubs (Course + Offer) vs Module Pages (TechArticle with isPartOf -> parent Course)
+  // 9. Track Hubs (Course + Offer + FAQPage) vs Module Pages (TechArticle with isPartOf, about, mentions)
   if (cleanPath.startsWith("/learning/") || cleanPath.startsWith("/courses/")) {
     const { track, isTrackHub } = resolveTrackContext(cleanPath, tracks);
+    const enrichment = track ? COURSE_SEO_ENRICHMENT[track.id] : null;
     if (track && isTrackHub) {
+      const courseParts = Array.isArray(track.modules)
+        ? track.modules.slice(0, 30).map((m) => ({
+            "@type": "LearningResource",
+            "name": m.title,
+            "url": `${BASE_URL}${m.path}`,
+          }))
+        : [];
       result["jsonld-course"] = {
         "@context": "https://schema.org",
         "@type": "Course",
         "@id": `${BASE_URL}${track.route}#course`,
         "name": track.title,
-        "description": meta.description,
+        "description": enrichment?.directDefinition || meta.description,
         "url": `${BASE_URL}${track.route}`,
         "image": OG_IMAGE_URL,
         "educationalLevel": "University / Professional Systems Engineering",
         "inLanguage": "en",
         "isAccessibleForFree": true,
+        ...(enrichment?.timeRequired ? { "timeRequired": enrichment.timeRequired } : {}),
+        ...(enrichment?.teaches?.length ? { "teaches": enrichment.teaches } : {}),
+        ...(courseParts.length ? { "hasPart": courseParts } : {}),
         "provider": orgRef,
         "offers": {
           "@type": "Offer",
@@ -551,6 +647,17 @@ export function buildPageJsonLdMap(pathname, meta, {
           "courseMode": "Online",
         },
       };
+      if (enrichment?.faqs?.length) {
+        result["jsonld-faq"] = {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": enrichment.faqs.map((f) => ({
+            "@type": "Question",
+            "name": f.question,
+            "acceptedAnswer": { "@type": "Answer", "text": f.answer },
+          })),
+        };
+      }
     } else {
       const parentRef = track
         ? {
@@ -574,6 +681,20 @@ export function buildPageJsonLdMap(pathname, meta, {
         "dateModified": dateModified,
         "author": orgRef,
         "publisher": orgRef,
+        "about": {
+          "@type": "Thing",
+          "name": cleanTitle,
+          ...(track ? { "description": `${track.title} module: ${meta.description}` } : {}),
+        },
+        ...(enrichment?.primaryReferences?.length
+          ? {
+              "mentions": enrichment.primaryReferences.slice(0, 4).map((ref) => ({
+                "@type": "CreativeWork",
+                "name": ref.title,
+                "url": ref.url,
+              })),
+            }
+          : {}),
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": meta.canonical,

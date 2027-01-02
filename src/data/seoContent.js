@@ -103,7 +103,7 @@ export const AI_INTERVIEW_COURSE_LINKS = [
   { id: "operating-systems", title: "Operating Systems Masterclass", modules: 24, route: "/learning/os", summary: "CPU scheduling, virtual memory, concurrency, deadlocks, IPC, and Linux internals." },
   { id: "computer-networks", title: "Computer Networks Masterclass", modules: 24, route: "/learning/networks", summary: "OSI/TCP-IP, BGP routing, TCP congestion control, QUIC/HTTP-3, DNS, and TLS 1.3." },
   { id: "cybersecurity", title: "Cybersecurity Masterclass", modules: 24, route: "/learning/cybersecurity", summary: "STRIDE threat modeling, OWASP Top 10, IAM, PKI cryptography, SIEM, and defense." },
-  { id: "devops", title: "DevOps & SRE Track", modules: 12, route: "/learning/devops/linux", summary: "Linux administration, Git workflows, Docker, Kubernetes, Terraform, CI/CD, and SLOs." },
+  { id: "devops", title: "DevOps & SRE Track", modules: 12, route: "/learning/devops", summary: "Linux administration, Git workflows, Docker, Kubernetes, Terraform, CI/CD, and SLOs." },
   { id: "cloud", title: "Cloud Computing Track", modules: 13, route: "/learning/cloud", summary: "AWS, Azure, GCP networking, compute, S3/EBS storage, IAM, and FinOps architecture." },
   { id: "machine-learning", title: "Machine Learning Master Course", modules: 24, route: "/courses/machine-learning", summary: "Regression, XGBoost/LightGBM, SVM, validation, clustering, Optuna, SHAP, and ML ops." },
   { id: "data-engineering", title: "Data Engineering Master Course", modules: 23, route: "/courses/data-engineering", summary: "SQL internals, ETL/ELT, Spark, Kafka, Airflow, dbt, Iceberg/Delta lakehouses, and CDC." },
